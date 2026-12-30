@@ -121,7 +121,7 @@ def main() -> int:
         "--sleep-s",
         type=float,
         default=2.2,
-        help="Delay in seconds between API calls to respect free-tier RPM limits",
+        help="Delay in seconds between API calls to respect API RPM limits",
     )
     parser.add_argument(
         "--output",

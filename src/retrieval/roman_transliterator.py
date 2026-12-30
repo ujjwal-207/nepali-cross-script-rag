@@ -1,6 +1,6 @@
 """Deterministic Rule-Based Romanized Nepali -> Devanagari Transliterator.
 
-Provides a fast (<0.2 ms/query), zero-API-cost, training-free phonetic
+Provides a fast (<0.2 ms/query), offline, training-free phonetic
 transliteration baseline to isolate how much of LLM query normalization's
 retrieval gain comes from:
   1. Pure script conversion (Latin phonetic spelling -> Devanagari glyphs), vs.
@@ -295,7 +295,7 @@ class TransliteratedQueryResult:
 
 
 class DeterministicRomanTransliterator:
-    """Zero-API-cost Romanized Nepali -> Devanagari transliterator."""
+    """Offline rule-based Romanized Nepali -> Devanagari transliterator."""
 
     def __init__(self, *, use_glossary: bool = False) -> None:
         self.use_glossary = use_glossary

@@ -335,7 +335,7 @@ def main() -> int:
     parser.add_argument("--pdf", type=Path, help="OCR a single PDF directly")
     parser.add_argument("--model", default=DEFAULT_MODEL)
     parser.add_argument("--dpi", type=int, default=200)
-    parser.add_argument("--sleep", type=float, default=4.5, help="Seconds between API calls for free-tier rate limits")
+    parser.add_argument("--sleep", type=float, default=4.5, help="Seconds between API calls to respect provider rate limits")
     parser.add_argument("--no-resume", action="store_true", help="Re-OCR all pages even if output JSONL exists")
     args = parser.parse_args()
 
@@ -343,7 +343,7 @@ def main() -> int:
     if not api_key:
         print(
             "ERROR: GEMINI_API_KEY (or GOOGLE_API_KEY) not found in environment or .env.\n"
-            "Add GEMINI_API_KEY=... to .env (get a free key at https://aistudio.google.com/apikey).",
+            "Add GEMINI_API_KEY=... to .env (obtain a key at https://aistudio.google.com/apikey).",
             file=sys.stderr,
         )
         return 1

@@ -5,11 +5,11 @@ Closes two primary IR reviewer questions with 10,000-resample bootstrap 95% CIs
 and two-sided paired bootstrap p-values (seed=42):
 
   1. Non-LLM Deterministic Romanized -> Devanagari Transliteration Baseline:
-     Isolates zero-cost script conversion (<0.1 ms/q) and static 11-term prompt
+     Isolates deterministic local script conversion (<0.1 ms/q) and static 11-term prompt
      glossary lookup from 27B LLM contextual normalization across:
        - Raw Romanized BM25
-       - Pure Phonetic Transliteration + BM25 ($0, <0.1 ms/q)
-       - Phonetic + Exact 11-Term Prompt Glossary + BM25 ($0, <0.1 ms/q)
+       - Pure Phonetic Transliteration + BM25 (local, <0.1 ms/q)
+       - Phonetic + Exact 11-Term Prompt Glossary + BM25 (local, <0.1 ms/q)
        - LLM Norm (qwen/qwen3.8-27b) + BM25
        - Raw Romanized Dense BGE-M3
        - Zero-LLM Dual-Query Hybrid RRF (Phonetic BM25 + Raw Romanized BGE-M3)
