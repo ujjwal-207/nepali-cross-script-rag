@@ -1,0 +1,50 @@
+{
+  "figures": {
+    "fig1_three_script_retrieval": {
+      "pdf": "paper/figures/fig1_three_script_retrieval.pdf",
+      "png": "paper/figures/fig1_three_script_retrieval.png"
+    },
+    "fig2_naive_vs_script_aware_rrf": {
+      "pdf": "paper/figures/fig2_naive_vs_script_aware_rrf.pdf",
+      "png": "paper/figures/fig2_naive_vs_script_aware_rrf.png"
+    },
+    "fig3_latency_pareto": {
+      "pdf": "paper/figures/fig3_latency_pareto.pdf",
+      "png": "paper/figures/fig3_latency_pareto.png"
+    },
+    "fig4_rag_failure_decomposition": {
+      "pdf": "paper/figures/fig4_rag_failure_decomposition.pdf",
+      "png": "paper/figures/fig4_rag_failure_decomposition.png"
+    }
+  },
+  "tables": {
+    "tab1_corpus_forensics": "paper/tables/tab1_corpus_forensics.tex",
+    "tab2_main_retrieval": "paper/tables/tab2_main_retrieval.tex",
+    "tab3_diagnostic_ablations": "paper/tables/tab3_diagnostic_ablations.tex",
+    "tab4_rag_generation": "paper/tables/tab4_rag_generation.tex",
+    "tab5_drafter_and_latency": "paper/tables/tab5_drafter_and_latency.tex"
+  },
+  "headline_verified_numbers": {
+    "total_pdfs": 23,
+    "total_chunks_all": 1394,
+    "total_chunks_ne": 1336,
+    "total_chunks_en": 58,
+    "eval_total_items": 289,
+    "eval_dev_items": 59,
+    "eval_test_items": 230,
+    "eval_test_answerable": 206,
+    "eval_test_unanswerable": 24,
+    "peer_iaa_answerability_kappa": 1.0,
+    "peer_iaa_valid_rate": 0.98,
+    "dev_best_ndcg10": 0.907281,
+    "rom_raw_rerank_ndcg10": 0.254932,
+    "rom_norm_rerank_ndcg10": 0.790835,
+    "en_naive_rrf_r5": 0.274272,
+    "en_aware_rrf_r5": 0.662621,
+    "en_best_ndcg10": 0.726356,
+    "gemini_overall_cit_f1": 0.81434,
+    "qwen_overall_cit_f1": 0.819371,
+    "unanswerable_refusal_acc_gemini": 1.0,
+    "unanswerable_refusal_acc_qwen": 1.0
+  }
+}

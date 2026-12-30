@@ -1,0 +1,380 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/nepse-cross-script-rag/schemas/eval_item.schema.json",
+  "title": "NEPSE Cross-Script Financial RAG Evaluation Item",
+  "description": "Publication-grade schema for parallel cross-script (Devanagari, Romanized Nepali, English) retrieval and grounded generation evaluation over Nepali financial regulatory documents (NRB, SEBON, NEPSE).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "qid",
+    "query_devanagari",
+    "query_romanized",
+    "query_romanized_variants",
+    "query_english",
+    "question_type",
+    "evidence_mode",
+    "gold_chunk_ids",
+    "acceptable_chunk_ids",
+    "gold_evidence_quotes",
+    "gold_answer",
+    "gold_answer_ne",
+    "key_facts",
+    "source_authority",
+    "target_doc_ids",
+    "difficulty",
+    "unanswerable_reason",
+    "code_mixed_romanized",
+    "creation_method",
+    "draft_model",
+    "verified_by_human",
+    "peer_verifications",
+    "notes"
+  ],
+  "properties": {
+    "qid": {
+      "type": "string",
+      "pattern": "^q_[0-9]{4}$",
+      "description": "Unique zero-padded question identifier (e.g., q_0001)."
+    },
+    "query_devanagari": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 400,
+      "description": "Natural Nepali query written in NFC-normalized Devanagari script (natural code-mixed acronyms like IPO/NEPSE/NRB allowed)."
+    },
+    "query_romanized": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 400,
+      "description": "Natural casual ASCII Romanized Nepali query as typed by real Nepali users (no Devanagari characters, no academic IAST diacritics)."
+    },
+    "query_romanized_variants": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 5,
+        "maxLength": 400
+      },
+      "maxItems": 5,
+      "uniqueItems": true,
+      "description": "Independent peer-written Romanized Nepali orthographic variants (e.g., 'kati xa' vs 'kati cha') to measure retrieval robustness across real-world spelling variance."
+    },
+    "query_english": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 400,
+      "description": "Natural English query expressing the exact same information need."
+    },
+    "question_type": {
+      "type": "string",
+      "enum": [
+        "factual",
+        "numerical",
+        "policy_rule",
+        "multi_clause",
+        "unanswerable"
+      ],
+      "description": "Primary cognitive/retrieval category of the question."
+    },
+    "evidence_mode": {
+      "type": "string",
+      "enum": [
+        "single",
+        "multi_clause",
+        "none"
+      ],
+      "description": "How gold_chunk_ids should be evaluated: 'single' (retrieving any primary gold chunk suffices), 'multi_clause' (all chunks in gold_chunk_ids are required together for synthesis), 'none' (unanswerable)."
+    },
+    "gold_chunk_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9_]+_c[0-9]{3,}$"
+      },
+      "uniqueItems": true,
+      "description": "Exact primary Nepali (language='ne') chunk_id(s) from data/processed/chunks.jsonl that contain the answer. English documents (e.g., nrb_mp_2082_83_en) are excluded from the primary cross-script benchmark to prevent monolingual English leakage. Empty array for unanswerable questions."
+    },
+    "acceptable_chunk_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9_]+_c[0-9]{3,}$"
+      },
+      "uniqueItems": true,
+      "description": "Alternative equivalent Nepali (language='ne') chunk_id(s) that also contain the complete answer (e.g., 40-word overlap neighbors or duplicate clauses). Must be disjoint from gold_chunk_ids and must not include English documents in the primary cross-script benchmark."
+    },
+    "gold_evidence_quotes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "chunk_id",
+          "quote"
+        ],
+        "properties": {
+          "chunk_id": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+_c[0-9]{3,}$"
+          },
+          "quote": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 1000,
+            "description": "Exact verbatim substring copied from the referenced chunk_id proving the answer."
+          }
+        }
+      },
+      "description": "Verbatim text spans from gold_chunk_ids that directly support the gold answer. Every chunk_id in gold_chunk_ids must have at least one quote."
+    },
+    "gold_answer": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 1200,
+      "description": "Concise, factual, corpus-grounded canonical answer in English (or explicit abstention statement for unanswerable items)."
+    },
+    "gold_answer_ne": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 1200,
+      "description": "Concise, factual, corpus-grounded canonical answer in Nepali Devanagari (or explicit abstention statement for unanswerable items)."
+    },
+    "key_facts": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 160
+      },
+      "maxItems": 6,
+      "description": "Atomic verifiable facts, numbers, or legal terms required for a correct generated answer. Empty for unanswerable items."
+    },
+    "source_authority": {
+      "type": "string",
+      "enum": [
+        "NRB",
+        "SEBON",
+        "NEPSE",
+        "MULTI",
+        "OUT_OF_SCOPE"
+      ],
+      "description": "Regulatory authority of the gold chunk(s), MULTI if spanning authorities, or OUT_OF_SCOPE for unanswerable questions."
+    },
+    "target_doc_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9_]+$"
+      },
+      "uniqueItems": true,
+      "description": "Unique doc_id(s) from data/manifest.csv corresponding to gold_chunk_ids. Empty for unanswerable items."
+    },
+    "difficulty": {
+      "type": "string",
+      "enum": [
+        "easy",
+        "medium",
+        "hard"
+      ],
+      "description": "Estimated retrieval and reasoning difficulty (easy: direct single-term lookup; medium: paraphrased/cross-script terminology or specific clause; hard: multi-clause synthesis, subtle numerical exception, or tricky false-premise unanswerable)."
+    },
+    "unanswerable_reason": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "live_market_data",
+        "out_of_corpus_regulation",
+        "false_premise",
+        "entity_specific_disclosure",
+        null
+      ],
+      "description": "Required category explaining why the question is unanswerable from the corpus; must be null for answerable items."
+    },
+    "code_mixed_romanized": {
+      "type": "boolean",
+      "description": "True if query_romanized naturally mixes English financial terms (e.g., IPO, margin trading, broker, CD ratio) with Nepali grammar."
+    },
+    "creation_method": {
+      "type": "string",
+      "enum": [
+        "human_authored",
+        "llm_draft_human_verified"
+      ],
+      "description": "Provenance of the item for research transparency."
+    },
+    "draft_model": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 2,
+      "maxLength": 80,
+      "description": "Exact LLM model identifier used to draft candidate QA (required when creation_method='llm_draft_human_verified', must be null when creation_method='human_authored') to prevent LLM-as-a-judge circularity and self-preference bias."
+    },
+    "verified_by_human": {
+      "type": "boolean",
+      "description": "Must be true before inclusion in frozen dev.jsonl or test.jsonl."
+    },
+    "peer_verifications": {
+      "type": "array",
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "annotator_id",
+          "verdict",
+          "is_answerable",
+          "notes"
+        ],
+        "properties": {
+          "annotator_id": {
+            "type": "string",
+            "pattern": "^[a-z0-9_-]{2,32}$",
+            "description": "Unique identifier for the independent native Nepali peer annotator."
+          },
+          "verdict": {
+            "type": "string",
+            "enum": [
+              "valid",
+              "needs_revision",
+              "invalid"
+            ],
+            "description": "Independent peer quality judgment for computing Cohen's kappa / Fleiss' kappa."
+          },
+          "is_answerable": {
+            "type": "boolean",
+            "description": "Independent peer judgment of whether the question is answerable from the gold evidence."
+          },
+          "notes": {
+            "type": "string",
+            "maxLength": 300,
+            "description": "Optional peer reviewer notes."
+          }
+        }
+      },
+      "description": "Independent peer verification records on a 50-100 item IAA subset for reporting Cohen's kappa / Fleiss' kappa."
+    },
+    "notes": {
+      "type": "string",
+      "maxLength": 500,
+      "description": "Optional annotator notes (e.g., fiscal year scope, overlap check notes)."
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "question_type": {
+            "const": "unanswerable"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "evidence_mode": {
+            "const": "none"
+          },
+          "gold_chunk_ids": {
+            "maxItems": 0
+          },
+          "acceptable_chunk_ids": {
+            "maxItems": 0
+          },
+          "gold_evidence_quotes": {
+            "maxItems": 0
+          },
+          "key_facts": {
+            "maxItems": 0
+          },
+          "source_authority": {
+            "const": "OUT_OF_SCOPE"
+          },
+          "target_doc_ids": {
+            "maxItems": 0
+          },
+          "unanswerable_reason": {
+            "type": "string"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "evidence_mode": {
+            "enum": [
+              "single",
+              "multi_clause"
+            ]
+          },
+          "gold_chunk_ids": {
+            "minItems": 1
+          },
+          "gold_evidence_quotes": {
+            "minItems": 1
+          },
+          "key_facts": {
+            "minItems": 1
+          },
+          "source_authority": {
+            "enum": [
+              "NRB",
+              "SEBON",
+              "NEPSE",
+              "MULTI"
+            ]
+          },
+          "target_doc_ids": {
+            "minItems": 1
+          },
+          "unanswerable_reason": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "question_type": {
+            "const": "multi_clause"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "evidence_mode": {
+            "const": "multi_clause"
+          },
+          "gold_chunk_ids": {
+            "minItems": 2
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "creation_method": {
+            "const": "human_authored"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "draft_model": {
+            "type": "null"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "draft_model": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  ]
+}

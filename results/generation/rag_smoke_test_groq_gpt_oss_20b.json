@@ -1,0 +1,222 @@
+{
+  "created_at": "2026-12-19T09:38:03.357240+00:00",
+  "provider": "groq",
+  "model": "openai/gpt-oss-20b",
+  "top_k": 5,
+  "num_queries": 5,
+  "num_errors": 1,
+  "results": [
+    {
+      "qid": "q_0003",
+      "script": "devanagari",
+      "question_type": "numerical",
+      "expected_unanswerable": false,
+      "gold_chunk_ids": [
+        "nrb_mp_2082_83_ne_c018"
+      ],
+      "gold_cited_or_refused": true,
+      "generation": {
+        "query": "आर्थिक वर्ष २०८२/८३ को मौद्रिक नीतिमा नेपाल राष्ट्र बैंकले बैंकदर, नीतिगत दर र निक्षेप सङ्कलन दर कति प्रतिशत कायम गरेको छ?",
+        "detected_script": "devanagari",
+        "response_language": "nepali",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "answer": "बैंकदर ६.० %, नीतिगत दर ४.५ %, निक्षेप सङ्कलन दर २.७५ %।",
+        "is_answerable": true,
+        "is_refusal": false,
+        "citations": [
+          "nrb_mp_2082_83_ne_c018",
+          "nrb_mp_2082_83_annual_ne_c008"
+        ],
+        "inline_citations": [],
+        "verified_citations": [
+          "nrb_mp_2082_83_ne_c018",
+          "nrb_mp_2082_83_annual_ne_c008"
+        ],
+        "hallucinated_citations": [],
+        "retrieved_chunk_ids": [
+          "nrb_mp_2082_83_ne_c018",
+          "nrb_mp_2082_83_ne_c028",
+          "nrb_mp_2082_83_annual_ne_c008",
+          "nrb_mp_2082_83_midterm_ne_c006",
+          "nrb_mp_2083_84_q1_ne_c007"
+        ],
+        "confidence": "high",
+        "prompt_tokens": 3796,
+        "completion_tokens": 868,
+        "total_tokens": 4664,
+        "latency_ms": 1799.58,
+        "attempts": 1,
+        "api_key_index": 0,
+        "raw_response": "{\"answer\":\"बैंकदर ६.० %, नीतिगत दर ४.५ %, निक्षेप सङ्कलन दर २.७५ %।\",\"citations\":[\"nrb_mp_2082_83_ne_c018\",\"nrb_mp_2082_83_annual_ne_c008\"],\"is_answerable\":true,\"confidence\":\"high\"}",
+        "error": null
+      }
+    },
+    {
+      "qid": "q_0004",
+      "script": "romanized",
+      "question_type": "numerical",
+      "expected_unanswerable": false,
+      "gold_chunk_ids": [
+        "nrb_ud_abc_2082_ne_c030"
+      ],
+      "gold_cited_or_refused": false,
+      "generation": {
+        "query": "NRB Unified Directive 2082 anusar bank harule share dhito rakhera margin lending karja dida share value ko maximum kati percent samma loan dina pauchhan ra valuation kasari garincha?",
+        "detected_script": "romanized",
+        "response_language": "english",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "answer": "",
+        "is_answerable": false,
+        "is_refusal": false,
+        "citations": [],
+        "inline_citations": [],
+        "verified_citations": [],
+        "hallucinated_citations": [],
+        "retrieved_chunk_ids": [
+          "nrb_ud_abc_2082_ne_c233",
+          "nrb_ud_abc_2082_ne_c030",
+          "nrb_ud_abc_2082_ne_c234",
+          "nrb_mp_2082_83_annual_ne_c010",
+          "nrb_ud_abc_2082_ne_c490"
+        ],
+        "confidence": "low",
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "latency_ms": 7042.7,
+        "attempts": 1,
+        "api_key_index": 0,
+        "raw_response": "",
+        "error": "groq HTTP 400: Failed to generate JSON. Please adjust your prompt. See 'failed_generation' for more details."
+      }
+    },
+    {
+      "qid": "q_0015",
+      "script": "english",
+      "question_type": "policy_rule",
+      "expected_unanswerable": false,
+      "gold_chunk_ids": [
+        "nepse_listing_bylaws_2075_ne_c002"
+      ],
+      "gold_cited_or_refused": false,
+      "generation": {
+        "query": "From which date does the Securities Listing Bylaws, 2075 become effective?",
+        "detected_script": "english",
+        "response_language": "english",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "answer": "The Securities Listing Bylaws, 2075 become effective from 30th April 2074.",
+        "is_answerable": true,
+        "is_refusal": false,
+        "citations": [
+          "nepse_listing_bylaws_2075_ne_c001"
+        ],
+        "inline_citations": [],
+        "verified_citations": [
+          "nepse_listing_bylaws_2075_ne_c001"
+        ],
+        "hallucinated_citations": [],
+        "retrieved_chunk_ids": [
+          "nepse_listing_bylaws_2075_ne_c001",
+          "nepse_listing_bylaws_2075_ne_c002",
+          "sebon_securities_reg_issue_2073_ne_c001",
+          "nepse_cds_bylaws_2068_ne_c001",
+          "nepse_trading_bylaws_2075_ne_c001"
+        ],
+        "confidence": "high",
+        "prompt_tokens": 2020,
+        "completion_tokens": 249,
+        "total_tokens": 2269,
+        "latency_ms": 21095.11,
+        "attempts": 2,
+        "api_key_index": 0,
+        "raw_response": "{\"answer\":\"The Securities Listing Bylaws, 2075 become effective from 30th April 2074.\",\"citations\":[\"nepse_listing_bylaws_2075_ne_c001\"],\"is_answerable\":true,\"confidence\":\"high\"}",
+        "error": null
+      }
+    },
+    {
+      "qid": "q_0016",
+      "script": "english",
+      "question_type": "factual",
+      "expected_unanswerable": false,
+      "gold_chunk_ids": [
+        "nepse_listing_bylaws_2075_ne_c002"
+      ],
+      "gold_cited_or_refused": true,
+      "generation": {
+        "query": "Under the NEPSE Securities Listing Bylaws, 2075, what is the definition of 'corporate benefit' (sansthagat labh)?",
+        "detected_script": "english",
+        "response_language": "english",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "answer": "Under the NEPSE Securities Listing Bylaws, 2075, a \"corporate benefit\" (संस्थागत लाभ) is defined as the benefits that an organized institution provides to investors, which include dividends, interest, bonus shares, rights shares, pre‑emptive rights, warrants, return of premium, and other similar benefits.",
+        "is_answerable": true,
+        "is_refusal": false,
+        "citations": [
+          "nepse_listing_bylaws_2075_ne_c002"
+        ],
+        "inline_citations": [],
+        "verified_citations": [
+          "nepse_listing_bylaws_2075_ne_c002"
+        ],
+        "hallucinated_citations": [],
+        "retrieved_chunk_ids": [
+          "nepse_listing_bylaws_2075_ne_c002",
+          "nepse_cds_bylaws_2068_ne_c003",
+          "nepse_clearing_settlement_bylaws_2069_ne_c003",
+          "nrb_ud_abc_2082_ne_c392",
+          "nrb_ud_abc_2082_ne_c386"
+        ],
+        "confidence": "high",
+        "prompt_tokens": 3994,
+        "completion_tokens": 350,
+        "total_tokens": 4344,
+        "latency_ms": 30111.87,
+        "attempts": 2,
+        "api_key_index": 0,
+        "raw_response": "{\"answer\":\"Under the NEPSE Securities Listing Bylaws, 2075, a \\\"corporate benefit\\\" (संस्थागत लाभ) is defined as the benefits that an organized institution provides to investors, which include dividends, interest, bonus shares, rights shares, pre‑emptive rights, warrants, return of premium, and other similar benefits.\",\"citations\":[\"nepse_listing_bylaws_2075_ne_c002\"],\"is_answerable\":true,\"confidence\":\"high\"}",
+        "error": null
+      }
+    },
+    {
+      "qid": "q_0286",
+      "script": "english",
+      "question_type": "unanswerable",
+      "expected_unanswerable": true,
+      "gold_chunk_ids": [],
+      "gold_cited_or_refused": true,
+      "generation": {
+        "query": "What is today's official selling exchange rate for the US Dollar (USD) published by Nepal Rastra Bank?",
+        "detected_script": "english",
+        "response_language": "english",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "answer": "Information not found in the provided regulatory documents.",
+        "is_answerable": false,
+        "is_refusal": true,
+        "citations": [],
+        "inline_citations": [],
+        "verified_citations": [],
+        "hallucinated_citations": [],
+        "retrieved_chunk_ids": [
+          "nrb_mp_2082_83_ne_c060",
+          "nrb_mp_2082_83_ne_c024",
+          "nrb_mp_2082_83_annual_ne_c014",
+          "nrb_mp_2082_83_ne_c006",
+          "nrb_mp_2082_83_annual_ne_c004"
+        ],
+        "confidence": "low",
+        "prompt_tokens": 4444,
+        "completion_tokens": 200,
+        "total_tokens": 4644,
+        "latency_ms": 36009.94,
+        "attempts": 2,
+        "api_key_index": 0,
+        "raw_response": "{\"answer\":\"Information not found in the provided regulatory documents.\",\"citations\":[],\"is_answerable\":false,\"confidence\":\"low\"}",
+        "error": null
+      }
+    }
+  ]
+}

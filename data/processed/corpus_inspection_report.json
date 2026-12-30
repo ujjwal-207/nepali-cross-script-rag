@@ -1,0 +1,632 @@
+{
+  "corpus_summary": {
+    "total_docs": 23,
+    "total_chunks": 1394,
+    "total_words": 351563,
+    "total_chars": 2332943,
+    "unique_sections": 326,
+    "word_count_dist": {
+      "min": 22,
+      "p5": 73,
+      "p10": 112,
+      "p25": 228,
+      "median": 282,
+      "mean": 252.2,
+      "p75": 298,
+      "p90": 323,
+      "p95": 336,
+      "max": 396
+    },
+    "char_count_dist": {
+      "min": 133,
+      "median": 1857,
+      "p90": 2178,
+      "max": 2873
+    },
+    "vocabulary": {
+      "total_tokens": 356715,
+      "unique_types_all": 23090,
+      "unique_types_devanagari": 14404,
+      "unique_types_ascii": 7301,
+      "top_15_devanagari_terms": [
+        [
+          "।",
+          8000
+        ],
+        [
+          "तथा",
+          4774
+        ],
+        [
+          "वा",
+          4435
+        ],
+        [
+          "र",
+          3167
+        ],
+        [
+          "१",
+          3151
+        ],
+        [
+          "धितोपत्र",
+          2722
+        ],
+        [
+          "गर्न",
+          2500
+        ],
+        [
+          "२",
+          2438
+        ],
+        [
+          "गर्ने",
+          2076
+        ],
+        [
+          "वित्तीय",
+          1913
+        ],
+        [
+          "गरी",
+          1901
+        ],
+        [
+          "३",
+          1807
+        ],
+        [
+          "पर्नेछ",
+          1788
+        ],
+        [
+          "बमोजिम",
+          1782
+        ],
+        [
+          "भएको",
+          1687
+        ]
+      ],
+      "top_15_ascii_terms": [
+        [
+          "the",
+          3735
+        ],
+        [
+          "of",
+          2999
+        ],
+        [
+          "and",
+          1995
+        ],
+        [
+          "to",
+          1692
+        ],
+        [
+          "in",
+          1264
+        ],
+        [
+          "0",
+          1111
+        ],
+        [
+          "capital",
+          990
+        ],
+        [
+          "a",
+          890
+        ],
+        [
+          "for",
+          881
+        ],
+        [
+          "risk",
+          830
+        ],
+        [
+          "on",
+          829
+        ],
+        [
+          "bank",
+          793
+        ],
+        [
+          "be",
+          779
+        ],
+        [
+          "as",
+          621
+        ],
+        [
+          "year",
+          544
+        ]
+      ]
+    },
+    "by_source": {
+      "NEPSE": {
+        "docs": 5,
+        "chunks": 201,
+        "words": 45429
+      },
+      "NRB": {
+        "docs": 8,
+        "chunks": 837,
+        "words": 225406
+      },
+      "SEBON": {
+        "docs": 10,
+        "chunks": 356,
+        "words": 80728
+      }
+    },
+    "by_language": {
+      "en": {
+        "docs": 1,
+        "chunks": 58,
+        "words": 17220
+      },
+      "ne": {
+        "docs": 22,
+        "chunks": 1336,
+        "words": 334343
+      }
+    }
+  },
+  "page_coverage": {
+    "total_extracted_pages": 1068,
+    "covered_pages": 1048,
+    "omitted_pages": 20,
+    "omitted_by_doc": {
+      "nrb_mp_2082_83_annual_ne": [
+        1,
+        2,
+        3,
+        21
+      ],
+      "nrb_mp_2082_83_en": [
+        1,
+        2,
+        3,
+        4,
+        57
+      ],
+      "nrb_mp_2082_83_midterm_ne": [
+        1,
+        2
+      ],
+      "nrb_mp_2082_83_ne": [
+        1,
+        2,
+        3,
+        4,
+        54
+      ],
+      "nrb_ud_abc_2082_ne": [
+        1
+      ],
+      "nrb_ud_psd_2082_ne": [
+        1,
+        46
+      ],
+      "sebon_mutual_fund_reg_2067_ne": [
+        27
+      ]
+    }
+  },
+  "anomaly_counts": {
+    "cmap_corrupted": 0,
+    "header_footer_leak": 0,
+    "dot_leader_leak": 0,
+    "toc_like_chunk": 0,
+    "duplicate_text": 0,
+    "non_nfc_unicode": 0,
+    "narrow_nbsp_leak": 0,
+    "space_before_matra": 0,
+    "standalone_preeti_dash": 30,
+    "bad_section_title": 0,
+    "tiny_under_40w": 14,
+    "oversized_over_380w": 4
+  },
+  "anomalies": {
+    "cmap_corrupted": [],
+    "header_footer_leak": [],
+    "dot_leader_leak": [],
+    "toc_like_chunk": [],
+    "duplicate_text": [],
+    "non_nfc_unicode": [],
+    "narrow_nbsp_leak": [],
+    "space_before_matra": [],
+    "standalone_preeti_dash": [
+      {
+        "chunk_id": "nrb_mp_2082_83_ne_c058",
+        "page": 51,
+        "count": 2
+      },
+      {
+        "chunk_id": "nrb_mp_2082_83_ne_c059",
+        "page": 51,
+        "count": 4
+      },
+      {
+        "chunk_id": "nrb_mp_2082_83_ne_c060",
+        "page": 52,
+        "count": 4
+      },
+      {
+        "chunk_id": "nrb_mp_2082_83_en_c057",
+        "page": 55,
+        "count": 1
+      },
+      {
+        "chunk_id": "nrb_ud_abc_2082_ne_c051",
+        "page": 36,
+        "count": 1
+      },
+      {
+        "chunk_id": "nrb_ud_abc_2082_ne_c056",
+        "page": 39,
+        "count": 1
+      },
+      {
+        "chunk_id": "nrb_ud_abc_2082_ne_c072",
+        "page": 50,
+        "count": 1
+      },
+      {
+        "chunk_id": "nrb_ud_abc_2082_ne_c184",
+        "page": 120,
+        "count": 2
+      },
+      {
+        "chunk_id": "nrb_ud_abc_2082_ne_c202",
+        "page": 132,
+        "count": 1
+      },
+      {
+        "chunk_id": "nrb_ud_abc_2082_ne_c260",
+        "page": 170,
+        "count": 1
+      },
+      {
+        "chunk_id": "nrb_ud_abc_2082_ne_c280",
+        "page": 184,
+        "count": 1
+      },
+      {
+        "chunk_id": "nrb_ud_abc_2082_ne_c284",
+        "page": 187,
+        "count": 1
+      },
+      {
+        "chunk_id": "nrb_ud_abc_2082_ne_c285",
+        "page": 187,
+        "count": 1
+      },
+      {
+        "chunk_id": "nrb_ud_abc_2082_ne_c293",
+        "page": 193,
+        "count": 3
+      },
+      {
+        "chunk_id": "nrb_ud_abc_2082_ne_c330",
+        "page": 216,
+        "count": 1
+      },
+      {
+        "chunk_id": "nrb_ud_abc_2082_ne_c388",
+        "page": 257,
+        "count": 1
+      },
+      {
+        "chunk_id": "nrb_ud_abc_2082_ne_c448",
+        "page": 297,
+        "count": 1
+      },
+      {
+        "chunk_id": "nrb_ud_abc_2082_ne_c453",
+        "page": 301,
+        "count": 1
+      },
+      {
+        "chunk_id": "nrb_ud_abc_2082_ne_c454",
+        "page": 302,
+        "count": 1
+      },
+      {
+        "chunk_id": "nrb_ud_abc_2082_ne_c536",
+        "page": 399,
+        "count": 1
+      },
+      {
+        "chunk_id": "nrb_ud_abc_2082_ne_c541",
+        "page": 406,
+        "count": 1
+      },
+      {
+        "chunk_id": "sebon_securities_reg_issue_2073_ne_c045",
+        "page": 29,
+        "count": 1
+      },
+      {
+        "chunk_id": "sebon_securities_reg_issue_2073_ne_c051",
+        "page": 33,
+        "count": 1
+      },
+      {
+        "chunk_id": "sebon_securities_reg_issue_2073_ne_c052",
+        "page": 33,
+        "count": 1
+      },
+      {
+        "chunk_id": "sebon_margin_trading_dir_2082_ne_c003",
+        "page": 3,
+        "count": 1
+      },
+      {
+        "chunk_id": "sebon_stock_exchange_op_reg_2064_ne_c018",
+        "page": 10,
+        "count": 1
+      },
+      {
+        "chunk_id": "nepse_listing_bylaws_2075_ne_c019",
+        "page": 15,
+        "count": 1
+      },
+      {
+        "chunk_id": "nepse_trading_bylaws_2075_ne_c005",
+        "page": 2,
+        "count": 1
+      },
+      {
+        "chunk_id": "nepse_listing_trading_reg_2075_ne_c012",
+        "page": 8,
+        "count": 1
+      },
+      {
+        "chunk_id": "nepse_clearing_settlement_bylaws_2069_ne_c011",
+        "page": 5,
+        "count": 1
+      }
+    ],
+    "bad_section_title": [],
+    "tiny_under_40w": [
+      {
+        "chunk_id": "nrb_ud_abc_2082_ne_c512",
+        "page": 380,
+        "words": 31,
+        "section": "अनुसूची – ६.२ : बैंक/वित्तीय संस्था लिमिटेड",
+        "snippet": "अनुसूची – ६.२ : बैंक/वित्तीय संस्था लिमिटेड\n\nसञ्चालकहरुको दर्ता/लगत किताब\n\nसञ्चालक\nसञ्चालकबाट\nक्र.सं"
+      },
+      {
+        "chunk_id": "nrb_ud_psd_2082_ne_c040",
+        "page": 47,
+        "words": 39,
+        "section": "अनुसूची १०.१.६ : Statement of Success and Failed Transaction",
+        "snippet": "अनुसूची १०.१.६ : Statement of Success and Failed Transaction\n\nCount\nParticulars\nSuccess Failed\n\nMerc"
+      },
+      {
+        "chunk_id": "nrb_ud_psd_2082_ne_c047",
+        "page": 54,
+        "words": 28,
+        "section": "अनुसूची १०.१.१३ : Number of Transactions Reported to Financial Intelligence Unit (FIU)",
+        "snippet": "अनुसूची १०.१.१३ : Number of Transactions Reported to Financial Intelligence Unit (FIU)\n\nParticulars "
+      },
+      {
+        "chunk_id": "sebon_margin_trading_dir_2082_ne_c009",
+        "page": 10,
+        "words": 34,
+        "section": "अनुसूची – २ : (दफा १२ को उपदफा (३) सँग सम्बन्धित)",
+        "snippet": "अनुसूची – २ : (दफा १२ को उपदफा (३) सँग सम्बन्धित)\n\nधितोपत्र बजारले सम्प्रेषण गर्ने सूचनाको ढाँचा\n\nसू"
+      },
+      {
+        "chunk_id": "sebon_mutual_fund_reg_2067_ne_c032",
+        "page": 21,
+        "words": 38,
+        "section": "अनुसूची—३ : (नियम ४ को उपनियम (२) र (५) सँग सम्बन्धित)",
+        "snippet": "अनुसूची—३ : (नियम ४ को उपनियम (२) र (५) सँग सम्बन्धित)\n\nसामूहिक लगानी कोष दर्ता दस्तुर\n\n१. निवेदन दस"
+      },
+      {
+        "chunk_id": "sebon_mutual_fund_reg_2067_ne_c040",
+        "page": 25,
+        "words": 22,
+        "section": "अनुसूची—१२ : (नियम १७ को उपनियम (२) संग सम्बन्धित)",
+        "snippet": "अनुसूची—१२ : (नियम १७ को उपनियम (२) संग सम्बन्धित)\n\nवार्षिक शुल्क\n\n१. योजना व्यवस्थापक एक लाख रुपैया"
+      },
+      {
+        "chunk_id": "sebon_merchant_banker_reg_2064_ne_c026",
+        "page": 15,
+        "words": 26,
+        "section": "अनुसूची—६ : (नियम ४ को उपनियम (२) को खण्ड (घ) संग सम्बन्धित)",
+        "snippet": "अनुसूची—६ : (नियम ४ को उपनियम (२) को खण्ड (घ) संग सम्बन्धित)\nजनशक्ति सम्बन्धी विवरण\nक्र.सं पुरा नाम "
+      },
+      {
+        "chunk_id": "sebon_stock_exchange_op_reg_2064_ne_c029",
+        "page": 18,
+        "words": 36,
+        "section": "अनुसूची—७ : (नियम ६ को उपनियम (३) को खण्ड (ख) तथा नियम ७ को उपनियम (२) को खण्ड (ज) संग सम्बन्धित)",
+        "snippet": "अनुसूची—७ : (नियम ६ को उपनियम (३) को खण्ड (ख) तथा नियम ७ को उपनियम (२) को खण्ड (ज) संग सम्बन्धित)\nजन"
+      },
+      {
+        "chunk_id": "sebon_credit_rating_reg_2068_ne_c002",
+        "page": 1,
+        "words": 32,
+        "section": "परिच्छेद — १ : प्रारम्भिक",
+        "snippet": "परिच्छेद — १ : प्रारम्भिक\n\n१. संक्षिप्त नाम र प्रारम्भः (१) यी नियमहरुको नाम “क्रेडिट रेटिङ्ग नियमाव"
+      },
+      {
+        "chunk_id": "sebon_credit_rating_reg_2068_ne_c027",
+        "page": 15,
+        "words": 26,
+        "section": "अनुसूची—५ : (नियम ८ को उपनियम (१) को खण्ड (घ) संग सम्बन्धित)",
+        "snippet": "अनुसूची—५ : (नियम ८ को उपनियम (१) को खण्ड (घ) संग सम्बन्धित)\nजनशक्ति सम्बन्धी विवरण\nक्र.सं. पुरा नाम"
+      },
+      {
+        "chunk_id": "sebon_corp_governance_dir_2074_ne_c002",
+        "page": 1,
+        "words": 33,
+        "section": "परिच्छेद–१ : प्रारम्भिक",
+        "snippet": "परिच्छेद–१ : प्रारम्भिक\n\n१. संक्षिप्त नाम र प्रारम्भ : (१) यस निर्देशिकाको नाम “सूचीकृत सङ्गठित संस्"
+      },
+      {
+        "chunk_id": "nepse_listing_bylaws_2075_ne_c001",
+        "page": 1,
+        "words": 38,
+        "section": "NEPSE Securities Listing Bylaws, 2075",
+        "snippet": "लागू मितिः २०७४।०४।३०\nप्रथम संशोधन : २०७५।०४।२७\n\nधितोपत्र सूचीकरण विनियमावली, २०७५\n\nधितोपत्र सम्बन्ध"
+      },
+      {
+        "chunk_id": "nepse_listing_trading_reg_2075_ne_c001",
+        "page": 1,
+        "words": 26,
+        "section": "Securities Listing and Trading Regulation, 2075",
+        "snippet": "लागू मितिः २०७५।०४।०१\n\nधितोपत्र सूचीकरण तथा कारोबार नियमावली\n\nधितोपत्र सम्बन्धी ऐन, २०६३ को दफा ११६ "
+      },
+      {
+        "chunk_id": "nepse_clearing_settlement_bylaws_2069_ne_c002",
+        "page": 1,
+        "words": 30,
+        "section": "परिच्छेद–१ : प्रारम्भिक",
+        "snippet": "परिच्छेद–१ : प्रारम्भिक\n१. संक्षिप्त नाम र प्रारम्भ : (१) यी विनियमहरुको नाम “धितोपत्र कारोवार राफसा"
+      }
+    ],
+    "oversized_over_380w": [
+      {
+        "chunk_id": "nrb_mp_2082_83_en_c003",
+        "page": 7,
+        "words": 396,
+        "language": "en"
+      },
+      {
+        "chunk_id": "nrb_mp_2082_83_en_c007",
+        "page": 10,
+        "words": 382,
+        "language": "en"
+      },
+      {
+        "chunk_id": "nrb_mp_2082_83_en_c044",
+        "page": 44,
+        "words": 392,
+        "language": "en"
+      },
+      {
+        "chunk_id": "nrb_mp_2082_83_en_c049",
+        "page": 50,
+        "words": 393,
+        "language": "en"
+      }
+    ]
+  },
+  "sampled_chunks": [
+    {
+      "chunk_id": "nrb_ud_abc_2082_ne_c550",
+      "source": "NRB",
+      "language": "ne",
+      "page": 417,
+      "page_end": 417,
+      "word_count": 99,
+      "section": "अनुसूची १४.१ : शाखा/कार्यालय खोल्ने बैंक तथा वित्तीय संस्थाले नेपाल राष्ट्र बैंकबाट स्वीकृतिको लागि पेश गर्नु पर्ने निवेदनको ढाँचा",
+      "preview": "९. पुँजी योजनाबमोजिम/नेपाल राष्ट्र बैंकको निर्देशनबमोजिम पछिल्लो आ.ब. को अन्त्यमा,\n(क) पुरा हुनु पर्ने चुक्ता पुँजी :\n(ख) हाल कायम रहेको चुक्ता पुँजी :\n\n१०. संस्थाको कार्यक्षेत्रको विवरण :\n\n११. शाखा कार्यालय खोल्ने निर्णयमा संलग्न रहेका पदाधिकारीहरुको विवरण,\n(क) सञ्चालक समितिका प"
+    },
+    {
+      "chunk_id": "nrb_ud_abc_2082_ne_c010",
+      "source": "NRB",
+      "language": "ne",
+      "page": 10,
+      "page_end": 11,
+      "word_count": 298,
+      "section": "इ.प्रा.निर्देशन नं. २/०८२",
+      "preview": "८. कर्जाको पुनरतालिकीकरण र पुनरसंरचना सम्बन्धी व्यवस्था\nढ१ण् “पुनरतालिकीकरण” भन्नाले ग्राहकले लिएको कर्जा/सुविधाको भुक्तानी गर्ने अवधि/समय बढाउने\nप्रक्रियालाई बुझिनेछ ।\nढ२ण् “पुनरसंरचना” भन्नाले कर्जा/सुविधाको प्रकृति वा शर्तमा परिवर्तन गर्ने वा बन्देजहरु थपघट गर्ने\nप्रक्रियालाई "
+    },
+    {
+      "chunk_id": "nrb_mp_2082_83_en_c002",
+      "source": "NRB",
+      "language": "en",
+      "page": 6,
+      "page_end": 7,
+      "word_count": 353,
+      "section": "Background",
+      "preview": "6. Policy, structural, and procedural reforms appear necessary to improve\ncitizens’ access to quality financial services, encourage financial\nresource mobilization for capital formation, and ensure a healthy and\nrobust financial system. For this, it has become necessary to emphas"
+    },
+    {
+      "chunk_id": "nrb_mp_2082_83_en_c048",
+      "source": "NRB",
+      "language": "en",
+      "page": 48,
+      "page_end": 49,
+      "word_count": 191,
+      "section": "Monetary aggregates",
+      "preview": "February\n-\n-\n537,850.00\n3.00\n-\n-\n-\n-\n-\n-\n-\n-\n\nJanuary\n-\n-\n1,181,700.00\n3.00\n-\n-\n-\n-\n-\n-\n-\n-\n\nDecember\n-\n-\n1,363,800.00\n3.00\n-\n-\n-\n-\n-\n-\n-\n-\n\nNovember\n-\n-\n2,725,800.00\n3.00\n-\n-\n-\n-\n-\n-\n-\n-\n\nOctober\n-\n-\n972,450.00\n3.00\n-\n-\n-\n-\n-\n-\n-\n-\n\nJuly\n1,877,050.00\n3.00\n-\n-\n-\n-\n-\n-\n-\n\nAugust\n-"
+    },
+    {
+      "chunk_id": "sebon_public_issue_dir_2073_ne_c012",
+      "source": "SEBON",
+      "language": "ne",
+      "page": 6,
+      "page_end": 6,
+      "word_count": 183,
+      "section": "अनुसूची–१ : (दफा ३ को उपदफा (२) सँग सम्बन्धित)",
+      "preview": "अनुसूची–१ : (दफा ३ को उपदफा (२) सँग सम्बन्धित)\nधितोपत्र खरिद दरखास्त संकलन गर्न अनुमतिका लागि दिने निवेदनको ढाँचा\n\nमितिः\nश्री नेपाल धितोपत्र बोर्ड ।\n\nविषयः धितोपत्र खरिद दरखास्त संकलन गर्न अनुमती पाउँ ।\n\nधितोपत्र खरिद (सार्वजनिक निष्काशन) सम्बन्धी निर्देशिका, २०७३ को दफा ३ बमोजिम"
+    },
+    {
+      "chunk_id": "sebon_securities_reg_issue_2073_ne_c073",
+      "source": "SEBON",
+      "language": "ne",
+      "page": 51,
+      "page_end": 52,
+      "word_count": 292,
+      "section": "अनुसूची— १६ : (नियम २६ को उपनियम (५) संग सम्बन्धित)",
+      "preview": "६. व्यवसाय/सेवाबाट वहिर्गमन सम्बन्धी विवरण\n(क) व्यवसाय/सेवाबाट वहिर्गमन गर्न लाग्ने अनुमानित कुल रकम,\n(ख) अन्य कुनै तात्विक सूचना वा जानकारी भए सो ।\n\n७. सम्पत्तिको पूर्नमूल्यांकन सम्बन्धी विवरण\nसंगठित संस्थाले सम्पत्तिको कूल किताबी मूल्यको १० प्रतिशत भन्दा बढी हुने गरी सम्पत्तिको"
+    },
+    {
+      "chunk_id": "nepse_listing_trading_reg_2075_ne_c012",
+      "source": "NEPSE",
+      "language": "ne",
+      "page": 8,
+      "page_end": 9,
+      "word_count": 299,
+      "section": "परिच्छेद–४ : कारोबारको राफसाफ",
+      "preview": "परिच्छेद–४ : कारोबारको राफसाफ\n२५. कारोबारको राफसाफः (१) धितोपत्र बजारमा कारोबार गर्ने ग्राहकले आफूले गरेको कारोबारको\nराफसाफ गर्नु पर्नेछ ।\n\n(२) उपनियम (१) बमोजिम राफसाफको लागि सम्बन्धित ग्राहकसँग लिनु वा दिनु पर्ने\nधितोपत्र वा रकमको सम्बन्धमा धितोपत्र दलालले आवश्यक व्यवस्था गरी न"
+    },
+    {
+      "chunk_id": "nepse_trading_bylaws_2075_ne_c014",
+      "source": "NEPSE",
+      "language": "ne",
+      "page": 7,
+      "page_end": 8,
+      "word_count": 284,
+      "section": "परिच्छेद–५ : राफसाफ कोष संचालन तथा व्यवस्थापन सम्बन्धी व्यवस्था",
+      "preview": "परिच्छेद–५ : राफसाफ कोष संचालन तथा व्यवस्थापन सम्बन्धी व्यवस्था\n२६ कोषमा जम्मा हुने रकम : (१) धितोपत्र सूचीकरण तथा कारोबार नियमावली, २०७५ को नियम २७ मा उल्लिखित\nरकमको अतिरिक्त कोषमा देहाय बामोजिमको रकम जम्मा हुनेछ,\n(क) कोषमा जम्मा भएको रकममा आर्जित व्याज,\n(ख) कोषले कारोबार सदस्यल"
+    },
+    {
+      "chunk_id": "nrb_ud_abc_2082_ne_c050",
+      "source": "NRB",
+      "language": "ne",
+      "page": 36,
+      "page_end": 36,
+      "word_count": 286,
+      "section": "इ.प्रा.निर्देशन नं. ३/०८२ : एकल ग्राहक तथा क्षेत्रगत कर्जा सापट र सुविधाको सीमा निर्धारण सम्बन्धी व्यवस्था",
+      "preview": "इ.प्रा.निर्देशन नं. ३/०८२ : एकल ग्राहक तथा क्षेत्रगत कर्जा सापट र सुविधाको सीमा निर्धारण सम्बन्धी व्यवस्था\nयस बैंकबाट “क”, “ख” र “ग” वर्गको इजाजतपत्रप्राप्त संस्थाबाट एउटै ग्राहक, फर्म, कम्पनी वा आपसी\nसम्बन्ध भएका ग्राहकहरुको समूहलाई तथा अर्थ व्यवस्थाको एकै क्षेत्रमा प्रवाह हुने "
+    },
+    {
+      "chunk_id": "nepse_cds_bylaws_2068_ne_c113",
+      "source": "NEPSE",
+      "language": "ne",
+      "page": 85,
+      "page_end": 85,
+      "word_count": 55,
+      "section": "अनुसूची–२६ : (विनियम ५ सँग सम्बन्धित)",
+      "preview": "निवेदक,\nकार्यकारी प्रमुखको नामः\nनिवेदक राफसाफ सदस्यको नामः\nठेगानाः\nफोन नं\nफ्याक्स नं\nईमेलः\nसंलग्न गर्नुपर्ने कागजातहरु\n(क) धितोपत्र बजारबाट मार्जिन कारोबारको लागि प्राप्त अनुमतिको प्रतिलिपि,\n(ख) सिडिएससिबाट प्राप्त निक्षेप सदस्यताको प्रतिलिपि,\n(ग) राफसाफ सदस्यको संचालक समितिको नि"
+    }
+  ]
+}

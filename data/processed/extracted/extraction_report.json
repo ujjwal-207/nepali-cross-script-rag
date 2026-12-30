@@ -1,0 +1,485 @@
+{
+  "extracted": [
+    {
+      "doc_id": "nrb_mp_2083_84_q1_ne",
+      "source": "NRB",
+      "language": "ne",
+      "pages": 5,
+      "total_chars": 10623,
+      "devanagari_ratio": 0.96,
+      "ascii_letter_ratio": 0.017,
+      "replacement_chars": 0,
+      "deduped_fake_bold_lines": 0,
+      "fonts_converted": [
+        "FontasyHimali->FONTASY_HIMALI_TT"
+      ],
+      "fonts_preserved": [
+        "ArialMT",
+        "Calibri",
+        "Kalimati",
+        "Kokila",
+        "Kokila-Bold",
+        "Mangal",
+        "Mangal-Bold",
+        "NirmalaUI",
+        "TimesNewRomanPSMT"
+      ]
+    },
+    {
+      "doc_id": "nrb_mp_2082_83_ne",
+      "source": "NRB",
+      "language": "ne",
+      "pages": 54,
+      "total_chars": 93421,
+      "devanagari_ratio": 0.901,
+      "ascii_letter_ratio": 0.014,
+      "replacement_chars": 0,
+      "deduped_fake_bold_lines": 1228,
+      "fonts_converted": [
+        "FontasyHimali->FONTASY_HIMALI_TT",
+        "Nagarik-Bold->Preeti",
+        "Preeti->Preeti",
+        "Preeti-Bold->Preeti"
+      ],
+      "fonts_preserved": [
+        "TimesNewRomanPS-BoldMT",
+        "TimesNewRomanPSMT"
+      ]
+    },
+    {
+      "doc_id": "nrb_mp_2082_83_en",
+      "source": "NRB",
+      "language": "en",
+      "pages": 57,
+      "total_chars": 96360,
+      "devanagari_ratio": 0.0,
+      "ascii_letter_ratio": 0.691,
+      "replacement_chars": 0,
+      "deduped_fake_bold_lines": 7,
+      "fonts_converted": [],
+      "fonts_preserved": [
+        "Arial-ItalicMT",
+        "David-Reg",
+        "Kalimati",
+        "Segoe UI,Italic",
+        "Times New Roman,Italic",
+        "Times-Bold",
+        "Times-Roman",
+        "TimesNewRomanPS-BoldItal",
+        "TimesNewRomanPS-BoldMT",
+        "TimesNewRomanPS-ItalicMT",
+        "TimesNewRomanPSMT"
+      ]
+    },
+    {
+      "doc_id": "nrb_mp_2082_83_annual_ne",
+      "source": "NRB",
+      "language": "ne",
+      "pages": 21,
+      "total_chars": 33774,
+      "devanagari_ratio": 0.93,
+      "ascii_letter_ratio": 0.038,
+      "replacement_chars": 0,
+      "deduped_fake_bold_lines": 0,
+      "fonts_converted": [
+        "FontasyHimali->FONTASY_HIMALI_TT",
+        "Preeti->Preeti"
+      ],
+      "fonts_preserved": [
+        "Aptos",
+        "TimesNewRomanPSMT"
+      ]
+    },
+    {
+      "doc_id": "nrb_mp_2082_83_midterm_ne",
+      "source": "NRB",
+      "language": "ne",
+      "pages": 8,
+      "total_chars": 13241,
+      "devanagari_ratio": 0.876,
+      "ascii_letter_ratio": 0.011,
+      "replacement_chars": 0,
+      "deduped_fake_bold_lines": 0,
+      "fonts_converted": [
+        "FontasyHimali->FONTASY_HIMALI_TT",
+        "Preeti->Preeti",
+        "PreetiBold->Preeti"
+      ],
+      "fonts_preserved": [
+        "Calibri",
+        "TimesNewRomanPSMT"
+      ]
+    },
+    {
+      "doc_id": "nrb_ud_abc_2082_ne",
+      "source": "NRB",
+      "language": "ne",
+      "pages": 453,
+      "total_chars": 868609,
+      "devanagari_ratio": 0.602,
+      "ascii_letter_ratio": 0.355,
+      "replacement_chars": 0,
+      "deduped_fake_bold_lines": 0,
+      "fonts_converted": [
+        "BishallTTNormal->FONTASY_HIMALI_TT",
+        "FONTASYHIMALITTNORMAL->FONTASY_HIMALI_TT",
+        "FontasyHimali->FONTASY_HIMALI_TT",
+        "Kantipur->Kantipur",
+        "Preeti->Preeti",
+        "Sama->Preeti"
+      ],
+      "fonts_preserved": [
+        "Arial-BoldMT",
+        "Arial-ItalicMT",
+        "ArialMT",
+        "Calibri",
+        "Calibri-Bold",
+        "CourierNewPSMT",
+        "MonotypeSorts",
+        "SegoeUI",
+        "SpinsEXT",
+        "SymbolMT",
+        "Times-Bold",
+        "Times-Roman",
+        "TimesNewRomanPS-BoldItalicMT",
+        "TimesNewRomanPS-BoldMT",
+        "TimesNewRomanPS-ItalicMT",
+        "TimesNewRomanPSMT",
+        "Wingdings-Regular",
+        "Wingdings2"
+      ]
+    },
+    {
+      "doc_id": "nrb_ud_psd_2082_ne",
+      "source": "NRB",
+      "language": "ne",
+      "pages": 91,
+      "total_chars": 115048,
+      "devanagari_ratio": 0.845,
+      "ascii_letter_ratio": 0.113,
+      "replacement_chars": 0,
+      "deduped_fake_bold_lines": 0,
+      "fonts_converted": [
+        "Bishall->FONTASY_HIMALI_TT",
+        "FONTASY_HIMALI_TT->FONTASY_HIMALI_TT",
+        "Fontasy Himali->FONTASY_HIMALI_TT",
+        "Preeti->Preeti"
+      ],
+      "fonts_preserved": [
+        "Calibri",
+        "Symbol",
+        "Times",
+        "Times New Roman",
+        "Times New Roman,Bold"
+      ]
+    },
+    {
+      "doc_id": "sebon_securities_act_2063_ne",
+      "source": "SEBON",
+      "language": "ne",
+      "pages": 29,
+      "total_chars": 71836,
+      "devanagari_ratio": 0.973,
+      "ascii_letter_ratio": 0.0,
+      "replacement_chars": 0,
+      "deduped_fake_bold_lines": 0,
+      "fonts_converted": [
+        "Preeti->Preeti"
+      ],
+      "fonts_preserved": [
+        "Arial-BoldMT",
+        "ArialMT",
+        "TimesNewRomanPS-BoldMT",
+        "TimesNewRomanPSMT"
+      ]
+    },
+    {
+      "doc_id": "sebon_securities_reg_issue_2073_ne",
+      "source": "SEBON",
+      "language": "ne",
+      "pages": 54,
+      "total_chars": 101363,
+      "devanagari_ratio": 0.943,
+      "ascii_letter_ratio": 0.003,
+      "replacement_chars": 0,
+      "deduped_fake_bold_lines": 0,
+      "fonts_converted": [
+        "FONTASYHIMALITTNORMAL->FONTASY_HIMALI_TT",
+        "Preeti->Preeti"
+      ],
+      "fonts_preserved": [
+        "ArialMT",
+        "Calibri",
+        "Century",
+        "TimesNewRomanPSMT"
+      ]
+    },
+    {
+      "doc_id": "sebon_public_issue_dir_2073_ne",
+      "source": "SEBON",
+      "language": "ne",
+      "pages": 11,
+      "total_chars": 20435,
+      "devanagari_ratio": 0.929,
+      "ascii_letter_ratio": 0.0,
+      "replacement_chars": 0,
+      "deduped_fake_bold_lines": 0,
+      "fonts_converted": [
+        "FONTASYHIMALITTNORMAL->FONTASY_HIMALI_TT",
+        "Preeti->Preeti"
+      ],
+      "fonts_preserved": [
+        "Arial-BoldMT",
+        "ArialMT",
+        "Calibri",
+        "Century",
+        "TimesNewRomanPS-BoldMT",
+        "TimesNewRomanPSMT"
+      ]
+    },
+    {
+      "doc_id": "sebon_margin_trading_dir_2082_ne",
+      "source": "SEBON",
+      "language": "ne",
+      "pages": 10,
+      "total_chars": 10289,
+      "devanagari_ratio": 0.933,
+      "ascii_letter_ratio": 0.037,
+      "replacement_chars": 0,
+      "deduped_fake_bold_lines": 0,
+      "fonts_converted": [
+        "Preeti->Preeti"
+      ],
+      "fonts_preserved": [
+        "TimesNewRomanPS-BoldMT",
+        "TimesNewRomanPSMT"
+      ]
+    },
+    {
+      "doc_id": "sebon_mutual_fund_reg_2067_ne",
+      "source": "SEBON",
+      "language": "ne",
+      "pages": 27,
+      "total_chars": 52189,
+      "devanagari_ratio": 0.928,
+      "ascii_letter_ratio": 0.0,
+      "replacement_chars": 0,
+      "deduped_fake_bold_lines": 0,
+      "fonts_converted": [
+        "FONTASYHIMALITTNORMAL->FONTASY_HIMALI_TT",
+        "Preeti->Preeti"
+      ],
+      "fonts_preserved": [
+        "Century",
+        "TimesNewRomanPS-BoldMT",
+        "TimesNewRomanPSMT"
+      ]
+    },
+    {
+      "doc_id": "sebon_broker_dealer_reg_2064_ne",
+      "source": "SEBON",
+      "language": "ne",
+      "pages": 34,
+      "total_chars": 55004,
+      "devanagari_ratio": 0.872,
+      "ascii_letter_ratio": 0.062,
+      "replacement_chars": 0,
+      "deduped_fake_bold_lines": 0,
+      "fonts_converted": [
+        "FONTASY_ HIMALI_ TT->FONTASY_HIMALI_TT",
+        "FONTASY_HIMALI_TT->FONTASY_HIMALI_TT",
+        "Preeti->Preeti"
+      ],
+      "fonts_preserved": [
+        "Arial Black",
+        "Calibri",
+        "Calibri,Bold",
+        "Times New Roman",
+        "Times New Roman,Bold"
+      ]
+    },
+    {
+      "doc_id": "sebon_merchant_banker_reg_2064_ne",
+      "source": "SEBON",
+      "language": "ne",
+      "pages": 19,
+      "total_chars": 38125,
+      "devanagari_ratio": 0.941,
+      "ascii_letter_ratio": 0.0,
+      "replacement_chars": 0,
+      "deduped_fake_bold_lines": 0,
+      "fonts_converted": [
+        "FONTASYHIMALITTNORMAL->FONTASY_HIMALI_TT",
+        "Preeti->Preeti"
+      ],
+      "fonts_preserved": [
+        "Harrington",
+        "TimesNewRomanPS-BoldMT",
+        "TimesNewRomanPSMT"
+      ]
+    },
+    {
+      "doc_id": "sebon_stock_exchange_op_reg_2064_ne",
+      "source": "SEBON",
+      "language": "ne",
+      "pages": 19,
+      "total_chars": 35538,
+      "devanagari_ratio": 0.95,
+      "ascii_letter_ratio": 0.0,
+      "replacement_chars": 0,
+      "deduped_fake_bold_lines": 0,
+      "fonts_converted": [
+        "Preeti->Preeti"
+      ],
+      "fonts_preserved": [
+        "ArialMT",
+        "TimesNewRomanPS-BoldMT",
+        "TimesNewRomanPSMT"
+      ]
+    },
+    {
+      "doc_id": "sebon_credit_rating_reg_2068_ne",
+      "source": "SEBON",
+      "language": "ne",
+      "pages": 19,
+      "total_chars": 35987,
+      "devanagari_ratio": 0.948,
+      "ascii_letter_ratio": 0.0,
+      "replacement_chars": 0,
+      "deduped_fake_bold_lines": 0,
+      "fonts_converted": [
+        "Preeti->Preeti"
+      ],
+      "fonts_preserved": [
+        "Arial-BoldMT",
+        "ArialMT",
+        "TimesNewRomanPS-BoldMT",
+        "TimesNewRomanPSMT"
+      ]
+    },
+    {
+      "doc_id": "sebon_corp_governance_dir_2074_ne",
+      "source": "SEBON",
+      "language": "ne",
+      "pages": 12,
+      "total_chars": 18912,
+      "devanagari_ratio": 0.963,
+      "ascii_letter_ratio": 0.0,
+      "replacement_chars": 0,
+      "deduped_fake_bold_lines": 0,
+      "fonts_converted": [
+        "FONTASYHIMALITTNORMAL->FONTASY_HIMALI_TT",
+        "Preeti->Preeti"
+      ],
+      "fonts_preserved": [
+        "Calibri",
+        "Cambria",
+        "Cambria-Bold",
+        "TimesNewRomanPSMT"
+      ]
+    },
+    {
+      "doc_id": "nepse_listing_bylaws_2075_ne",
+      "source": "NEPSE",
+      "language": "ne",
+      "pages": 18,
+      "total_chars": 26336,
+      "devanagari_ratio": 0.932,
+      "ascii_letter_ratio": 0.0,
+      "replacement_chars": 0,
+      "deduped_fake_bold_lines": 0,
+      "fonts_converted": [
+        "PCSNEPALINormal->PCS NEPALI",
+        "Preeti->Preeti"
+      ],
+      "fonts_preserved": [
+        "Calibri",
+        "Calibri-Bold",
+        "TimesNewRomanPSMT"
+      ]
+    },
+    {
+      "doc_id": "nepse_trading_bylaws_2075_ne",
+      "source": "NEPSE",
+      "language": "ne",
+      "pages": 14,
+      "total_chars": 26931,
+      "devanagari_ratio": 0.941,
+      "ascii_letter_ratio": 0.0,
+      "replacement_chars": 0,
+      "deduped_fake_bold_lines": 0,
+      "fonts_converted": [
+        "Anuradha->FONTASY_HIMALI_TT",
+        "FONTASY_HIMALI_TT->FONTASY_HIMALI_TT",
+        "Preeti->Preeti"
+      ],
+      "fonts_preserved": [
+        "Century",
+        "MS Mincho",
+        "Times New Roman"
+      ]
+    },
+    {
+      "doc_id": "nepse_listing_trading_reg_2075_ne",
+      "source": "NEPSE",
+      "language": "ne",
+      "pages": 11,
+      "total_chars": 19605,
+      "devanagari_ratio": 0.969,
+      "ascii_letter_ratio": 0.0,
+      "replacement_chars": 0,
+      "deduped_fake_bold_lines": 0,
+      "fonts_converted": [
+        "FontasyHimali->FONTASY_HIMALI_TT",
+        "Preeti->Preeti"
+      ],
+      "fonts_preserved": []
+    },
+    {
+      "doc_id": "nepse_clearing_settlement_bylaws_2069_ne",
+      "source": "NEPSE",
+      "language": "ne",
+      "pages": 13,
+      "total_chars": 25698,
+      "devanagari_ratio": 0.948,
+      "ascii_letter_ratio": 0.002,
+      "replacement_chars": 0,
+      "deduped_fake_bold_lines": 0,
+      "fonts_converted": [
+        "FONTASYHIMALITTNORMAL->FONTASY_HIMALI_TT",
+        "Preeti->Preeti"
+      ],
+      "fonts_preserved": [
+        "Calibri",
+        "Century",
+        "TimesNewRomanPSMT"
+      ]
+    },
+    {
+      "doc_id": "nepse_cds_bylaws_2068_ne",
+      "source": "NEPSE",
+      "language": "ne",
+      "pages": 85,
+      "total_chars": 156742,
+      "devanagari_ratio": 0.91,
+      "ascii_letter_ratio": 0.034,
+      "replacement_chars": 0,
+      "deduped_fake_bold_lines": 0,
+      "fonts_converted": [
+        "FONTASYHIMALITTNORMAL->FONTASY_HIMALI_TT",
+        "Preeti->Preeti"
+      ],
+      "fonts_preserved": [
+        "Arial-BoldMT",
+        "ArialMT",
+        "Century",
+        "Tahoma",
+        "TimesNewRomanPS-BoldMT",
+        "TimesNewRomanPSMT"
+      ]
+    }
+  ],
+  "skipped_for_vision_ocr": [
+    "nrb_mp_2083_84_ne"
+  ]
+}

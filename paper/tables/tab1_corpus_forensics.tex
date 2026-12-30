@@ -1,0 +1,28 @@
+\begin{table*}[t]
+\centering
+\caption{Summary of the Nepali Financial Regulatory Corpus (23 Official PDFs, 1,068 Pages) and Span-Level PDF Encoding / \texttt{ToUnicode} CMap Forensics Audit.}
+\label{tab:corpus_forensics}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrrl}
+\toprule
+\textbf{Partition / Encoding Class} & \textbf{Authorities / Scope} & \textbf{Docs} & \textbf{Pages} & \textbf{Chunks} & \textbf{Words} & \textbf{Extraction \& Forensics Protocol} \\
+\midrule
+\multicolumn{7}{l}{\textit{Panel A: Regulatory Authority \& Language Distribution (Post-Chunking Corpus)}} \\
+Nepal Rastra Bank (NRB) & Monetary Policy \& Unified Dir. & 8 & 774 & 837 & 225,406 & Span-level TTF + Gemini Vision OCR (1 doc) \\
+Securities Board (SEBON) & Acts, Issue \& Market Regs. & 10 & 195 & 356 & 80,728 & Span-level Preeti/Himali/Kantipur $\to$ UTF-8 \\
+Nepal Stock Exchange (NEPSE) & Listing, Trading \& CDS Bylaws & 5 & 99 & 201 & 45,429 & Span-level Preeti/PCS $\to$ UTF-8 \\
+\addlinespace[2pt]
+Nepali Primary Index (\texttt{ne}) & Cross-Script Benchmark Target & 22 & 1,011 & 1,336 & 334,343 & 260-word target (340 split, $\le$377 merged) \\
+Parallel English Holdout (\texttt{en}) & Leakage Ablation (\texttt{nrb\_mp\_2082\_83\_en}) & 1 & 57 & 58 & 17,220 & Excluded from primary index (Guardrail 1) \\
+\textbf{Total Extracted Collection} & \textbf{326 Unique Statutory Sections} & \textbf{23} & \textbf{1,068} & \textbf{1,394} & \textbf{351,563} & \textbf{0 heuristic CMap/PUA/TOC flags post-clean} \\
+\midrule
+\multicolumn{7}{l}{\textit{Panel B: Automated PDF Font \& Devanagari \texttt{ToUnicode} CMap Forensics Classification}} \\
+\texttt{LEGACY\_PREETI\_FONT} & Mixed Legacy TTF + ASCII Spans & 20 & 1,002 & 1,316 & 329,374 & Split-span matra merge + fake-bold dedup \\
+\texttt{CLEAN\_UNICODE\_DEVANAGARI} & \texttt{nrb\_mp\_2083\_84\_q1\_ne.pdf} & 1 & 5 & 14 & 3,524 & 0.00 struct.\ errors/1k; direct NFC parse \\
+\texttt{CLEAN\_ENGLISH} & \texttt{nrb\_mp\_2082\_83\_en.pdf} & 1 & 57 & 58 & 17,220 & Direct UTF-8 layout extraction \\
+\texttt{CMAP\_CORRUPTED\_VISION\_OCR} & \texttt{nrb\_mp\_2083\_84\_ne.pdf} & 1 & 4 & 6 & 1,445 & 96.9\% Dev.\ ratio, \textbf{46.37} struct.\ err/1k $\to$ 200-DPI OCR \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}

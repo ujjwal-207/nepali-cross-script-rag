@@ -1,0 +1,107 @@
+% =============================================================================
+% When Scripts Collide: Benchmarking Cross-Script Hybrid Retrieval-Augmented
+% Generation for Nepali Financial Regulations Across Devanagari, Romanized
+% Nepali, and English
+%
+% Compiler: XeLaTeX / Tectonic (.venv/bin/tectonic -X compile paper/main.tex)
+% Double-Blind Toggle: Set \anonymoustrue for double-blind journal review
+% (e.g., Springer Language Resources and Evaluation); keep \anonymousfalse
+% for arXiv preprint, separate journal Title Page, and camera-ready builds.
+% =============================================================================
+\documentclass[10pt,twocolumn]{article}
+
+\newif\ifanonymous
+%DEFAULT_ANONYMOUS_FLAG%
+\anonymousfalse
+
+\usepackage[a4paper,top=1.85cm,bottom=2.0cm,left=1.65cm,right=1.65cm,columnsep=0.65cm]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{url}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[font=small,labelfont=bf,skip=5pt]{caption}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+
+% Primary Latin serif + native Devanagari script support via installed system fonts
+\setmainfont{FreeSerif}[
+  Ligatures=TeX,
+  Scale=1.0
+]
+\setsansfont{FreeSans}
+\setmonofont{FreeMono}[Scale=0.86]
+\newfontfamily\devfont{Noto Serif Devanagari}[Script=Devanagari,Scale=0.95]
+\newcommand{\dev}[1]{{\devfont #1}}
+
+\definecolor{linkblue}{HTML}{005A9C}
+\usepackage[
+  colorlinks=true,
+  linkcolor=linkblue,
+  citecolor=linkblue,
+  urlcolor=linkblue
+]{hyperref}
+
+% Compact academic section headings
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.5em}{}
+\titleformat{\subsubsection}{\normalsize\itshape}{\thesubsubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{1.8ex plus 0.4ex minus 0.2ex}{0.9ex plus 0.2ex}
+\titlespacing*{\subsection}{0pt}{1.4ex plus 0.3ex minus 0.2ex}{0.6ex plus 0.1ex}
+\titlespacing*{\subsubsection}{0pt}{1.0ex plus 0.2ex minus 0.1ex}{0.4ex}
+
+\setlength{\bibsep}{2.5pt plus 0.3ex}
+\setlength{\emergencystretch}{1.5em}
+\setlist[itemize]{leftmargin=1.35em,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=1.5em,itemsep=2pt,topsep=3pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancyhead[L]{\footnotesize\itshape When Scripts Collide: Cross-Script Hybrid RAG for Nepali Financial Regulations}
+\ifanonymous
+  \fancyhead[R]{\footnotesize\itshape Double-Blind Review Manuscript}
+\else
+  \fancyhead[R]{\footnotesize\itshape U. Nepal (2026)}
+\fi
+\fancyfoot[C]{\footnotesize\thepage}
+
+\title{\vspace{-0.8em}\Large\bfseries When Scripts Collide: Benchmarking Cross-Script Hybrid Retrieval-Augmented Generation for Nepali Financial Regulations Across Devanagari, Romanized Nepali, and English}
+
+\ifanonymous
+  \author{
+    \textbf{Anonymous Author(s)}\\
+    \textit{Affiliation and contact details withheld for double-blind peer review}
+  }
+\else
+  \author{
+    \textbf{Ujjwal Nepal}\\
+    Independent Researcher, Kathmandu, Nepal\\
+    \texttt{ujjwalnepal715@gmail.com}
+  }
+\fi
+
+\date{}
+
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\input{sections/01_abstract}
+\input{sections/02_introduction}
+\input{sections/03_related_work}
+\input{sections/04_corpus_and_forensics}
+\input{sections/05_benchmark_and_methodology}
+\input{sections/06_results_and_ablations}
+\input{sections/07_error_analysis_and_discussion}
+\input{sections/08_limitations_ethics_conclusion}
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\input{sections/09_appendix}
+
+\end{document}

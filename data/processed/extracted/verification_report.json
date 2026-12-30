@@ -1,0 +1,762 @@
+{
+  "total_docs": 23,
+  "passed_docs": 23,
+  "failed_docs": 0,
+  "failures": [],
+  "documents": [
+    {
+      "doc_id": "nrb_mp_2083_84_ne",
+      "source": "NRB",
+      "language": "ne",
+      "pdf_pages": 4,
+      "extracted_pages": 4,
+      "methods": [
+        "vision_ocr_verified"
+      ],
+      "cmap_audit": {
+        "total_chars": 6854,
+        "devanagari_chars": 6645,
+        "devanagari_ratio": 0.97,
+        "virama_then_matra_count": 0,
+        "double_matra_count": 0,
+        "double_virama_count": 0,
+        "space_before_combining_count": 0,
+        "replacement_char_count": 0,
+        "pua_char_count": 0,
+        "known_corrupt_token_count": 0,
+        "structural_error_per_1k": 0.0,
+        "corrupt_token_per_1k": 0.0,
+        "severity": "clean",
+        "is_cmap_corrupted": false,
+        "examples": {}
+      },
+      "passed": true,
+      "issues": []
+    },
+    {
+      "doc_id": "nrb_mp_2083_84_q1_ne",
+      "source": "NRB",
+      "language": "ne",
+      "pdf_pages": 5,
+      "extracted_pages": 5,
+      "methods": [
+        "pymupdf_font_aware_npttf2utf",
+        "pymupdf_unicode_direct"
+      ],
+      "cmap_audit": {
+        "total_chars": 10623,
+        "devanagari_chars": 10200,
+        "devanagari_ratio": 0.96,
+        "virama_then_matra_count": 0,
+        "double_matra_count": 0,
+        "double_virama_count": 0,
+        "space_before_combining_count": 0,
+        "replacement_char_count": 0,
+        "pua_char_count": 0,
+        "known_corrupt_token_count": 0,
+        "structural_error_per_1k": 0.0,
+        "corrupt_token_per_1k": 0.0,
+        "severity": "clean",
+        "is_cmap_corrupted": false,
+        "examples": {}
+      },
+      "passed": true,
+      "issues": []
+    },
+    {
+      "doc_id": "nrb_mp_2082_83_ne",
+      "source": "NRB",
+      "language": "ne",
+      "pdf_pages": 54,
+      "extracted_pages": 54,
+      "methods": [
+        "pymupdf_font_aware_npttf2utf"
+      ],
+      "cmap_audit": {
+        "total_chars": 93421,
+        "devanagari_chars": 84190,
+        "devanagari_ratio": 0.901,
+        "virama_then_matra_count": 0,
+        "double_matra_count": 2,
+        "double_virama_count": 0,
+        "space_before_combining_count": 0,
+        "replacement_char_count": 0,
+        "pua_char_count": 0,
+        "known_corrupt_token_count": 0,
+        "structural_error_per_1k": 0.02,
+        "corrupt_token_per_1k": 0.0,
+        "severity": "minor_artifacts",
+        "is_cmap_corrupted": false,
+        "examples": {
+          "double_matra": [
+            "–१९ महामारीेपश्चात् क्",
+            "ेशन २०८१ काो इ.प्रा. १"
+          ]
+        }
+      },
+      "passed": true,
+      "issues": []
+    },
+    {
+      "doc_id": "nrb_mp_2082_83_en",
+      "source": "NRB",
+      "language": "en",
+      "pdf_pages": 57,
+      "extracted_pages": 57,
+      "methods": [
+        "pymupdf_unicode_direct"
+      ],
+      "cmap_audit": {
+        "total_chars": 96360,
+        "devanagari_chars": 0,
+        "devanagari_ratio": 0.0,
+        "virama_then_matra_count": 0,
+        "double_matra_count": 0,
+        "double_virama_count": 0,
+        "space_before_combining_count": 0,
+        "replacement_char_count": 0,
+        "pua_char_count": 0,
+        "known_corrupt_token_count": 0,
+        "structural_error_per_1k": 0.0,
+        "corrupt_token_per_1k": 0.0,
+        "severity": "clean",
+        "is_cmap_corrupted": false,
+        "examples": {}
+      },
+      "passed": true,
+      "issues": []
+    },
+    {
+      "doc_id": "nrb_mp_2082_83_annual_ne",
+      "source": "NRB",
+      "language": "ne",
+      "pdf_pages": 21,
+      "extracted_pages": 21,
+      "methods": [
+        "pymupdf_font_aware_npttf2utf"
+      ],
+      "cmap_audit": {
+        "total_chars": 33774,
+        "devanagari_chars": 31415,
+        "devanagari_ratio": 0.93,
+        "virama_then_matra_count": 0,
+        "double_matra_count": 0,
+        "double_virama_count": 0,
+        "space_before_combining_count": 0,
+        "replacement_char_count": 0,
+        "pua_char_count": 0,
+        "known_corrupt_token_count": 0,
+        "structural_error_per_1k": 0.0,
+        "corrupt_token_per_1k": 0.0,
+        "severity": "clean",
+        "is_cmap_corrupted": false,
+        "examples": {}
+      },
+      "passed": true,
+      "issues": []
+    },
+    {
+      "doc_id": "nrb_mp_2082_83_midterm_ne",
+      "source": "NRB",
+      "language": "ne",
+      "pdf_pages": 8,
+      "extracted_pages": 8,
+      "methods": [
+        "pymupdf_font_aware_npttf2utf"
+      ],
+      "cmap_audit": {
+        "total_chars": 13241,
+        "devanagari_chars": 11597,
+        "devanagari_ratio": 0.876,
+        "virama_then_matra_count": 0,
+        "double_matra_count": 2,
+        "double_virama_count": 0,
+        "space_before_combining_count": 0,
+        "replacement_char_count": 0,
+        "pua_char_count": 0,
+        "known_corrupt_token_count": 0,
+        "structural_error_per_1k": 0.17,
+        "corrupt_token_per_1k": 0.0,
+        "severity": "minor_artifacts",
+        "is_cmap_corrupted": false,
+        "examples": {
+          "double_matra": [
+            "जा भुक्तानीे तालिका पर",
+            "िदेशी लगानीेबाट आर्जित"
+          ]
+        }
+      },
+      "passed": true,
+      "issues": []
+    },
+    {
+      "doc_id": "nrb_ud_abc_2082_ne",
+      "source": "NRB",
+      "language": "ne",
+      "pdf_pages": 453,
+      "extracted_pages": 453,
+      "methods": [
+        "pymupdf_font_aware_npttf2utf",
+        "pymupdf_unicode_direct"
+      ],
+      "cmap_audit": {
+        "total_chars": 868609,
+        "devanagari_chars": 522733,
+        "devanagari_ratio": 0.602,
+        "virama_then_matra_count": 8,
+        "double_matra_count": 34,
+        "double_virama_count": 0,
+        "space_before_combining_count": 0,
+        "replacement_char_count": 0,
+        "pua_char_count": 0,
+        "known_corrupt_token_count": 0,
+        "structural_error_per_1k": 0.08,
+        "corrupt_token_per_1k": 0.0,
+        "severity": "minor_artifacts",
+        "is_cmap_corrupted": false,
+        "examples": {
+          "virama_then_matra": [
+            "कृत कार्यर्िवधि, २०८२”",
+            "कृत कार्यर्िवधि, २०७५”",
+            "्धी कार्यर्िवधि, २०८२”"
+          ],
+          "double_matra": [
+            "तथा आम्दानीे विश्लेषण",
+            "तथा आम्दानीे विश्लेषण",
+            "तथा आम्दानीे विश्लेषण"
+          ]
+        }
+      },
+      "passed": true,
+      "issues": []
+    },
+    {
+      "doc_id": "nrb_ud_psd_2082_ne",
+      "source": "NRB",
+      "language": "ne",
+      "pdf_pages": 91,
+      "extracted_pages": 91,
+      "methods": [
+        "pymupdf_font_aware_npttf2utf",
+        "pymupdf_unicode_direct"
+      ],
+      "cmap_audit": {
+        "total_chars": 115048,
+        "devanagari_chars": 97265,
+        "devanagari_ratio": 0.845,
+        "virama_then_matra_count": 0,
+        "double_matra_count": 3,
+        "double_virama_count": 0,
+        "space_before_combining_count": 0,
+        "replacement_char_count": 0,
+        "pua_char_count": 0,
+        "known_corrupt_token_count": 0,
+        "structural_error_per_1k": 0.03,
+        "corrupt_token_per_1k": 0.0,
+        "severity": "minor_artifacts",
+        "is_cmap_corrupted": false,
+        "examples": {
+          "double_matra": [
+            "ra जडान गरीे निरन्तर अ",
+            "ने छ । नियुिक्त भएको १",
+            "CFT प्रणालीे, जोखिम व्"
+          ]
+        }
+      },
+      "passed": true,
+      "issues": []
+    },
+    {
+      "doc_id": "sebon_securities_act_2063_ne",
+      "source": "SEBON",
+      "language": "ne",
+      "pdf_pages": 29,
+      "extracted_pages": 29,
+      "methods": [
+        "pymupdf_font_aware_npttf2utf"
+      ],
+      "cmap_audit": {
+        "total_chars": 71836,
+        "devanagari_chars": 69864,
+        "devanagari_ratio": 0.973,
+        "virama_then_matra_count": 0,
+        "double_matra_count": 1,
+        "double_virama_count": 0,
+        "space_before_combining_count": 0,
+        "replacement_char_count": 0,
+        "pua_char_count": 0,
+        "known_corrupt_token_count": 0,
+        "structural_error_per_1k": 0.01,
+        "corrupt_token_per_1k": 0.0,
+        "severity": "minor_artifacts",
+        "is_cmap_corrupted": false,
+        "examples": {
+          "double_matra": [
+            "ले चार महनिाभित्र बोर्"
+          ]
+        }
+      },
+      "passed": true,
+      "issues": []
+    },
+    {
+      "doc_id": "sebon_securities_reg_issue_2073_ne",
+      "source": "SEBON",
+      "language": "ne",
+      "pdf_pages": 54,
+      "extracted_pages": 54,
+      "methods": [
+        "pymupdf_font_aware_npttf2utf"
+      ],
+      "cmap_audit": {
+        "total_chars": 101363,
+        "devanagari_chars": 95597,
+        "devanagari_ratio": 0.943,
+        "virama_then_matra_count": 1,
+        "double_matra_count": 2,
+        "double_virama_count": 1,
+        "space_before_combining_count": 0,
+        "replacement_char_count": 0,
+        "pua_char_count": 0,
+        "known_corrupt_token_count": 0,
+        "structural_error_per_1k": 0.04,
+        "corrupt_token_per_1k": 0.0,
+        "severity": "minor_artifacts",
+        "is_cmap_corrupted": false,
+        "examples": {
+          "virama_then_matra": [
+            "जारी गनर््ु पूर्व सार"
+          ],
+          "double_matra": [
+            "्रयोजनको लािग अंकित मू",
+            "डफाँड गर्नुृ पर्ने समय"
+          ],
+          "double_virama": [
+            "र जारी गनर््ु पूर्व सा"
+          ]
+        }
+      },
+      "passed": true,
+      "issues": []
+    },
+    {
+      "doc_id": "sebon_public_issue_dir_2073_ne",
+      "source": "SEBON",
+      "language": "ne",
+      "pdf_pages": 11,
+      "extracted_pages": 11,
+      "methods": [
+        "pymupdf_font_aware_npttf2utf"
+      ],
+      "cmap_audit": {
+        "total_chars": 20435,
+        "devanagari_chars": 18978,
+        "devanagari_ratio": 0.929,
+        "virama_then_matra_count": 0,
+        "double_matra_count": 0,
+        "double_virama_count": 0,
+        "space_before_combining_count": 0,
+        "replacement_char_count": 0,
+        "pua_char_count": 0,
+        "known_corrupt_token_count": 0,
+        "structural_error_per_1k": 0.0,
+        "corrupt_token_per_1k": 0.0,
+        "severity": "clean",
+        "is_cmap_corrupted": false,
+        "examples": {}
+      },
+      "passed": true,
+      "issues": []
+    },
+    {
+      "doc_id": "sebon_margin_trading_dir_2082_ne",
+      "source": "SEBON",
+      "language": "ne",
+      "pdf_pages": 10,
+      "extracted_pages": 10,
+      "methods": [
+        "pymupdf_font_aware_npttf2utf"
+      ],
+      "cmap_audit": {
+        "total_chars": 10289,
+        "devanagari_chars": 9598,
+        "devanagari_ratio": 0.933,
+        "virama_then_matra_count": 0,
+        "double_matra_count": 0,
+        "double_virama_count": 0,
+        "space_before_combining_count": 0,
+        "replacement_char_count": 0,
+        "pua_char_count": 0,
+        "known_corrupt_token_count": 0,
+        "structural_error_per_1k": 0.0,
+        "corrupt_token_per_1k": 0.0,
+        "severity": "clean",
+        "is_cmap_corrupted": false,
+        "examples": {}
+      },
+      "passed": true,
+      "issues": []
+    },
+    {
+      "doc_id": "sebon_mutual_fund_reg_2067_ne",
+      "source": "SEBON",
+      "language": "ne",
+      "pdf_pages": 27,
+      "extracted_pages": 27,
+      "methods": [
+        "pymupdf_font_aware_npttf2utf",
+        "pymupdf_unicode_direct"
+      ],
+      "cmap_audit": {
+        "total_chars": 52189,
+        "devanagari_chars": 48399,
+        "devanagari_ratio": 0.927,
+        "virama_then_matra_count": 1,
+        "double_matra_count": 1,
+        "double_virama_count": 0,
+        "space_before_combining_count": 0,
+        "replacement_char_count": 0,
+        "pua_char_count": 0,
+        "known_corrupt_token_count": 0,
+        "structural_error_per_1k": 0.04,
+        "corrupt_token_per_1k": 0.0,
+        "severity": "minor_artifacts",
+        "is_cmap_corrupted": false,
+        "examples": {
+          "virama_then_matra": [
+            "्नु पर्नेर्े विवरणहरुक"
+          ],
+          "double_matra": [
+            "ो भन्दा बढीे स्वामित्व"
+          ]
+        }
+      },
+      "passed": true,
+      "issues": []
+    },
+    {
+      "doc_id": "sebon_broker_dealer_reg_2064_ne",
+      "source": "SEBON",
+      "language": "ne",
+      "pdf_pages": 34,
+      "extracted_pages": 34,
+      "methods": [
+        "pymupdf_font_aware_npttf2utf"
+      ],
+      "cmap_audit": {
+        "total_chars": 55004,
+        "devanagari_chars": 47946,
+        "devanagari_ratio": 0.872,
+        "virama_then_matra_count": 1,
+        "double_matra_count": 0,
+        "double_virama_count": 0,
+        "space_before_combining_count": 0,
+        "replacement_char_count": 0,
+        "pua_char_count": 0,
+        "known_corrupt_token_count": 0,
+        "structural_error_per_1k": 0.02,
+        "corrupt_token_per_1k": 0.0,
+        "severity": "minor_artifacts",
+        "is_cmap_corrupted": false,
+        "examples": {
+          "virama_then_matra": [
+            "िच्छेद ३ प्ूँजी तथा स्"
+          ]
+        }
+      },
+      "passed": true,
+      "issues": []
+    },
+    {
+      "doc_id": "sebon_merchant_banker_reg_2064_ne",
+      "source": "SEBON",
+      "language": "ne",
+      "pdf_pages": 19,
+      "extracted_pages": 19,
+      "methods": [
+        "pymupdf_font_aware_npttf2utf"
+      ],
+      "cmap_audit": {
+        "total_chars": 38125,
+        "devanagari_chars": 35884,
+        "devanagari_ratio": 0.941,
+        "virama_then_matra_count": 0,
+        "double_matra_count": 0,
+        "double_virama_count": 0,
+        "space_before_combining_count": 0,
+        "replacement_char_count": 0,
+        "pua_char_count": 0,
+        "known_corrupt_token_count": 0,
+        "structural_error_per_1k": 0.0,
+        "corrupt_token_per_1k": 0.0,
+        "severity": "clean",
+        "is_cmap_corrupted": false,
+        "examples": {}
+      },
+      "passed": true,
+      "issues": []
+    },
+    {
+      "doc_id": "sebon_stock_exchange_op_reg_2064_ne",
+      "source": "SEBON",
+      "language": "ne",
+      "pdf_pages": 19,
+      "extracted_pages": 19,
+      "methods": [
+        "pymupdf_font_aware_npttf2utf"
+      ],
+      "cmap_audit": {
+        "total_chars": 35538,
+        "devanagari_chars": 33759,
+        "devanagari_ratio": 0.95,
+        "virama_then_matra_count": 0,
+        "double_matra_count": 1,
+        "double_virama_count": 0,
+        "space_before_combining_count": 0,
+        "replacement_char_count": 0,
+        "pua_char_count": 0,
+        "known_corrupt_token_count": 0,
+        "structural_error_per_1k": 0.03,
+        "corrupt_token_per_1k": 0.0,
+        "severity": "minor_artifacts",
+        "is_cmap_corrupted": false,
+        "examples": {
+          "double_matra": [
+            "रमुखको नियुिक्त संचालक"
+          ]
+        }
+      },
+      "passed": true,
+      "issues": []
+    },
+    {
+      "doc_id": "sebon_credit_rating_reg_2068_ne",
+      "source": "SEBON",
+      "language": "ne",
+      "pdf_pages": 19,
+      "extracted_pages": 19,
+      "methods": [
+        "pymupdf_font_aware_npttf2utf"
+      ],
+      "cmap_audit": {
+        "total_chars": 35987,
+        "devanagari_chars": 34132,
+        "devanagari_ratio": 0.948,
+        "virama_then_matra_count": 0,
+        "double_matra_count": 3,
+        "double_virama_count": 0,
+        "space_before_combining_count": 0,
+        "replacement_char_count": 0,
+        "pua_char_count": 0,
+        "known_corrupt_token_count": 0,
+        "structural_error_per_1k": 0.09,
+        "corrupt_token_per_1k": 0.0,
+        "severity": "minor_artifacts",
+        "is_cmap_corrupted": false,
+        "examples": {
+          "double_matra": [
+            "हायक कम्पनीे दर्ता भएक",
+            "ेको जानकारीे तीस दिनभि",
+            "िट वर्थर्नीेस) मा असर"
+          ]
+        }
+      },
+      "passed": true,
+      "issues": []
+    },
+    {
+      "doc_id": "sebon_corp_governance_dir_2074_ne",
+      "source": "SEBON",
+      "language": "ne",
+      "pdf_pages": 12,
+      "extracted_pages": 12,
+      "methods": [
+        "pymupdf_font_aware_npttf2utf"
+      ],
+      "cmap_audit": {
+        "total_chars": 18912,
+        "devanagari_chars": 18207,
+        "devanagari_ratio": 0.963,
+        "virama_then_matra_count": 0,
+        "double_matra_count": 2,
+        "double_virama_count": 0,
+        "space_before_combining_count": 0,
+        "replacement_char_count": 0,
+        "pua_char_count": 0,
+        "known_corrupt_token_count": 0,
+        "structural_error_per_1k": 0.11,
+        "corrupt_token_per_1k": 0.0,
+        "severity": "minor_artifacts",
+        "is_cmap_corrupted": false,
+        "examples": {
+          "double_matra": [
+            "्व हुने गरीे एक सञ्चाल",
+            "ो काम कारबूाहीको नियमि"
+          ]
+        }
+      },
+      "passed": true,
+      "issues": []
+    },
+    {
+      "doc_id": "nepse_listing_bylaws_2075_ne",
+      "source": "NEPSE",
+      "language": "ne",
+      "pdf_pages": 18,
+      "extracted_pages": 18,
+      "methods": [
+        "pymupdf_font_aware_npttf2utf"
+      ],
+      "cmap_audit": {
+        "total_chars": 26336,
+        "devanagari_chars": 24558,
+        "devanagari_ratio": 0.932,
+        "virama_then_matra_count": 0,
+        "double_matra_count": 0,
+        "double_virama_count": 0,
+        "space_before_combining_count": 0,
+        "replacement_char_count": 0,
+        "pua_char_count": 0,
+        "known_corrupt_token_count": 0,
+        "structural_error_per_1k": 0.0,
+        "corrupt_token_per_1k": 0.0,
+        "severity": "clean",
+        "is_cmap_corrupted": false,
+        "examples": {}
+      },
+      "passed": true,
+      "issues": []
+    },
+    {
+      "doc_id": "nepse_trading_bylaws_2075_ne",
+      "source": "NEPSE",
+      "language": "ne",
+      "pdf_pages": 14,
+      "extracted_pages": 14,
+      "methods": [
+        "pymupdf_font_aware_npttf2utf"
+      ],
+      "cmap_audit": {
+        "total_chars": 26931,
+        "devanagari_chars": 25350,
+        "devanagari_ratio": 0.941,
+        "virama_then_matra_count": 0,
+        "double_matra_count": 0,
+        "double_virama_count": 2,
+        "space_before_combining_count": 0,
+        "replacement_char_count": 0,
+        "pua_char_count": 0,
+        "known_corrupt_token_count": 0,
+        "structural_error_per_1k": 0.08,
+        "corrupt_token_per_1k": 0.0,
+        "severity": "minor_artifacts",
+        "is_cmap_corrupted": false,
+        "examples": {
+          "double_virama": [
+            "ारको फछर्र्््यौट गर्नमा",
+            "हिसाब फछर््यौटका लागि"
+          ]
+        }
+      },
+      "passed": true,
+      "issues": []
+    },
+    {
+      "doc_id": "nepse_listing_trading_reg_2075_ne",
+      "source": "NEPSE",
+      "language": "ne",
+      "pdf_pages": 11,
+      "extracted_pages": 11,
+      "methods": [
+        "pymupdf_font_aware_npttf2utf"
+      ],
+      "cmap_audit": {
+        "total_chars": 19605,
+        "devanagari_chars": 18993,
+        "devanagari_ratio": 0.969,
+        "virama_then_matra_count": 0,
+        "double_matra_count": 0,
+        "double_virama_count": 0,
+        "space_before_combining_count": 0,
+        "replacement_char_count": 0,
+        "pua_char_count": 0,
+        "known_corrupt_token_count": 0,
+        "structural_error_per_1k": 0.0,
+        "corrupt_token_per_1k": 0.0,
+        "severity": "clean",
+        "is_cmap_corrupted": false,
+        "examples": {}
+      },
+      "passed": true,
+      "issues": []
+    },
+    {
+      "doc_id": "nepse_clearing_settlement_bylaws_2069_ne",
+      "source": "NEPSE",
+      "language": "ne",
+      "pdf_pages": 13,
+      "extracted_pages": 13,
+      "methods": [
+        "pymupdf_font_aware_npttf2utf"
+      ],
+      "cmap_audit": {
+        "total_chars": 25698,
+        "devanagari_chars": 24367,
+        "devanagari_ratio": 0.948,
+        "virama_then_matra_count": 0,
+        "double_matra_count": 1,
+        "double_virama_count": 0,
+        "space_before_combining_count": 0,
+        "replacement_char_count": 0,
+        "pua_char_count": 0,
+        "known_corrupt_token_count": 0,
+        "structural_error_per_1k": 0.04,
+        "corrupt_token_per_1k": 0.0,
+        "severity": "minor_artifacts",
+        "is_cmap_corrupted": false,
+        "examples": {
+          "double_matra": [
+            "्छ्यौटका लािग पेश गर्न"
+          ]
+        }
+      },
+      "passed": true,
+      "issues": []
+    },
+    {
+      "doc_id": "nepse_cds_bylaws_2068_ne",
+      "source": "NEPSE",
+      "language": "ne",
+      "pdf_pages": 85,
+      "extracted_pages": 85,
+      "methods": [
+        "pymupdf_font_aware_npttf2utf"
+      ],
+      "cmap_audit": {
+        "total_chars": 156742,
+        "devanagari_chars": 142611,
+        "devanagari_ratio": 0.91,
+        "virama_then_matra_count": 0,
+        "double_matra_count": 5,
+        "double_virama_count": 0,
+        "space_before_combining_count": 0,
+        "replacement_char_count": 0,
+        "pua_char_count": 0,
+        "known_corrupt_token_count": 0,
+        "structural_error_per_1k": 0.04,
+        "corrupt_token_per_1k": 0.0,
+        "severity": "minor_artifacts",
+        "is_cmap_corrupted": false,
+        "examples": {
+          "double_matra": [
+            "प्रयोग गरीे नेपाल धित",
+            ") हितग्राहीेले आफ्नो द",
+            "ूल हुने गरीे सदस्यले न"
+          ]
+        }
+      },
+      "passed": true,
+      "issues": []
+    }
+  ]
+}

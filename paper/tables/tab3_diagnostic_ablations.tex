@@ -1,0 +1,49 @@
+\begin{table*}[t]
+\centering
+\caption{Diagnostic Retrieval Ablations on the Frozen Test Split: (A) Rule-Based Phonetic Transliteration vs.\ LLM Normalization Across Non-Code-Mixed vs.\ Code-Mixed Romanized Queries, (B) English Fusion/Lexical Baselines \& Symmetric Query Translation, (C) Author-Crafted Orthographic Perturbation Robustness ($41 \times 3$ Romanized variants), and (D) Parallel English Document Leakage Audit.}
+\label{tab:diagnostic_ablations}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+\multicolumn{6}{l}{\textbf{Panel A: Romanized Transliteration vs.\ LLM Normalization} ($n=206$ all: $n=46$ non-code-mixed, $n=160$ English code-mixed)} \\
+\textbf{Pipeline} & \textbf{Rewrite (ms)} & \textbf{All R@5} & \textbf{All nDCG@10} & \textbf{Non-CM nDCG} & \textbf{Code-Mix nDCG} \\
+\midrule
+Raw Romanized + BM25 & 0.00 & 0.148 & 0.113 & 0.090 & 0.120 \\
+Rule Phonetic Transliterator (Pure) + BM25 & 0.33 & 0.340 & 0.273 & 0.355 & 0.249 \\
+Rule Phonetic + 11-Term Static Glossary + BM25 & 0.35 & 0.296 & 0.241 & 0.354 & 0.209 \\
+Zero-LLM Dual RRF (Phonetic BM25 + Raw BGE-M3) & 0.33 & 0.316 & 0.272 & 0.256 & 0.277 \\
+LLM Query Norm (\texttt{Qwen3.8-27B}, unthrottled p50) + BM25 & 464.02 & 0.721 & 0.626 & 0.625 & 0.627 \\
+LLM Query Norm + Script-Aware RRF + Reranker & 464.02 & 0.869 & 0.791 & 0.860 & 0.771 \\
+\midrule
+\multicolumn{6}{l}{\textbf{Panel B: English Fusion/Index Baselines \& Symmetric English$\to$Nepali Translation} ($n=206$; p50 translation $= 472.5$~ms)} \\
+\textbf{English Pipeline} & \textbf{Stage-1 R@25} & \textbf{Recall@5} & \textbf{nDCG@10 [95\% CI]} & \textbf{MRR@10} & \textbf{Recall@10} \\
+\midrule
+Stopword-Filtered Naive RRF (No-Stop BM25 + BGE-M3) & 0.745 & 0.299 & 0.242 [0.202, 0.284] & 0.182 & 0.485 \\
+Latin-Alpha-Stripped BM25 + Naive RRF (digits kept) & 0.820 & 0.432 & 0.354 [0.308, 0.401] & 0.286 & 0.612 \\
+Global Dev-Tuned Weighted RRF ($w_{\text{BM25}}=0.10$) & 0.876 & 0.636 & 0.519 [0.469, 0.569] & 0.457 & 0.767 \\
+Global Dev-Tuned Convex Min-Max ($\alpha_{\text{BM25}}=0.10$) & 0.867 & 0.617 & 0.516 [0.464, 0.570] & 0.471 & 0.718 \\
+Script-Aware RRF ($w_{\text{BM25}}=0$ = Raw Dense BGE-M3) & 0.876 & 0.663 & 0.563 [0.511, 0.614] & 0.517 & 0.782 \\
+Translated-EN (\texttt{Qwen3.8-27B}) + BM25 & 0.774 & 0.580 & 0.476 [0.420, 0.534] & 0.433 & 0.650 \\
+Stage-1 Dual Cross-Lingual RRF (Trans-EN BM25 + Raw BGE-M3) & 0.959 & 0.718 & 0.633 [0.583, 0.682] & 0.588 & 0.840 \\
+Stage-2 Zero-LLM Script-Aware RRF + \texttt{bge-reranker-v2-m3} & 0.876 & 0.840 & 0.726 [0.678, 0.773] & 0.709 & 0.857 \\
+\midrule
+\multicolumn{6}{l}{\textbf{Panel C: Romanized Orthographic Perturbation Robustness} ($41$ answerable items $\times$ $3$ author-crafted casual spellings $= 123$ queries)} \\
+\textbf{Pipeline} & \textbf{Pairs} & \textbf{Mean nDCG} & \textbf{Worst-of-3} & \textbf{Best-of-3} & \textbf{Mean Range} \\
+\midrule
+Raw Romanized + BM25 & 41$\times$3 & 0.090 & 0.090 & 0.090 & 0.000 \\
+Raw Romanized + Dense BGE-M3 & 41$\times$3 & 0.181 & 0.165 & 0.194 & 0.029 \\
+LLM Query Norm + BM25 & 41$\times$3 & 0.499 & 0.476 & 0.517 & 0.041 \\
+LLM Query Norm + Dense BGE-M3 & 41$\times$3 & 0.524 & 0.510 & 0.541 & 0.030 \\
+LLM Query Norm + Hybrid RRF + Reranker & 41$\times$3 & 0.744 & 0.701 & 0.783 & 0.083 \\
+\midrule
+\multicolumn{6}{l}{\textbf{Panel D: Parallel-Corpus Leakage Ablation on English Queries} (\texttt{ne\_only} $1,336$ chunks vs.\ \texttt{all\_langs} $1,394$ incl.\ \texttt{nrb\_mp\_2082\_83\_en})} \\
+\textbf{Retriever} & \textbf{\texttt{ne} nDCG@10} & \textbf{\texttt{all} nDCG@10} & \textbf{Strict $\Delta$} & \textbf{EN Hijack@1} & \textbf{EN Hijack@5} \\
+\midrule
+BM25 (Okapi) & 0.040 & 0.038 & -0.003 (ns) & 31.6\% & 51.0\% \\
+Dense: \texttt{multilingual-e5-large} & 0.425 & 0.351 & -0.074$^{***}$ & 30.6\% & 57.3\% \\
+Dense: \texttt{BAAI/bge-m3} & 0.563 & 0.500 & -0.063$^{***}$ & 20.4\% & 36.4\% \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}

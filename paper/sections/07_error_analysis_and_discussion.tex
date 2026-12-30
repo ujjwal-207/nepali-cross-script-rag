@@ -1,0 +1,42 @@
+\section{Deep Error Analysis \& Failure Taxonomy}
+\label{sec:error_analysis}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_rag_failure_decomposition.pdf}
+  \caption{End-to-end grounded RAG analysis across $N = 690$ frozen test queries per system: (a) per-script Citation F1 and E2E Correctness ($\ge 4/5$ rate) across lexical BM25 vs.\ Script-Aware Best retrieval with \texttt{Gemini 3.5 Flash-Lite} and \texttt{Qwen3.8-27B}; (b) multi-clause context completeness breakdown ($n = 51$), comparing $0.0\%$ ($0/27$) refusals when all required clauses enter Top-5 (\texttt{AllGold@5}) against $54.5\%$ ($12/22$) abstentions under partial multi-hop retrieval.}
+  \label{fig:rag_failure}
+\end{figure*}
+
+\subsection{Sequential End-to-End Failure Attribution}
+To complement aggregate metrics, we classified all $618$ answerable test runs on System~2 (\texttt{Gemini 3.5 Flash-Lite}) and System~3 (\texttt{Qwen3.8-27B}) into six mutually exclusive categories using top-down pipeline precedence (assigning Top-5 retrieval misses before downstream generation checks, and using a $\ge 3/5$ judge floor to separate broadly accurate grounded answers from factual extraction errors, whereas Table~\ref{tab:rag_generation} reports the stricter $\ge 4/5$ rate):
+\begin{enumerate}
+  \item \textbf{Grounded Success:} \textbf{$527/618$ ($85.3\%$)} on Gemini and \textbf{$519/618$ ($84.0\%$)} on Qwen retrieve a gold/acceptable clause in Top-5, emit verified relevant citations with zero fabricated IDs, and score $\ge 3/5$ on both judge dimensions.
+  \item \textbf{Stage-1/2 Top-5 Retrieval Miss:} Accounts for \textbf{$61/618$ ($9.9\%$)} runs on both systems ($8$ Devanagari, $23$ Romanized, $30$ English) where no relevant chunk entered Top-5.
+  \item \textbf{Multi-Clause Partial-Context Abstention:} Accounts for \textbf{$12/618$ ($1.9\%$)} runs on both systems where only $1$ of $\ge 2$ required statutory clauses entered Top-5 and the generator refused rather than answering partially.
+  \item \textbf{Wrong Citation Despite Gold in Context:} $9$ runs ($1.5\%$) on Gemini and $17$ ($2.8\%$) on Qwen, split between unannotated adjacent restating clauses and distractor misreads (e.g., Qwen citing \texttt{nrb\_mp\_2082\_83\_ne\_c024} instead of \texttt{c006} on \texttt{q\_0027}).
+  \item \textbf{Hallucinated Citation via Document-Prefix Splicing:} $7$ non-miss runs ($1.1\%$) on Gemini (out of $9/690 = 1.30\%$ total runs with non-context IDs; the remaining $2$ co-occurred with a Top-5 retrieval miss on \texttt{q\_0168} and fall under Category~2) and $2$ ($0.3\%$) on Qwen. Neither generator invents external document names; instead, malformed IDs splice a retrieved document prefix with a sibling chunk's suffix (e.g., \texttt{nrb\_mp\_2082\_83\_annual\_ne\_c014} $+$ \texttt{nrb\_mp\_2082\_83\_ne\_c006} $\to$ \texttt{[nrb\_mp\_2082\_83\_ne\_c014]}) or a 1-indexed prompt ordinal (\texttt{\_c001}--\texttt{\_c003}).
+  \item \textbf{Numerical/Reasoning Misread \& Schema Slip:} $2$ runs ($0.3\%$) on Gemini and $7$ ($1.1\%$) on Qwen (6 numerical/clause misreads such as reporting 30 instead of 60 days on \texttt{q\_0048}, plus 1 JSON flag mismatch on \texttt{q\_0082} where Qwen emitted a correct cited answer alongside \texttt{is\_answerable=false}).
+\end{enumerate}
+
+\noindent\textbf{Diagnostic Takeaway:} Under sequential pipeline attribution, \textbf{80.2\% of Gemini's non-successes ($73/91$) and 73.7\% of Qwen's non-successes ($73/99$) occur when Top-5 retrieval is empty ($61$) or multi-hop incomplete ($12$)}, indicating that upstream retrieval completeness outweighs unsupported generation errors once relevant clauses are in context.
+
+\subsection{Multi-Clause Completeness vs.\ Refusal Behavior}
+In Table~\ref{tab:rag_generation}, \texttt{multi\_clause} items ($n = 51$) show \textbf{$96.1\%$ ($49/51$) \texttt{GoldHit@5}} alongside \textbf{$27.5\%$ ($14/51$) answerable false refusals}. Comparing single-chunk \texttt{HitAny@5} against full-set \texttt{AllGold@5} explains this gap (Figure~\ref{fig:rag_failure}b):
+\begin{itemize}
+  \item When \textbf{all required gold clauses enter Top-5} ($27/51 = 52.9\%$), \textbf{neither model refuses ($0/27 = 0.0\%$)}.
+  \item When \textbf{only 1 of 2+ required clauses enters Top-5} ($22/51 = 43.1\%$), both models abstain on \textbf{$12/22$ ($54.5\%$)}---with $13/14$ refused $(q_{\text{id}}, \text{script})$ pairs shared across Gemini and Qwen (e.g., \texttt{q\_0317}, where suspension clause \texttt{c004} was retrieved without penalty clause \texttt{c012}).
+\end{itemize}
+While counted strictly as answerable false refusals in all quantitative tables, these abstentions reflect prompt adherence (refusing when a required statutory sub-clause is missing from the fixed $k = 5$ window) rather than failure to read retrieved text.
+
+\subsection{Decomposing the $-0.116$ Romanized Residual Retrieval Gap}
+Comparing normalized Romanized retrieval ($0.791$ \texttt{nDCG@10}) against native Devanagari ($0.907$) across all 206 answerable test items yields exact ties on $155/206$ ($75.2\%$), normalized wins on $6/206$ ($2.9\%$, $+0.0051$ mean contribution), and native Devanagari wins on \textbf{$45/206$ ($21.8\%$, $-0.1215$ gross loss)}, producing the net $-0.1164$ difference ($p = 0.0001$). Loss splits evenly between \textbf{Stage-1 Top-25 misses} ($13$ queries, $49.9\%$ of total \texttt{nDCG@10} loss) and \textbf{within-Top-25 reranker drops} ($32$ queries, $50.1\%$). Inspection of all 45 loss pairs identifies four recurring causes:
+\begin{enumerate}
+  \item \textbf{Prompt-Glossary Concept Conflation:} On \texttt{q\_0082}, ``\texttt{margin trading facility}'' (SEBON broker margin trading, \dev{मार्जिन कारोबार सुविधा}) was mapped via our prompt's margin-lending glossary rule into NRB bank share-collateral lending (\dev{शेयर धितो कर्जा}), steering retrieval to the wrong regulator ($1.00 \to 0.00$ \texttt{nDCG@10}).
+  \item \textbf{Hindi Lexical Interference \& Calques:} On \texttt{q\_0050}, \texttt{Qwen3.8-27B} emitted Hindi \dev{कब} for Nepali \dev{कहिले} (\textit{when}) and literal calques (\dev{जम्मा सदस्य}, \dev{लाभार्थी}) instead of statutory terms (\dev{निक्षेप सदस्य}, \dev{हितग्राही}).
+  \item \textbf{Low-Frequency Statutory Term Drift:} On \texttt{q\_0116}, ``\texttt{mutual fund ... suchikaran khareji}'' (\textit{delisting}) became \dev{समन्वित निधि ... सूचना प्रकाशित} instead of \dev{सामूहिक लगानी कोष ... सूचीकरण खारेजी}.
+  \item \textbf{Orthographic \& Interrogative Variation:} Variants such as \dev{पौष} vs.\ statutory \dev{पुस} (\texttt{q\_0113}) or ``\texttt{kasto kasto}'' $\to$ \dev{कुनै कुनै} vs.\ \dev{कुन-कुन} (\texttt{q\_0007}).
+\end{enumerate}
+
+\subsection{Reference System Design Implications}
+We accompany the benchmark with an open-source ``Glass-Box'' inspection web app (FastAPI streaming backend + Next.js UI). Note that the interactive web app uses a plain-text token-streaming prompt (\texttt{build\_streaming\_system\_prompt}) rather than the batch JSON benchmark prompt evaluated in Table~\ref{tab:rag_generation}. Across our offline benchmark logs, post-filtering emitted \texttt{citations} against the 5 retrieved context IDs would deterministically remove all spliced non-context IDs ($9 \to 0$ on Gemini; $2 \to 0$ on Qwen) as a post-processing safeguard, while expanding $k = 5 \to 8$ or adding multi-clause query decomposition directly targets the \texttt{AllGold@5} bottleneck.

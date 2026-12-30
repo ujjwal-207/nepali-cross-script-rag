@@ -1,0 +1,252 @@
+{
+  "total_docs": 23,
+  "total_chunks": 1394,
+  "unique_chunk_ids": 1394,
+  "total_words": 351563,
+  "min_words": 22,
+  "p10_words": 112,
+  "median_words": 282,
+  "p90_words": 323,
+  "max_words": 396,
+  "by_source": {
+    "NRB": 837,
+    "SEBON": 356,
+    "NEPSE": 201
+  },
+  "by_language": {
+    "ne": 1336,
+    "en": 58
+  },
+  "documents": [
+    {
+      "doc_id": "nrb_mp_2083_84_ne",
+      "source": "NRB",
+      "language": "ne",
+      "chunks": 7,
+      "sections": 6,
+      "min_words": 66,
+      "median_words": 122,
+      "max_words": 285
+    },
+    {
+      "doc_id": "nrb_mp_2083_84_q1_ne",
+      "source": "NRB",
+      "language": "ne",
+      "chunks": 8,
+      "sections": 5,
+      "min_words": 73,
+      "median_words": 220,
+      "max_words": 337
+    },
+    {
+      "doc_id": "nrb_mp_2082_83_ne",
+      "source": "NRB",
+      "language": "ne",
+      "chunks": 61,
+      "sections": 9,
+      "min_words": 97,
+      "median_words": 290,
+      "max_words": 374
+    },
+    {
+      "doc_id": "nrb_mp_2082_83_en",
+      "source": "NRB",
+      "language": "en",
+      "chunks": 58,
+      "sections": 13,
+      "min_words": 86,
+      "median_words": 321,
+      "max_words": 396
+    },
+    {
+      "doc_id": "nrb_mp_2082_83_annual_ne",
+      "source": "NRB",
+      "language": "ne",
+      "chunks": 19,
+      "sections": 2,
+      "min_words": 259,
+      "median_words": 289,
+      "max_words": 318
+    },
+    {
+      "doc_id": "nrb_mp_2082_83_midterm_ne",
+      "source": "NRB",
+      "language": "ne",
+      "chunks": 10,
+      "sections": 6,
+      "min_words": 78,
+      "median_words": 228,
+      "max_words": 323
+    },
+    {
+      "doc_id": "nrb_ud_abc_2082_ne",
+      "source": "NRB",
+      "language": "ne",
+      "chunks": 591,
+      "sections": 38,
+      "min_words": 31,
+      "median_words": 288,
+      "max_words": 377
+    },
+    {
+      "doc_id": "nrb_ud_psd_2082_ne",
+      "source": "NRB",
+      "language": "ne",
+      "chunks": 83,
+      "sections": 17,
+      "min_words": 28,
+      "median_words": 286,
+      "max_words": 325
+    },
+    {
+      "doc_id": "sebon_securities_act_2063_ne",
+      "source": "SEBON",
+      "language": "ne",
+      "chunks": 53,
+      "sections": 11,
+      "min_words": 53,
+      "median_words": 286,
+      "max_words": 362
+    },
+    {
+      "doc_id": "sebon_securities_reg_issue_2073_ne",
+      "source": "SEBON",
+      "language": "ne",
+      "chunks": 76,
+      "sections": 26,
+      "min_words": 52,
+      "median_words": 272,
+      "max_words": 356
+    },
+    {
+      "doc_id": "sebon_public_issue_dir_2073_ne",
+      "source": "SEBON",
+      "language": "ne",
+      "chunks": 18,
+      "sections": 11,
+      "min_words": 63,
+      "median_words": 225,
+      "max_words": 332
+    },
+    {
+      "doc_id": "sebon_margin_trading_dir_2082_ne",
+      "source": "SEBON",
+      "language": "ne",
+      "chunks": 9,
+      "sections": 3,
+      "min_words": 34,
+      "median_words": 290,
+      "max_words": 297
+    },
+    {
+      "doc_id": "sebon_mutual_fund_reg_2067_ne",
+      "source": "SEBON",
+      "language": "ne",
+      "chunks": 43,
+      "sections": 25,
+      "min_words": 22,
+      "median_words": 267,
+      "max_words": 334
+    },
+    {
+      "doc_id": "sebon_broker_dealer_reg_2064_ne",
+      "source": "SEBON",
+      "language": "ne",
+      "chunks": 43,
+      "sections": 18,
+      "min_words": 42,
+      "median_words": 270,
+      "max_words": 338
+    },
+    {
+      "doc_id": "sebon_merchant_banker_reg_2064_ne",
+      "source": "SEBON",
+      "language": "ne",
+      "chunks": 34,
+      "sections": 18,
+      "min_words": 26,
+      "median_words": 230,
+      "max_words": 354
+    },
+    {
+      "doc_id": "sebon_stock_exchange_op_reg_2064_ne",
+      "source": "SEBON",
+      "language": "ne",
+      "chunks": 30,
+      "sections": 16,
+      "min_words": 36,
+      "median_words": 235,
+      "max_words": 335
+    },
+    {
+      "doc_id": "sebon_credit_rating_reg_2068_ne",
+      "source": "SEBON",
+      "language": "ne",
+      "chunks": 34,
+      "sections": 18,
+      "min_words": 26,
+      "median_words": 214,
+      "max_words": 352
+    },
+    {
+      "doc_id": "sebon_corp_governance_dir_2074_ne",
+      "source": "SEBON",
+      "language": "ne",
+      "chunks": 16,
+      "sections": 9,
+      "min_words": 33,
+      "median_words": 260,
+      "max_words": 343
+    },
+    {
+      "doc_id": "nepse_listing_bylaws_2075_ne",
+      "source": "NEPSE",
+      "language": "ne",
+      "chunks": 22,
+      "sections": 13,
+      "min_words": 38,
+      "median_words": 253,
+      "max_words": 319
+    },
+    {
+      "doc_id": "nepse_trading_bylaws_2075_ne",
+      "source": "NEPSE",
+      "language": "ne",
+      "chunks": 24,
+      "sections": 12,
+      "min_words": 47,
+      "median_words": 269,
+      "max_words": 306
+    },
+    {
+      "doc_id": "nepse_listing_trading_reg_2075_ne",
+      "source": "NEPSE",
+      "language": "ne",
+      "chunks": 17,
+      "sections": 8,
+      "min_words": 26,
+      "median_words": 267,
+      "max_words": 299
+    },
+    {
+      "doc_id": "nepse_clearing_settlement_bylaws_2069_ne",
+      "source": "NEPSE",
+      "language": "ne",
+      "chunks": 25,
+      "sections": 11,
+      "min_words": 30,
+      "median_words": 221,
+      "max_words": 366
+    },
+    {
+      "doc_id": "nepse_cds_bylaws_2068_ne",
+      "source": "NEPSE",
+      "language": "ne",
+      "chunks": 113,
+      "sections": 31,
+      "min_words": 51,
+      "median_words": 272,
+      "max_words": 370
+    }
+  ]
+}

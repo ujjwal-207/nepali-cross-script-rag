@@ -1,0 +1,47 @@
+# Licensing for `nepse-cross-script-rag`
+
+This repository contains three distinct categories of artifacts, governed as follows:
+
+1. **Software & Source Code (`src/`, `scripts/`, `api/`, `web/`, `tests/`, `paper/` build scripts):**
+   Licensed under the **MIT License** (Section A below).
+2. **Original Benchmark Annotations (`NEPSE-CrossScript-289` queries, orthographic variants, answer summaries, unanswerable traps, and split/IAA manifests in `data/eval/`):**
+   Copyright (c) 2026 Ujjwal Nepal. Licensed under the **Creative Commons Attribution 4.0 International License (CC BY 4.0)** (Section B below; full legal code at https://creativecommons.org/licenses/by/4.0/legalcode).
+3. **Official Nepali Statutory & Regulatory Texts (`data/processed/` and short `gold_evidence_quotes` excerpted from NRB, SEBON, and NEPSE/CDSC publications):**
+   Promulgated by official public authorities of Nepal (*Nepal Rastra Bank*, *Securities Board of Nepal*, and *Nepal Stock Exchange / CDS and Clearing Ltd.*). Pursuant to **Section 7 of the Copyright Act, 2059 (2002) of Nepal**, no copyright protection subsists in the official texts of acts, ordinances, rules, regulations, bylaws, directives, administrative decisions, or court judgments. Statutory passages are redistributed strictly for research, attribution verification, and educational benchmarking with full source provenance (`data/manifest.csv`), without endorsement by NRB, SEBON, or NEPSE/CDSC.
+
+---
+
+## Section A: MIT License (Software & Code)
+
+MIT License
+
+Copyright (c) 2026 Ujjwal Nepal
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+## Section B: Creative Commons Attribution 4.0 International (CC BY 4.0 — Benchmark Annotations)
+
+You are free to:
+- **Share** — copy and redistribute the benchmark annotations in any medium or format for any purpose, even commercially.
+- **Adapt** — remix, transform, and build upon the benchmark annotations for any purpose, even commercially.
+
+Under the following terms:
+- **Attribution** — You must give appropriate credit to Ujjwal Nepal (*NEPSE-CrossScript-289*), provide a link to the license (https://creativecommons.org/licenses/by/4.0/), and indicate if changes were made.

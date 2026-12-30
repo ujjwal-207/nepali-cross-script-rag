@@ -1,0 +1,23 @@
+{
+  "annotators": [
+    "peer_1"
+  ],
+  "vs_primary_author": {
+    "peer_1": {
+      "n_items": 50,
+      "answerability_percent_agreement": 1.0,
+      "answerability_cohens_kappa": 1.0,
+      "verdict_distribution": {
+        "valid": 49,
+        "needs_revision": 1
+      },
+      "verdict_valid_rate": 0.98
+    }
+  },
+  "peer_vs_peer": {},
+  "fleiss_kappa": null,
+  "created_at": "2026-12-28T06:34:44.499963+00:00",
+  "imported_files": [
+    "data/eval/peer_iaa/peer_iaa_peer_1.json"
+  ]
+}

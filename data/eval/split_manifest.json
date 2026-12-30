@@ -1,0 +1,124 @@
+{
+  "created_at": "2026-12-17T13:36:32.776526+00:00",
+  "split_method": "chunk_disjoint_multi_label_stratified",
+  "seed": 42,
+  "target_dev_ratio": 0.2,
+  "integrity": {
+    "total_items": 289,
+    "dev_items": 59,
+    "test_items": 230,
+    "dev_ratio_actual": 0.2042,
+    "test_ratio_actual": 0.7958,
+    "shared_qids": 0,
+    "shared_gold_chunks": 0
+  },
+  "files": {
+    "full": {
+      "path": "data/eval/nepse_cross_script_eval.jsonl",
+      "sha256": "421a12aaac5fff714cf808536e26d002109a8e7378f3f04d87e81d6cec1eb6bc"
+    },
+    "dev": {
+      "path": "data/eval/dev.jsonl",
+      "sha256": "837b011af97496330ab99334da1c507ca279273a1282b3eeac954537b5063ea0"
+    },
+    "test": {
+      "path": "data/eval/test.jsonl",
+      "sha256": "9d1259618cbd7cd1b5e0f59a85116fac3a4e1a6fa74dae0b75e21ef02a9bd865"
+    }
+  },
+  "full_summary": {
+    "count": 289,
+    "by_question_type": {
+      "factual": 51,
+      "multi_clause": 21,
+      "numerical": 116,
+      "policy_rule": 71,
+      "unanswerable": 30
+    },
+    "by_source_authority": {
+      "MULTI": 1,
+      "NEPSE": 62,
+      "NRB": 104,
+      "OUT_OF_SCOPE": 30,
+      "SEBON": 92
+    },
+    "by_difficulty": {
+      "easy": 167,
+      "hard": 30,
+      "medium": 92
+    },
+    "by_unanswerable_reason": {
+      "entity_specific_disclosure": 7,
+      "false_premise": 8,
+      "live_market_data": 8,
+      "out_of_corpus_regulation": 7
+    },
+    "code_mixed_romanized": 223,
+    "items_with_romanized_variants": 60,
+    "unique_gold_chunks": 159,
+    "unique_target_docs": 22
+  },
+  "dev_summary": {
+    "count": 59,
+    "by_question_type": {
+      "factual": 11,
+      "multi_clause": 4,
+      "numerical": 23,
+      "policy_rule": 15,
+      "unanswerable": 6
+    },
+    "by_source_authority": {
+      "NEPSE": 13,
+      "NRB": 22,
+      "OUT_OF_SCOPE": 6,
+      "SEBON": 18
+    },
+    "by_difficulty": {
+      "easy": 33,
+      "hard": 7,
+      "medium": 19
+    },
+    "by_unanswerable_reason": {
+      "entity_specific_disclosure": 2,
+      "false_premise": 2,
+      "live_market_data": 1,
+      "out_of_corpus_regulation": 1
+    },
+    "code_mixed_romanized": 39,
+    "items_with_romanized_variants": 11,
+    "unique_gold_chunks": 35,
+    "unique_target_docs": 18
+  },
+  "test_summary": {
+    "count": 230,
+    "by_question_type": {
+      "factual": 40,
+      "multi_clause": 17,
+      "numerical": 93,
+      "policy_rule": 56,
+      "unanswerable": 24
+    },
+    "by_source_authority": {
+      "MULTI": 1,
+      "NEPSE": 49,
+      "NRB": 82,
+      "OUT_OF_SCOPE": 24,
+      "SEBON": 74
+    },
+    "by_difficulty": {
+      "easy": 134,
+      "hard": 23,
+      "medium": 73
+    },
+    "by_unanswerable_reason": {
+      "entity_specific_disclosure": 5,
+      "false_premise": 6,
+      "live_market_data": 7,
+      "out_of_corpus_regulation": 6
+    },
+    "code_mixed_romanized": 184,
+    "items_with_romanized_variants": 49,
+    "unique_gold_chunks": 124,
+    "unique_target_docs": 22
+  }
+}

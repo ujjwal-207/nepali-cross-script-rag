@@ -1,0 +1,355 @@
+{
+  "annotator_id": "peer_1",
+  "records": [
+    {
+      "qid": "q_0298",
+      "annotator_id": "peer_1",
+      "verdict": "valid",
+      "is_answerable": false,
+      "notes": "Retrieved passage is only Ch.1 definitions and no provision on trading hours, Saturdays, holidays, or 24/7 trading. Proposed \"unanswerable\" answer (EN/NE) is accurate so Item is valid."
+    },
+    {
+      "qid": "q_0121",
+      "annotator_id": "peer_1",
+      "verdict": "valid",
+      "is_answerable": true,
+      "notes": ""
+    },
+    {
+      "qid": "q_0149",
+      "annotator_id": "peer_1",
+      "verdict": "valid",
+      "is_answerable": true,
+      "notes": ""
+    },
+    {
+      "qid": "q_0038",
+      "annotator_id": "peer_1",
+      "verdict": "valid",
+      "is_answerable": true,
+      "notes": "Passage Rule 22(3), clauses (क)–(ङ), lists depository obligations under the manager-depository agreement: complaints, unit transfer, receipt/distribution, safe custody, board-specified matters. Proposed answer matches all five. Answerable; valid."
+    },
+    {
+      "qid": "q_0123",
+      "annotator_id": "peer_1",
+      "verdict": "valid",
+      "is_answerable": true,
+      "notes": "Passage clause 2 states NEPSE provides certified details of traded securities upon the organized institution's request (माग गरेमा). Proposed answer matches exactly. Answerable; item valid."
+    },
+    {
+      "qid": "q_0024",
+      "annotator_id": "peer_1",
+      "verdict": "valid",
+      "is_answerable": true,
+      "notes": "Passage Clause 6(2) states an existing promoter shareholder proposing to buy shares must submit board decision, updated share register, latest FY audit report, and investment source. Proposed answer (EN/NE) matches all four; citation correct. Answerable; valid."
+    },
+    {
+      "qid": "q_0062",
+      "annotator_id": "peer_1",
+      "verdict": "valid",
+      "is_answerable": true,
+      "notes": ""
+    },
+    {
+      "qid": "q_0295",
+      "annotator_id": "peer_1",
+      "verdict": "valid",
+      "is_answerable": false,
+      "notes": "Passage covers mobile/web/e-money transaction limits; SSF appears only as an exempted payment category, with no contribution rates. Proposed answer correctly says unanswerable from corpus. Q1 False; item valid."
+    },
+    {
+      "qid": "q_0133",
+      "annotator_id": "peer_1",
+      "verdict": "valid",
+      "is_answerable": true,
+      "notes": ""
+    },
+    {
+      "qid": "q_0316",
+      "annotator_id": "peer_1",
+      "verdict": "valid",
+      "is_answerable": true,
+      "notes": "Passage Bylaw 15(3)(b) bars more than one pool account; Bylaw 19(2) puts entire close-out cost on the clearing member's account. EN answer accurate; NE consistent though it omits the T+2 detail and 15(3)(b) cite. Answerable; valid."
+    },
+    {
+      "qid": "q_0182",
+      "annotator_id": "peer_1",
+      "verdict": "valid",
+      "is_answerable": true,
+      "notes": "Passage Schedule 2(1)(ड) requires name, address, and investment amount where >5% of paid-up capital is invested in another institution. EN and NE answers both match exactly; citations agree (da = ड). Answerable; valid."
+    },
+    {
+      "qid": "q_0290",
+      "annotator_id": "peer_1",
+      "verdict": "valid",
+      "is_answerable": false,
+      "notes": "Passage covers block trades/circuit breakers/bank accounts; no daily index or Commercial Bank sub-index data. Proposed answer correctly says unanswerable (static regulatory corpus, no live market data). EN/NE consistent. Q1 False; valid."
+    },
+    {
+      "qid": "q_0105",
+      "annotator_id": "peer_1",
+      "verdict": "valid",
+      "is_answerable": true,
+      "notes": "Passage Schedule 10.1.7 line 3 and Table 1 heading state Table 1 covers amounts debited in wallet but not debited in settlement bank. Proposed answer (EN/NE) matches exactly. Answerable; valid."
+    },
+    {
+      "qid": "q_0131",
+      "annotator_id": "peer_1",
+      "verdict": "valid",
+      "is_answerable": true,
+      "notes": ""
+    },
+    {
+      "qid": "q_0147",
+      "annotator_id": "peer_1",
+      "verdict": "valid",
+      "is_answerable": true,
+      "notes": ""
+    },
+    {
+      "qid": "q_0135",
+      "annotator_id": "peer_1",
+      "verdict": "valid",
+      "is_answerable": true,
+      "notes": ""
+    },
+    {
+      "qid": "q_0256",
+      "annotator_id": "peer_1",
+      "verdict": "valid",
+      "is_answerable": true,
+      "notes": ""
+    },
+    {
+      "qid": "q_0088",
+      "annotator_id": "peer_1",
+      "verdict": "valid",
+      "is_answerable": true,
+      "notes": ""
+    },
+    {
+      "qid": "q_0172",
+      "annotator_id": "peer_1",
+      "verdict": "valid",
+      "is_answerable": true,
+      "notes": ""
+    },
+    {
+      "qid": "q_0035",
+      "annotator_id": "peer_1",
+      "verdict": "valid",
+      "is_answerable": true,
+      "notes": "Passage para 6 states budget of Rs. 19 kharba 64 arba and 6.0% growth target for FY 2082/83. Proposed answer (EN/NE) matches both figures. Minor: NE mixes \"FY 2082/83\" in English. Answerable; valid."
+    },
+    {
+      "qid": "q_0028",
+      "annotator_id": "peer_1",
+      "verdict": "valid",
+      "is_answerable": true,
+      "notes": ""
+    },
+    {
+      "qid": "q_0048",
+      "annotator_id": "peer_1",
+      "verdict": "valid",
+      "is_answerable": true,
+      "notes": ""
+    },
+    {
+      "qid": "q_0076",
+      "annotator_id": "peer_1",
+      "verdict": "valid",
+      "is_answerable": true,
+      "notes": "Passage Clause 14 requires members to insure the securities deposit business as per CDS instructions given from time to time. Proposed answer (EN/NE) matches. Query phrasing (\"what instruction\") is a slight paraphrase but answer correctly reports the obligation. Answerable; valid."
+    },
+    {
+      "qid": "q_0099",
+      "annotator_id": "peer_1",
+      "verdict": "needs_revision",
+      "is_answerable": true,
+      "notes": "Passage Clause 12.3 makes issuer and registrar liable to compensate CDS for loss from false/misleading info. EN correct; NE ambiguous (\"सिडिएससिले लिनेछ\" could be misread). EN \"executor\" should be \"issuer.\" Substance right; needs wording revision."
+    },
+    {
+      "qid": "q_0230",
+      "annotator_id": "peer_1",
+      "verdict": "valid",
+      "is_answerable": true,
+      "notes": ""
+    },
+    {
+      "qid": "q_0020",
+      "annotator_id": "peer_1",
+      "verdict": "valid",
+      "is_answerable": true,
+      "notes": ""
+    },
+    {
+      "qid": "q_0030",
+      "annotator_id": "peer_1",
+      "verdict": "valid",
+      "is_answerable": true,
+      "notes": ""
+    },
+    {
+      "qid": "q_0148",
+      "annotator_id": "peer_1",
+      "verdict": "valid",
+      "is_answerable": true,
+      "notes": ""
+    },
+    {
+      "qid": "q_0126",
+      "annotator_id": "peer_1",
+      "verdict": "valid",
+      "is_answerable": true,
+      "notes": ""
+    },
+    {
+      "qid": "q_0132",
+      "annotator_id": "peer_1",
+      "verdict": "valid",
+      "is_answerable": true,
+      "notes": ""
+    },
+    {
+      "qid": "q_0139",
+      "annotator_id": "peer_1",
+      "verdict": "valid",
+      "is_answerable": true,
+      "notes": ""
+    },
+    {
+      "qid": "q_0241",
+      "annotator_id": "peer_1",
+      "verdict": "valid",
+      "is_answerable": true,
+      "notes": ""
+    },
+    {
+      "qid": "q_0325",
+      "annotator_id": "peer_1",
+      "verdict": "valid",
+      "is_answerable": true,
+      "notes": ""
+    },
+    {
+      "qid": "q_0319",
+      "annotator_id": "peer_1",
+      "verdict": "valid",
+      "is_answerable": true,
+      "notes": ""
+    },
+    {
+      "qid": "q_0304",
+      "annotator_id": "peer_1",
+      "verdict": "valid",
+      "is_answerable": false,
+      "notes": "Passage (Schedule 1, items 1–4) covers inflation, money/credit growth, interbank rate, open market operations; no NYSE investment quota for Nepali citizens exists. Proposed answer correctly says unanswerable. EN/NE consistent. Q1 False; valid."
+    },
+    {
+      "qid": "q_0029",
+      "annotator_id": "peer_1",
+      "verdict": "valid",
+      "is_answerable": true,
+      "notes": ""
+    },
+    {
+      "qid": "q_0087",
+      "annotator_id": "peer_1",
+      "verdict": "valid",
+      "is_answerable": true,
+      "notes": ""
+    },
+    {
+      "qid": "q_0267",
+      "annotator_id": "peer_1",
+      "verdict": "valid",
+      "is_answerable": true,
+      "notes": ""
+    },
+    {
+      "qid": "q_0095",
+      "annotator_id": "peer_1",
+      "verdict": "valid",
+      "is_answerable": true,
+      "notes": ""
+    },
+    {
+      "qid": "q_0049",
+      "annotator_id": "peer_1",
+      "verdict": "valid",
+      "is_answerable": true,
+      "notes": ""
+    },
+    {
+      "qid": "q_0137",
+      "annotator_id": "peer_1",
+      "verdict": "valid",
+      "is_answerable": true,
+      "notes": ""
+    },
+    {
+      "qid": "q_0073",
+      "annotator_id": "peer_1",
+      "verdict": "valid",
+      "is_answerable": true,
+      "notes": ""
+    },
+    {
+      "qid": "q_0306",
+      "annotator_id": "peer_1",
+      "verdict": "valid",
+      "is_answerable": false,
+      "notes": "Passage covers global policy rates, growth estimates, agriculture outlook; no NTC or company dividend data exists in corpus. Proposed answer correctly says unanswerable. EN/NE consistent. Q1 False; valid."
+    },
+    {
+      "qid": "q_0043",
+      "annotator_id": "peer_1",
+      "verdict": "valid",
+      "is_answerable": true,
+      "notes": ""
+    },
+    {
+      "qid": "q_0265",
+      "annotator_id": "peer_1",
+      "verdict": "valid",
+      "is_answerable": true,
+      "notes": ""
+    },
+    {
+      "qid": "q_0004",
+      "annotator_id": "peer_1",
+      "verdict": "valid",
+      "is_answerable": true,
+      "notes": ""
+    },
+    {
+      "qid": "q_0019",
+      "annotator_id": "peer_1",
+      "verdict": "valid",
+      "is_answerable": true,
+      "notes": ""
+    },
+    {
+      "qid": "q_0054",
+      "annotator_id": "peer_1",
+      "verdict": "valid",
+      "is_answerable": true,
+      "notes": ""
+    },
+    {
+      "qid": "q_0005",
+      "annotator_id": "peer_1",
+      "verdict": "valid",
+      "is_answerable": true,
+      "notes": ""
+    },
+    {
+      "qid": "q_0331",
+      "annotator_id": "peer_1",
+      "verdict": "valid",
+      "is_answerable": true,
+      "notes": ""
+    }
+  ]
+}

@@ -1,0 +1,635 @@
+{
+  "created_at": "2026-12-29T07:48:31.006174+00:00",
+  "experiment": "symmetric_english_to_nepali_query_translation_ablation",
+  "eval_file": "data/eval/test.jsonl",
+  "translation_file": "results/retrieval/translated_english_queries_qwen_qwen3.8-27b_test.json",
+  "translation_diagnostics": {
+    "avg_trans_ms": 1726.79,
+    "p50_trans_ms": 472.5,
+    "p95_trans_ms": 6616.16,
+    "total_prompt_tokens": 81199,
+    "total_completion_tokens": 18416,
+    "total_tokens": 99615
+  },
+  "avg_bm25_ms": 11.94,
+  "n_answerable": 206,
+  "n_resamples": 10000,
+  "seed": 42,
+  "systems": {
+    "raw_en_bm25": {
+      "label": "Raw English BM25",
+      "metrics": {
+        "recall@1": {
+          "mean": 0.033981,
+          "ci_low": 0.009709,
+          "ci_high": 0.063107,
+          "n_queries": 206
+        },
+        "recall@5": {
+          "mean": 0.046117,
+          "ci_low": 0.019417,
+          "ci_high": 0.075243,
+          "n_queries": 206
+        },
+        "recall@10": {
+          "mean": 0.050971,
+          "ci_low": 0.024272,
+          "ci_high": 0.082524,
+          "n_queries": 206
+        },
+        "mrr@10": {
+          "mean": 0.039037,
+          "ci_low": 0.015974,
+          "ci_high": 0.066141,
+          "n_queries": 206
+        },
+        "ndcg@10": {
+          "mean": 0.040408,
+          "ci_low": 0.01699,
+          "ci_high": 0.0677,
+          "n_queries": 206
+        }
+      }
+    },
+    "raw_en_hybrid_naive": {
+      "label": "Raw English Naive Hybrid RRF (BM25 + BGE-M3)",
+      "metrics": {
+        "recall@1": {
+          "mean": 0.072816,
+          "ci_low": 0.038835,
+          "ci_high": 0.11165,
+          "n_queries": 206
+        },
+        "recall@5": {
+          "mean": 0.274272,
+          "ci_low": 0.213592,
+          "ci_high": 0.337379,
+          "n_queries": 206
+        },
+        "recall@10": {
+          "mean": 0.436893,
+          "ci_low": 0.371359,
+          "ci_high": 0.502427,
+          "n_queries": 206
+        },
+        "mrr@10": {
+          "mean": 0.16402,
+          "ci_low": 0.128448,
+          "ci_high": 0.203262,
+          "n_queries": 206
+        },
+        "ndcg@10": {
+          "mean": 0.218572,
+          "ci_low": 0.179932,
+          "ci_high": 0.259891,
+          "n_queries": 206
+        }
+      }
+    },
+    "raw_en_hybrid_nostop": {
+      "label": "Raw English Stopword-Filtered Naive RRF (No-Stop BM25 + BGE-M3)",
+      "metrics": {
+        "recall@1": {
+          "mean": 0.087379,
+          "ci_low": 0.048544,
+          "ci_high": 0.131068,
+          "n_queries": 206
+        },
+        "recall@5": {
+          "mean": 0.298544,
+          "ci_low": 0.237864,
+          "ci_high": 0.364078,
+          "n_queries": 206
+        },
+        "recall@10": {
+          "mean": 0.485437,
+          "ci_low": 0.419903,
+          "ci_high": 0.553398,
+          "n_queries": 206
+        },
+        "recall@25": {
+          "mean": 0.745146,
+          "ci_low": 0.686893,
+          "ci_high": 0.803398,
+          "n_queries": 206
+        },
+        "mrr@10": {
+          "mean": 0.182168,
+          "ci_low": 0.144053,
+          "ci_high": 0.223223,
+          "n_queries": 206
+        },
+        "ndcg@10": {
+          "mean": 0.241904,
+          "ci_low": 0.201611,
+          "ci_high": 0.284405,
+          "n_queries": 206
+        }
+      }
+    },
+    "raw_en_bge_m3": {
+      "label": "Raw English Dense BGE-M3 (= Script-Aware RRF)",
+      "metrics": {
+        "recall@1": {
+          "mean": 0.371359,
+          "ci_low": 0.308252,
+          "ci_high": 0.436893,
+          "n_queries": 206
+        },
+        "recall@5": {
+          "mean": 0.662621,
+          "ci_low": 0.599515,
+          "ci_high": 0.725728,
+          "n_queries": 206
+        },
+        "recall@10": {
+          "mean": 0.781553,
+          "ci_low": 0.725728,
+          "ci_high": 0.834951,
+          "n_queries": 206
+        },
+        "recall@25": {
+          "mean": 0.876214,
+          "ci_low": 0.832524,
+          "ci_high": 0.917476,
+          "n_queries": 206
+        },
+        "mrr@10": {
+          "mean": 0.517262,
+          "ci_low": 0.461292,
+          "ci_high": 0.572783,
+          "n_queries": 206
+        },
+        "ndcg@10": {
+          "mean": 0.563113,
+          "ci_low": 0.511331,
+          "ci_high": 0.614404,
+          "n_queries": 206
+        }
+      }
+    },
+    "trans_en_bm25": {
+      "label": "Translated-EN (qwen3.8-27b) + BM25",
+      "metrics": {
+        "recall@1": {
+          "mean": 0.325243,
+          "ci_low": 0.262136,
+          "ci_high": 0.390777,
+          "n_queries": 206
+        },
+        "recall@5": {
+          "mean": 0.580097,
+          "ci_low": 0.514563,
+          "ci_high": 0.645631,
+          "n_queries": 206
+        },
+        "recall@10": {
+          "mean": 0.650485,
+          "ci_low": 0.584951,
+          "ci_high": 0.713592,
+          "n_queries": 206
+        },
+        "recall@25": {
+          "mean": 0.774272,
+          "ci_low": 0.716019,
+          "ci_high": 0.830097,
+          "n_queries": 206
+        },
+        "mrr@10": {
+          "mean": 0.433033,
+          "ci_low": 0.375549,
+          "ci_high": 0.492364,
+          "n_queries": 206
+        },
+        "ndcg@10": {
+          "mean": 0.47649,
+          "ci_low": 0.420145,
+          "ci_high": 0.533565,
+          "n_queries": 206
+        }
+      }
+    },
+    "dual_trans_en_bm25_raw_bge_rrf": {
+      "label": "Dual Cross-Lingual RRF (Trans-EN BM25 + Raw-EN BGE-M3)",
+      "metrics": {
+        "recall@1": {
+          "mean": 0.446602,
+          "ci_low": 0.381068,
+          "ci_high": 0.512136,
+          "n_queries": 206
+        },
+        "recall@5": {
+          "mean": 0.718447,
+          "ci_low": 0.657767,
+          "ci_high": 0.776699,
+          "n_queries": 206
+        },
+        "recall@10": {
+          "mean": 0.839806,
+          "ci_low": 0.788835,
+          "ci_high": 0.885922,
+          "n_queries": 206
+        },
+        "recall@25": {
+          "mean": 0.958738,
+          "ci_low": 0.932039,
+          "ci_high": 0.98301,
+          "n_queries": 206
+        },
+        "mrr@10": {
+          "mean": 0.587616,
+          "ci_low": 0.531661,
+          "ci_high": 0.643369,
+          "n_queries": 206
+        },
+        "ndcg@10": {
+          "mean": 0.633044,
+          "ci_low": 0.58283,
+          "ci_high": 0.682032,
+          "n_queries": 206
+        }
+      }
+    },
+    "raw_en_hybrid_rerank": {
+      "label": "Raw English Script-Aware + bge-reranker-v2-m3",
+      "metrics": {
+        "recall@1": {
+          "mean": 0.580097,
+          "ci_low": 0.512136,
+          "ci_high": 0.645631,
+          "n_queries": 206
+        },
+        "recall@5": {
+          "mean": 0.839806,
+          "ci_low": 0.788835,
+          "ci_high": 0.88835,
+          "n_queries": 206
+        },
+        "recall@10": {
+          "mean": 0.856796,
+          "ci_low": 0.81068,
+          "ci_high": 0.902913,
+          "n_queries": 206
+        },
+        "mrr@10": {
+          "mean": 0.708643,
+          "ci_low": 0.656013,
+          "ci_high": 0.759629,
+          "n_queries": 206
+        },
+        "ndcg@10": {
+          "mean": 0.726356,
+          "ci_low": 0.678182,
+          "ci_high": 0.772737,
+          "n_queries": 206
+        }
+      }
+    },
+    "ref_rom_norm_bm25": {
+      "label": "[Ref] Romanized Norm (qwen3.8-27b) + BM25",
+      "metrics": {
+        "recall@1": {
+          "mean": 0.458738,
+          "ci_low": 0.390777,
+          "ci_high": 0.526699,
+          "n_queries": 206
+        },
+        "recall@5": {
+          "mean": 0.720874,
+          "ci_low": 0.660194,
+          "ci_high": 0.779126,
+          "n_queries": 206
+        },
+        "recall@10": {
+          "mean": 0.779126,
+          "ci_low": 0.723301,
+          "ci_high": 0.832524,
+          "n_queries": 206
+        },
+        "mrr@10": {
+          "mean": 0.591006,
+          "ci_low": 0.533548,
+          "ci_high": 0.646778,
+          "n_queries": 206
+        },
+        "ndcg@10": {
+          "mean": 0.626438,
+          "ci_low": 0.571391,
+          "ci_high": 0.678898,
+          "n_queries": 206
+        }
+      }
+    },
+    "ref_rom_norm_rerank": {
+      "label": "[Ref] Romanized Norm + Hybrid + Reranker",
+      "metrics": {
+        "recall@1": {
+          "mean": 0.674757,
+          "ci_low": 0.61165,
+          "ci_high": 0.737864,
+          "n_queries": 206
+        },
+        "recall@5": {
+          "mean": 0.868932,
+          "ci_low": 0.822816,
+          "ci_high": 0.912621,
+          "n_queries": 206
+        },
+        "recall@10": {
+          "mean": 0.883495,
+          "ci_low": 0.839806,
+          "ci_high": 0.924757,
+          "n_queries": 206
+        },
+        "mrr@10": {
+          "mean": 0.777204,
+          "ci_low": 0.727446,
+          "ci_high": 0.825489,
+          "n_queries": 206
+        },
+        "ndcg@10": {
+          "mean": 0.790835,
+          "ci_low": 0.743854,
+          "ci_high": 0.83575,
+          "n_queries": 206
+        }
+      }
+    },
+    "ref_native_dev_bm25": {
+      "label": "[Ref] Native Devanagari BM25",
+      "metrics": {
+        "recall@1": {
+          "mean": 0.640777,
+          "ci_low": 0.57767,
+          "ci_high": 0.703883,
+          "n_queries": 206
+        },
+        "recall@5": {
+          "mean": 0.871359,
+          "ci_low": 0.825243,
+          "ci_high": 0.915049,
+          "n_queries": 206
+        },
+        "recall@10": {
+          "mean": 0.898058,
+          "ci_low": 0.856796,
+          "ci_high": 0.936893,
+          "n_queries": 206
+        },
+        "mrr@10": {
+          "mean": 0.763598,
+          "ci_low": 0.713885,
+          "ci_high": 0.812224,
+          "n_queries": 206
+        },
+        "ndcg@10": {
+          "mean": 0.785502,
+          "ci_low": 0.740471,
+          "ci_high": 0.828953,
+          "n_queries": 206
+        }
+      }
+    },
+    "ref_native_dev_rerank": {
+      "label": "[Ref] Native Devanagari Hybrid + Reranker",
+      "metrics": {
+        "recall@1": {
+          "mean": 0.803398,
+          "ci_low": 0.75,
+          "ci_high": 0.851942,
+          "n_queries": 206
+        },
+        "recall@5": {
+          "mean": 0.956311,
+          "ci_low": 0.927184,
+          "ci_high": 0.980583,
+          "n_queries": 206
+        },
+        "recall@10": {
+          "mean": 0.968447,
+          "ci_low": 0.944175,
+          "ci_high": 0.990291,
+          "n_queries": 206
+        },
+        "mrr@10": {
+          "mean": 0.893163,
+          "ci_low": 0.856875,
+          "ci_high": 0.925732,
+          "n_queries": 206
+        },
+        "ndcg@10": {
+          "mean": 0.907281,
+          "ci_low": 0.875997,
+          "ci_high": 0.935593,
+          "n_queries": 206
+        }
+      }
+    }
+  },
+  "paired_tests": {
+    "trans_en_bm25_vs_raw_en_bm25": {
+      "label_a": "Raw English BM25",
+      "label_b": "Translated-EN (qwen3.8-27b) + BM25",
+      "n_queries": 206,
+      "metrics": {
+        "recall@5": {
+          "mean_a": 0.046117,
+          "mean_b": 0.580097,
+          "delta": 0.533981,
+          "ci_low": 0.458738,
+          "ci_high": 0.606796,
+          "p_value": 0.0001,
+          "significance": "***"
+        },
+        "mrr@10": {
+          "mean_a": 0.039037,
+          "mean_b": 0.433033,
+          "delta": 0.393996,
+          "ci_low": 0.329219,
+          "ci_high": 0.458061,
+          "p_value": 0.0001,
+          "significance": "***"
+        },
+        "ndcg@10": {
+          "mean_a": 0.040408,
+          "mean_b": 0.47649,
+          "delta": 0.436082,
+          "ci_low": 0.372036,
+          "ci_high": 0.498383,
+          "p_value": 0.0001,
+          "significance": "***"
+        }
+      }
+    },
+    "trans_en_bm25_vs_raw_en_bge_m3": {
+      "label_a": "Raw English Dense BGE-M3 (= Script-Aware RRF)",
+      "label_b": "Translated-EN (qwen3.8-27b) + BM25",
+      "n_queries": 206,
+      "metrics": {
+        "recall@5": {
+          "mean_a": 0.662621,
+          "mean_b": 0.580097,
+          "delta": -0.082524,
+          "ci_low": -0.165049,
+          "ci_high": 0.0,
+          "p_value": 0.052695,
+          "significance": "ns"
+        },
+        "mrr@10": {
+          "mean_a": 0.517262,
+          "mean_b": 0.433033,
+          "delta": -0.084229,
+          "ci_low": -0.156992,
+          "ci_high": -0.012284,
+          "p_value": 0.021698,
+          "significance": "*"
+        },
+        "ndcg@10": {
+          "mean_a": 0.563113,
+          "mean_b": 0.47649,
+          "delta": -0.086622,
+          "ci_low": -0.152939,
+          "ci_high": -0.019476,
+          "p_value": 0.010599,
+          "significance": "*"
+        }
+      }
+    },
+    "dual_trans_en_rrf_vs_raw_en_bge_m3": {
+      "label_a": "Raw English Dense BGE-M3 (= Script-Aware RRF)",
+      "label_b": "Dual Cross-Lingual RRF (Trans-EN BM25 + Raw-EN BGE-M3)",
+      "n_queries": 206,
+      "metrics": {
+        "recall@5": {
+          "mean_a": 0.662621,
+          "mean_b": 0.718447,
+          "delta": 0.055825,
+          "ci_low": -0.01699,
+          "ci_high": 0.128641,
+          "p_value": 0.140186,
+          "significance": "ns"
+        },
+        "mrr@10": {
+          "mean_a": 0.517262,
+          "mean_b": 0.587616,
+          "delta": 0.070354,
+          "ci_low": 0.012604,
+          "ci_high": 0.126504,
+          "p_value": 0.014299,
+          "significance": "*"
+        },
+        "ndcg@10": {
+          "mean_a": 0.563113,
+          "mean_b": 0.633044,
+          "delta": 0.069931,
+          "ci_low": 0.020064,
+          "ci_high": 0.118824,
+          "p_value": 0.005,
+          "significance": "**"
+        }
+      }
+    },
+    "dual_trans_en_rrf_vs_raw_en_hybrid_rerank": {
+      "label_a": "Raw English Script-Aware + bge-reranker-v2-m3",
+      "label_b": "Dual Cross-Lingual RRF (Trans-EN BM25 + Raw-EN BGE-M3)",
+      "n_queries": 206,
+      "metrics": {
+        "recall@5": {
+          "mean_a": 0.839806,
+          "mean_b": 0.718447,
+          "delta": -0.121359,
+          "ci_low": -0.184466,
+          "ci_high": -0.06068,
+          "p_value": 0.0004,
+          "significance": "***"
+        },
+        "mrr@10": {
+          "mean_a": 0.708643,
+          "mean_b": 0.587616,
+          "delta": -0.121028,
+          "ci_low": -0.175357,
+          "ci_high": -0.067258,
+          "p_value": 0.0001,
+          "significance": "***"
+        },
+        "ndcg@10": {
+          "mean_a": 0.726356,
+          "mean_b": 0.633044,
+          "delta": -0.093312,
+          "ci_low": -0.14136,
+          "ci_high": -0.045601,
+          "p_value": 0.0001,
+          "significance": "***"
+        }
+      }
+    },
+    "trans_en_bm25_vs_rom_norm_bm25": {
+      "label_a": "[Ref] Romanized Norm (qwen3.8-27b) + BM25",
+      "label_b": "Translated-EN (qwen3.8-27b) + BM25",
+      "n_queries": 206,
+      "metrics": {
+        "recall@5": {
+          "mean_a": 0.720874,
+          "mean_b": 0.580097,
+          "delta": -0.140777,
+          "ci_low": -0.203883,
+          "ci_high": -0.07767,
+          "p_value": 0.0001,
+          "significance": "***"
+        },
+        "mrr@10": {
+          "mean_a": 0.591006,
+          "mean_b": 0.433033,
+          "delta": -0.157973,
+          "ci_low": -0.212524,
+          "ci_high": -0.104203,
+          "p_value": 0.0001,
+          "significance": "***"
+        },
+        "ndcg@10": {
+          "mean_a": 0.626438,
+          "mean_b": 0.47649,
+          "delta": -0.149947,
+          "ci_low": -0.199368,
+          "ci_high": -0.101403,
+          "p_value": 0.0001,
+          "significance": "***"
+        }
+      }
+    },
+    "nostop_naive_rrf_vs_raw_en_bge_m3": {
+      "label_a": "Raw English Dense BGE-M3 (= Script-Aware RRF)",
+      "label_b": "Raw English Stopword-Filtered Naive RRF (No-Stop BM25 + BGE-M3)",
+      "n_queries": 206,
+      "metrics": {
+        "recall@5": {
+          "mean_a": 0.662621,
+          "mean_b": 0.298544,
+          "delta": -0.364078,
+          "ci_low": -0.434466,
+          "ci_high": -0.293689,
+          "p_value": 0.0001,
+          "significance": "***"
+        },
+        "mrr@10": {
+          "mean_a": 0.517262,
+          "mean_b": 0.182168,
+          "delta": -0.335094,
+          "ci_low": -0.387603,
+          "ci_high": -0.281096,
+          "p_value": 0.0001,
+          "significance": "***"
+        },
+        "ndcg@10": {
+          "mean_a": 0.563113,
+          "mean_b": 0.241904,
+          "delta": -0.321208,
+          "ci_low": -0.368065,
+          "ci_high": -0.273503,
+          "p_value": 0.0001,
+          "significance": "***"
+        }
+      }
+    }
+  }
+}

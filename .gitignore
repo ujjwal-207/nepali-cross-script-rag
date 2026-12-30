@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# Secrets & Environment
+.env
+.env.local
+
+# Raw PDFs & large indexes (reproducible from manifest / scripts)
+data/raw_pdfs/*.pdf
+data/processed/*.faiss
+data/processed/*.npy
+data/processed/embeddings/
+
+# Notebooks & OS
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+
+# Frontend
+web/node_modules/
+web/.next/

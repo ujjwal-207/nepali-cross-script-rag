@@ -1,0 +1,60 @@
+\section{Triscriptal Benchmark \& Experimental Methodology}
+\label{sec:methodology}
+
+\subsection{Dataset Construction, Provenance, and Linguistic Design}
+We constructed \textbf{NEPSE-CrossScript-289}, a benchmark of \textbf{289 regulatory QA items} each expressed across three aligned query scripts---native Devanagari Nepali ($q_{\text{dev}}$), Romanized Nepali ($q_{\text{rom}}$), and English ($q_{\text{en}}$)---yielding \textbf{867 parallel query-script pairs}.
+
+\subsubsection{Question Taxonomy and Adversarial Unanswerables}
+Items span all 22 Nepali documents across five categories:
+\begin{itemize}
+  \item \textbf{Numerical Thresholds ($116$ items, $40.1\%$):} Statutory caps, fee slabs, capital minimums, timelines, and corridor rates.
+  \item \textbf{Policy \& Procedural Rules ($71$ items, $24.6\%$):} Licensing conditions, lock-in rules, and governance obligations.
+  \item \textbf{Factual Definitions ($51$ items, $17.6\%$):} Statutory definitions, committee structures, and institutional mandates.
+  \item \textbf{Multi-Clause Synthesis ($21$ items, $7.3\%$):} Author-written multi-hop questions requiring joint synthesis of $\ge 2$ distinct clauses or schedules.
+  \item \textbf{Adversarial Unanswerables ($30$ items, $10.4\%$):} Out-of-scope queries across four traps: \textit{live market data} ($8$), \textit{false statutory premises} ($8$), \textit{entity-specific private disclosures} ($7$), and \textit{out-of-corpus regulations} ($7$).
+\end{itemize}
+The 259 answerable items span NRB ($104$), SEBON ($92$), NEPSE/CDSC ($62$), and cross-authority synthesis ($1$), citing \textbf{159 unique primary gold chunks} (\texttt{gold\_chunk\_ids}); 24/206 answerable test items also list audited \texttt{acceptable\_chunk\_ids} for adjacent restating clauses. Because gold passages are anchored to the source statutory clause without multi-system depth-$k$ pooling, unjudged near-duplicate provisions elsewhere in long directives can conservatively penalize absolute retrieval scores.
+
+\subsubsection{Query Provenance, Code-Mixing Validation, and Controlled Orthographic Perturbations}
+To document provenance transparently: \textbf{58 of 289 items} ($46/230$ in \texttt{test.jsonl}: $22$ answerable, including all $17$ test multi-clause items, plus all $24$ test unanswerables) were written entirely from scratch by the author, while \textbf{231 items} ($184/206$ answerable test items) were drafted from statutory chunks by \texttt{openai/gpt-oss-120b} ($141$ test) and \texttt{qwen/qwen3.8-27b} ($43$ test) and subsequently verified and edited by the author via a local review interface (\texttt{src/evaluation/review\_app.py}). In \texttt{draft\_qa\_generator.py}, the drafting prompt instructed models to write casual ASCII Romanized Nepali using an illustrative code-mixed example and emitted a self-reported boolean \texttt{code\_mixed\_romanized} (defaulting missing values to \texttt{True}). Consequently, the \textbf{77.2\% overall code-mixing rate} ($223/289$ items; $160/206 = 77.7\%$ among answerable test items, comprising $21/22$ scratch human-authored and $139/184$ LLM-seeded items) reflects our benchmark construction protocol rather than an observational survey of live search logs. Post-hoc validation with an independent 115-term English financial lexicon confirms clear lexical separation: items labeled \texttt{code\_mixed\_romanized=True} contain nearly $3\times$ the English-lexicon token share of \texttt{False} items ($17.4\%$ vs.\ $6.1\%$, with $96.9\%$ containing explicit English financial terms).
+
+To test sensitivity to non-standardized Romanized spelling (\dev{छ} $\to$ \texttt{cha}/\texttt{xa}/\texttt{chha}; \dev{भएको} $\to$ \texttt{bhaeko}/\texttt{bhako}/\texttt{vako}), the author crafted \textbf{two additional casual orthographic variants} per item across \textbf{60 stratified items} ($49$ in \texttt{test.jsonl}, $41$ answerable $\times 3 = 123$ parallel queries). Token-level auditing shows a mean edit rate of \textbf{10.5\%} (median $7.1\%$) concentrated on high-frequency auxiliary/case endings and symbol alternations (\texttt{percent}/\texttt{\%}, \texttt{seema}/\texttt{sima}), representing a controlled suffix/spelling perturbation test rather than independent multi-speaker elicitation.
+
+\subsection{Methodological Guardrails and Test-Set Hygiene}
+\begin{enumerate}
+  \item \textbf{Parallel-Corpus English Exclusion (Guardrail~1):} Because \texttt{nrb\_mp\_2082\_83\_en.pdf} (58 chunks) translates \texttt{nrb\_mp\_2082\_83\_ne.pdf}, we restrict the primary index to the \textbf{22 Nepali documents ($1,336$ \texttt{ne} chunks)} and evaluate the 1,394-chunk bilingual collection separately (Section~\ref{subsec:ablations}).
+  \item \textbf{Union-Find Gold-Chunk-Disjoint Split (Guardrail~2):} \texttt{src/evaluation/split\_eval.py} groups items sharing any primary \texttt{gold\_chunk\_id} via Union-Find and performs multi-label stratified assignment ($\text{seed}=42$), producing a \textbf{59-item \texttt{dev} split} ($53$ answerable, $6$ unanswerable; $35$ gold chunks) and a \textbf{frozen 230-item \texttt{test} split} ($206$ answerable across $G = 123$ connected gold-chunk clusters, $24$ unanswerable; $124$ gold chunks) with zero shared question IDs and zero shared \texttt{gold\_chunk\_ids} (one secondary \texttt{acceptable\_chunk\_id}, \texttt{nepse\_trading\_bylaws\_2075\_ne\_c006}, is shared between \texttt{q\_0217} in \texttt{dev} and \texttt{q\_0313} in \texttt{test}). All prompts, chunking bounds, and the 11-term normalization glossary were fixed prior to frozen test evaluation (executed December 18--25, 2026 via crash-safe resumable checkpoints under free-tier API rate limits).
+  \item \textbf{External Blind Item-Validity Audit (Guardrail~3):} One external native Nepali speaker audited a stratified 50-item blind subset ($45$ answerable items paired with gold passages; $5$ unanswerable items paired with top-1 BM25 distractors; artifacts in \texttt{data/eval/peer\_iaa/}), judging answerability, passage sufficiency, and Nepali/English answer equivalence. Agreement with author labels reached $50/50$ on answerability ($\kappa = 1.00$ \cite{cohen1960kappa}; Clopper--Pearson 95\% CI $[92.9\%, 100.0\%]$, noting an $82.0\%$ chance-agreement baseline under the 90/10 class split) and \textbf{$49/50$ ($98.0\%$)} holistic validity (Wilson 95\% CI $[89.5\%, 99.6\%]$; \texttt{q\_0099} flagged for minor wording refinement).
+  \item \textbf{Deterministic Metrics, Provenance Audit \& Judge Calibration (Guardrail~4):} All primary retrieval and RAG citation/refusal metrics are computed deterministically in code. Secondary semantic faithfulness and answer correctness (1--5) are scored by a distinct model family (\texttt{openai/gpt-4.1-mini}), audited against 50 blind author ratings on \texttt{Gemini 3.5 Flash-Lite} outputs (reporting both raw-judge and refusal-penalized E2E agreement in Section~\ref{subsec:rag_results}), alongside a provenance difference-in-differences and lexical-overlap audit (Table~\ref{tab:drafter_and_latency}, Panel~A).
+\end{enumerate}
+
+\subsection{Retrievers, Fusion Baselines, and Query Bridging}
+\subsubsection{Base Retrievers}
+Over the 1,336-chunk Nepali index, we evaluate: (i) \textbf{Okapi BM25} \cite{robertson2009bm25} ($k_1 = 1.5, b = 0.75$; Unicode word/punctuation tokenization with Devanagari-to-ASCII digit canonicalization \dev{०--९} $\to$ \texttt{0--9}; $16,729$ types); (ii) \textbf{\texttt{intfloat/multilingual-e5-large}} \cite{wang2024me5} ($d = 1024$, \texttt{query:}/\texttt{passage:} prefixes, 512-token limit); and (iii) \textbf{\texttt{BAAI/bge-m3}} \cite{chen2024bgem3} ($d = 1024$, 2,048-token limit, evaluated in dense mode via exact $\ell_2$-normalized FAISS inner-product search).
+
+\subsubsection{Cross-Script RRF Degradation, Script-Aware Gate, and Fusion Baselines}
+Weighted Reciprocal Rank Fusion \cite{cormack2009rrf} combines BM25 and dense rankings ($k = 60$, excluding zero-score lexical ties via $\mathbb{I}[\text{BM25}(q, d) > 0]$):
+\begin{equation}
+\begin{aligned}
+  S_{\text{RRF}}(q, d) &= \frac{w_{\text{BM25}}(q) \cdot \mathbb{I}[\text{BM25}(q, d) > 0]}{k + \text{rank}_{\text{BM25}}(q, d)} \\
+                       &\quad + \frac{w_{\text{dense}}}{k + \text{rank}_{\text{dense}}(q, d)}.
+\end{aligned}
+\label{eq:script_aware_rrf}
+\end{equation}
+Setting $w_{\text{BM25}}(q) = 1$ unconditionally (\textbf{Naive RRF}) fails when $q$ is Latin-script and the corpus is Devanagari: although all 1,336 chunks are Nepali statutes, bilingual regulatory tables embed 7,301 ASCII token types (led by ``\texttt{the}'' [3,735], ``\texttt{of}'' [2,999], ``\texttt{and}'' [1,995], ``\texttt{to}'' [1,692]; concentrated heavily in \texttt{nrb\_ud\_abc\_2082\_ne}, which comprises $591/1,336 = 44.2\%$ of corpus chunks). Because English stopwords appear in only a small fraction of Nepali chunks, Okapi BM25 assigns them high IDF and awards ranks 1--5 exclusively to those bilingual tables, allowing a spurious BM25 Rank-1 vote ($1/61$) to outvote true dense matches ranked 2--5.
+
+\textbf{Script-Aware RRF} gates lexical fusion on Unicode Devanagari presence ($\mathcal{D} = [\texttt{U+0900--U+097F}]$) in $<0.01\text{ ms}$:
+\begin{equation}
+  w_{\text{BM25}}(q) = \begin{cases}
+    1.0 & \text{if } \exists\, c \in q \text{ such that } c \in \mathcal{D}, \\
+    0.0 & \text{otherwise},
+  \end{cases} \quad w_{\text{dense}} = 1.0.
+  \label{eq:bm25_gate}
+\end{equation}
+Importantly, Eq.~\eqref{eq:bm25_gate} is a pragmatic query-script gate rather than a new fusion algorithm: on raw Latin queries ($w_{\text{BM25}} = 0$), it reduces identically to dense-only \texttt{BGE-M3}, reserving lexical-dense RRF for Devanagari (native or normalized/translated) queries. To test whether non-gated fusion or index filtering suffices, we benchmark four additional baselines tuned on \texttt{dev.jsonl}: (i) \textbf{Stopword-Filtered Naive RRF}; (ii) \textbf{Latin-Alpha-Stripped} and \textbf{Full-ASCII-Stripped BM25 + RRF}; (iii) \textbf{Dev-Tuned Weighted RRF} ($w_{\text{BM25}}$ grid-searched on \texttt{dev}); and (iv) \textbf{Dev-Tuned Convex Min-Max Score Fusion} ($\alpha \widetilde{S}_{\text{BM25}} + (1-\alpha)\widetilde{S}_{\text{dense}}$ \cite{bruch2023fusion}).
+
+\subsubsection{Reranking and Query-Bridging Mechanisms}
+Stage-2 reranking applies \textbf{\texttt{BAAI/bge-reranker-v2-m3}} (FP16, max length 1,024) to the Top-25 Stage-1 candidates. For Latin-script query bridging, we compare: (1) a \textbf{Deterministic Rule-Based Phonetic Transliterator} (\texttt{src/retrieval/roman\_transliterator.py}, $0.33\text{ ms}$ CPU; greedy ITRANS consonant/matra transducer with Nepali schwa-deletion, suffix splitting, and 88 closed-class particles), tested pure and with the 11-term regulatory glossary; (2) \textbf{Contextual LLM Query Normalization} (\texttt{qwen/qwen3.8-27b}, $T = 0.0$), converting Romanized queries into statutory Devanagari; and (3) \textbf{Symmetric English$\to$Nepali Query Translation} (\texttt{Qwen3.8-27B}) fused with raw-English \texttt{BGE-M3} (\textit{Dual Cross-Lingual RRF}).
+
+\subsection{Grounded RAG Protocol and Statistical Inference}
+Top-5 retrieved chunks formatted with metadata headers are passed at $T = 0.0$ to \textbf{\texttt{Gemini 3.5 Flash-Lite}} and \textbf{\texttt{Qwen3.8-27B}} (via Groq), alongside a lexical lower-bound baseline (\textbf{BM25 + Gemini 3.5 Flash-Lite}; $3 \times 690 = 2,070$ runs; prompts in Appendix~\ref{sec:appendix_prompts}). Models emit strict JSON \texttt{\{answer, citations, is\_answerable, confidence\}}. All retrieval deltas are tested via \textbf{10,000-resample paired bootstrap} \cite{koehn2004bootstrap} with Phipson--Smyth finite-sample correction ($\text{seed}=42$, resolution floor $p = 0.0001$), verified against \textbf{gold-chunk cluster-robust paired bootstrap} ($G = 123$ connected components) and \textbf{Holm--Bonferroni} step-down multiplicity adjustment across all 12 headline retrieval comparisons.

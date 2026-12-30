@@ -1,0 +1,34 @@
+% Separate Title Page for Double-Blind Submission to Springer
+% Language Resources and Evaluation (Editorial Manager upload alongside
+% main_anonymous_lre.pdf)
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{fontspec}
+\usepackage{hyperref}
+\setmainfont{FreeSerif}
+\setsansfont{FreeSans}
+\setmonofont{FreeMono}[Scale=0.88]
+\setlength{\emergencystretch}{2.5em}
+
+\begin{document}
+\begin{center}
+  {\LARGE\bfseries When Scripts Collide: Benchmarking Cross-Script Hybrid Retrieval-Augmented Generation for Nepali Financial Regulations Across Devanagari, Romanized Nepali, and English\par}
+  \vspace{1.8em}
+  {\large\bfseries Ujjwal Nepal\par}
+  \vspace{0.4em}
+  Independent Researcher, Kathmandu, Nepal\\
+  \textbf{Corresponding Author E-mail:} \texttt{ujjwalnepal715@gmail.com}
+\end{center}
+
+\vspace{1.8em}
+\subsection*{Declarations (Springer Nature \textit{Language Resources and Evaluation})}
+
+\begin{itemize}
+  \item \textbf{Funding:} The author received no external funding, grants, or financial support for the research, authorship, or publication of this article. All experiments were conducted using publicly promulgated statutory texts and free-tier compute resources.
+  \item \textbf{Competing Interests:} The author declares no financial or non-financial competing interests.
+  \item \textbf{Ethics Approval and Consent to Participate:} Not applicable. All regulatory documents analyzed in this study are official statutes, regulations, bylaws, and directives promulgated by Nepal Rastra Bank (NRB), the Securities Board of Nepal (SEBON), and the Nepal Stock Exchange / CDS and Clearing Ltd.\ (NEPSE/CDSC), which carry no copyright protection pursuant to Section~7 of the Copyright Act, 2059 (2002) of Nepal and contain zero personally identifiable information.
+  \item \textbf{Data, Code, and Materials Availability:} The complete modular Python codebase (MIT License; including the standalone Nepali PDF \texttt{ToUnicode} CMap Forensics CLI, span-level legacy TrueType extractor, structure-aware legal chunker, Script-Aware Hybrid RRF engine, FastAPI/Next.js Glass-Box web inspector, and cluster-bootstrap evaluation scripts) and the \textbf{NEPSE-CrossScript-289} triscriptal benchmark annotations (CC~BY~4.0 License; \texttt{data/eval/dev.jsonl}, \texttt{data/eval/test.jsonl}, SHA-256 split manifests, and orthographic perturbation sets) are publicly available at \url{https://github.com/ujjwal-207/nepali-cross-script-rag}.
+  \item \textbf{Author Contributions:} \textbf{Ujjwal Nepal:} Conceptualization, Corpus Acquisition \& PDF Encoding Forensics, Benchmark Dataset Design \& Curation, Software Architecture, Retrieval \& Grounded RAG Experimentation, Statistical \& Error Analysis, Visualization, Writing --- Original Draft, and Writing --- Review \& Editing.
+\end{itemize}
+
+\end{document}

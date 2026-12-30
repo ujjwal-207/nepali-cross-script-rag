@@ -1,0 +1,1378 @@
+{
+  "created_at": "2026-12-29T07:48:25.370266+00:00",
+  "experiment": "non_llm_romanized_transliteration_ablation",
+  "eval_file": "data/eval/test.jsonl",
+  "n_answerable": 206,
+  "n_non_code_mixed": 46,
+  "n_code_mixed": 160,
+  "n_resamples": 10000,
+  "seed": 42,
+  "norm_latency_diagnostics": {
+    "unthrottled_n": 59,
+    "unthrottled_mean_ms": 482.13,
+    "unthrottled_p50_ms": 464.02,
+    "unthrottled_p95_ms": 672.26,
+    "variants_unthrottled_n": 82,
+    "variants_unthrottled_p50_ms": 436.45,
+    "batch_with_429_backoff_n": 230,
+    "batch_with_429_backoff_mean_ms": 16191.48,
+    "batch_with_429_backoff_p50_ms": 6504.31,
+    "batch_with_429_backoff_p95_ms": 6908.6
+  },
+  "systems": {
+    "raw_rom_bm25": {
+      "label": "Raw Romanized BM25",
+      "translit_or_norm_latency_ms": 0.0,
+      "all_answerable": {
+        "recall@1": {
+          "mean": 0.070388,
+          "ci_low": 0.038835,
+          "ci_high": 0.106796,
+          "n_queries": 206
+        },
+        "recall@5": {
+          "mean": 0.148058,
+          "ci_low": 0.101942,
+          "ci_high": 0.199029,
+          "n_queries": 206
+        },
+        "recall@10": {
+          "mean": 0.165049,
+          "ci_low": 0.116505,
+          "ci_high": 0.218447,
+          "n_queries": 206
+        },
+        "mrr@10": {
+          "mean": 0.105076,
+          "ci_low": 0.06941,
+          "ci_high": 0.144654,
+          "n_queries": 206
+        },
+        "ndcg@10": {
+          "mean": 0.113162,
+          "ci_low": 0.076684,
+          "ci_high": 0.152791,
+          "n_queries": 206
+        }
+      },
+      "non_code_mixed_subset": {
+        "recall@1": {
+          "mean": 0.043478,
+          "ci_low": 0.0,
+          "ci_high": 0.108696,
+          "n_queries": 46
+        },
+        "recall@5": {
+          "mean": 0.130435,
+          "ci_low": 0.043478,
+          "ci_high": 0.23913,
+          "n_queries": 46
+        },
+        "recall@10": {
+          "mean": 0.130435,
+          "ci_low": 0.043478,
+          "ci_high": 0.23913,
+          "n_queries": 46
+        },
+        "mrr@10": {
+          "mean": 0.076087,
+          "ci_low": 0.016304,
+          "ci_high": 0.152174,
+          "n_queries": 46
+        },
+        "ndcg@10": {
+          "mean": 0.089635,
+          "ci_low": 0.023078,
+          "ci_high": 0.168568,
+          "n_queries": 46
+        }
+      },
+      "code_mixed_subset": {
+        "recall@1": {
+          "mean": 0.078125,
+          "ci_low": 0.0375,
+          "ci_high": 0.121875,
+          "n_queries": 160
+        },
+        "recall@5": {
+          "mean": 0.153125,
+          "ci_low": 0.1,
+          "ci_high": 0.209375,
+          "n_queries": 160
+        },
+        "recall@10": {
+          "mean": 0.175,
+          "ci_low": 0.11875,
+          "ci_high": 0.234375,
+          "n_queries": 160
+        },
+        "mrr@10": {
+          "mean": 0.11341,
+          "ci_low": 0.070899,
+          "ci_high": 0.159689,
+          "n_queries": 160
+        },
+        "ndcg@10": {
+          "mean": 0.119926,
+          "ci_low": 0.077191,
+          "ci_high": 0.165975,
+          "n_queries": 160
+        }
+      }
+    },
+    "phonetic_pure_bm25": {
+      "label": "Phonetic Translit (Pure, <0.1ms) + BM25",
+      "translit_or_norm_latency_ms": 0.3343,
+      "all_answerable": {
+        "recall@1": {
+          "mean": 0.167476,
+          "ci_low": 0.118932,
+          "ci_high": 0.218447,
+          "n_queries": 206
+        },
+        "recall@5": {
+          "mean": 0.339806,
+          "ci_low": 0.276699,
+          "ci_high": 0.40534,
+          "n_queries": 206
+        },
+        "recall@10": {
+          "mean": 0.412621,
+          "ci_low": 0.347087,
+          "ci_high": 0.480583,
+          "n_queries": 206
+        },
+        "mrr@10": {
+          "mean": 0.240861,
+          "ci_low": 0.190786,
+          "ci_high": 0.291271,
+          "n_queries": 206
+        },
+        "ndcg@10": {
+          "mean": 0.272772,
+          "ci_low": 0.221927,
+          "ci_high": 0.323432,
+          "n_queries": 206
+        }
+      },
+      "non_code_mixed_subset": {
+        "recall@1": {
+          "mean": 0.217391,
+          "ci_low": 0.108696,
+          "ci_high": 0.347826,
+          "n_queries": 46
+        },
+        "recall@5": {
+          "mean": 0.478261,
+          "ci_low": 0.326087,
+          "ci_high": 0.630435,
+          "n_queries": 46
+        },
+        "recall@10": {
+          "mean": 0.521739,
+          "ci_low": 0.369565,
+          "ci_high": 0.673913,
+          "n_queries": 46
+        },
+        "mrr@10": {
+          "mean": 0.314312,
+          "ci_low": 0.203804,
+          "ci_high": 0.433524,
+          "n_queries": 46
+        },
+        "ndcg@10": {
+          "mean": 0.354766,
+          "ci_low": 0.241831,
+          "ci_high": 0.475067,
+          "n_queries": 46
+        }
+      },
+      "code_mixed_subset": {
+        "recall@1": {
+          "mean": 0.153125,
+          "ci_low": 0.1,
+          "ci_high": 0.2125,
+          "n_queries": 160
+        },
+        "recall@5": {
+          "mean": 0.3,
+          "ci_low": 0.23125,
+          "ci_high": 0.371875,
+          "n_queries": 160
+        },
+        "recall@10": {
+          "mean": 0.38125,
+          "ci_low": 0.309375,
+          "ci_high": 0.45625,
+          "n_queries": 160
+        },
+        "mrr@10": {
+          "mean": 0.219745,
+          "ci_low": 0.165719,
+          "ci_high": 0.27821,
+          "n_queries": 160
+        },
+        "ndcg@10": {
+          "mean": 0.249199,
+          "ci_low": 0.195059,
+          "ci_high": 0.307525,
+          "n_queries": 160
+        }
+      }
+    },
+    "phonetic_glossary_bm25": {
+      "label": "Phonetic + 11-Term Glossary + BM25",
+      "translit_or_norm_latency_ms": 0.3527,
+      "all_answerable": {
+        "recall@1": {
+          "mean": 0.135922,
+          "ci_low": 0.092233,
+          "ci_high": 0.184466,
+          "n_queries": 206
+        },
+        "recall@5": {
+          "mean": 0.296117,
+          "ci_low": 0.235437,
+          "ci_high": 0.359223,
+          "n_queries": 206
+        },
+        "recall@10": {
+          "mean": 0.373786,
+          "ci_low": 0.31068,
+          "ci_high": 0.43932,
+          "n_queries": 206
+        },
+        "mrr@10": {
+          "mean": 0.20978,
+          "ci_low": 0.163134,
+          "ci_high": 0.257839,
+          "n_queries": 206
+        },
+        "ndcg@10": {
+          "mean": 0.241191,
+          "ci_low": 0.193888,
+          "ci_high": 0.289564,
+          "n_queries": 206
+        }
+      },
+      "non_code_mixed_subset": {
+        "recall@1": {
+          "mean": 0.217391,
+          "ci_low": 0.108696,
+          "ci_high": 0.347826,
+          "n_queries": 46
+        },
+        "recall@5": {
+          "mean": 0.434783,
+          "ci_low": 0.282609,
+          "ci_high": 0.586957,
+          "n_queries": 46
+        },
+        "recall@10": {
+          "mean": 0.521739,
+          "ci_low": 0.369565,
+          "ci_high": 0.673913,
+          "n_queries": 46
+        },
+        "mrr@10": {
+          "mean": 0.310447,
+          "ci_low": 0.198128,
+          "ci_high": 0.43279,
+          "n_queries": 46
+        },
+        "ndcg@10": {
+          "mean": 0.353809,
+          "ci_low": 0.239527,
+          "ci_high": 0.475382,
+          "n_queries": 46
+        }
+      },
+      "code_mixed_subset": {
+        "recall@1": {
+          "mean": 0.1125,
+          "ci_low": 0.065625,
+          "ci_high": 0.1625,
+          "n_queries": 160
+        },
+        "recall@5": {
+          "mean": 0.25625,
+          "ci_low": 0.190625,
+          "ci_high": 0.325,
+          "n_queries": 160
+        },
+        "recall@10": {
+          "mean": 0.33125,
+          "ci_low": 0.2625,
+          "ci_high": 0.40625,
+          "n_queries": 160
+        },
+        "mrr@10": {
+          "mean": 0.180838,
+          "ci_low": 0.132084,
+          "ci_high": 0.234303,
+          "n_queries": 160
+        },
+        "ndcg@10": {
+          "mean": 0.208813,
+          "ci_low": 0.158831,
+          "ci_high": 0.26271,
+          "n_queries": 160
+        }
+      }
+    },
+    "llm_norm_bm25": {
+      "label": "LLM Norm (qwen3.8-27b) + BM25",
+      "translit_or_norm_latency_ms": 464.02,
+      "all_answerable": {
+        "recall@1": {
+          "mean": 0.458738,
+          "ci_low": 0.390777,
+          "ci_high": 0.526699,
+          "n_queries": 206
+        },
+        "recall@5": {
+          "mean": 0.720874,
+          "ci_low": 0.660194,
+          "ci_high": 0.779126,
+          "n_queries": 206
+        },
+        "recall@10": {
+          "mean": 0.779126,
+          "ci_low": 0.723301,
+          "ci_high": 0.832524,
+          "n_queries": 206
+        },
+        "mrr@10": {
+          "mean": 0.591006,
+          "ci_low": 0.533548,
+          "ci_high": 0.646778,
+          "n_queries": 206
+        },
+        "ndcg@10": {
+          "mean": 0.626438,
+          "ci_low": 0.571391,
+          "ci_high": 0.678898,
+          "n_queries": 206
+        }
+      },
+      "non_code_mixed_subset": {
+        "recall@1": {
+          "mean": 0.478261,
+          "ci_low": 0.326087,
+          "ci_high": 0.630435,
+          "n_queries": 46
+        },
+        "recall@5": {
+          "mean": 0.717391,
+          "ci_low": 0.586957,
+          "ci_high": 0.847826,
+          "n_queries": 46
+        },
+        "recall@10": {
+          "mean": 0.782609,
+          "ci_low": 0.652174,
+          "ci_high": 0.891304,
+          "n_queries": 46
+        },
+        "mrr@10": {
+          "mean": 0.585326,
+          "ci_low": 0.459783,
+          "ci_high": 0.706522,
+          "n_queries": 46
+        },
+        "ndcg@10": {
+          "mean": 0.625383,
+          "ci_low": 0.50463,
+          "ci_high": 0.739716,
+          "n_queries": 46
+        }
+      },
+      "code_mixed_subset": {
+        "recall@1": {
+          "mean": 0.453125,
+          "ci_low": 0.378125,
+          "ci_high": 0.528125,
+          "n_queries": 160
+        },
+        "recall@5": {
+          "mean": 0.721875,
+          "ci_low": 0.653125,
+          "ci_high": 0.7875,
+          "n_queries": 160
+        },
+        "recall@10": {
+          "mean": 0.778125,
+          "ci_low": 0.7125,
+          "ci_high": 0.840625,
+          "n_queries": 160
+        },
+        "mrr@10": {
+          "mean": 0.592639,
+          "ci_low": 0.529183,
+          "ci_high": 0.656493,
+          "n_queries": 160
+        },
+        "ndcg@10": {
+          "mean": 0.626741,
+          "ci_low": 0.566985,
+          "ci_high": 0.686714,
+          "n_queries": 160
+        }
+      }
+    },
+    "raw_rom_bge_m3": {
+      "label": "Raw Romanized Dense BGE-M3",
+      "translit_or_norm_latency_ms": 0.0,
+      "all_answerable": {
+        "recall@1": {
+          "mean": 0.080097,
+          "ci_low": 0.046117,
+          "ci_high": 0.118932,
+          "n_queries": 206
+        },
+        "recall@5": {
+          "mean": 0.216019,
+          "ci_low": 0.162621,
+          "ci_high": 0.274272,
+          "n_queries": 206
+        },
+        "recall@10": {
+          "mean": 0.281553,
+          "ci_low": 0.220874,
+          "ci_high": 0.34466,
+          "n_queries": 206
+        },
+        "mrr@10": {
+          "mean": 0.147557,
+          "ci_low": 0.107986,
+          "ci_high": 0.189244,
+          "n_queries": 206
+        },
+        "ndcg@10": {
+          "mean": 0.169559,
+          "ci_low": 0.129667,
+          "ci_high": 0.211111,
+          "n_queries": 206
+        }
+      },
+      "non_code_mixed_subset": {
+        "recall@1": {
+          "mean": 0.065217,
+          "ci_low": 0.0,
+          "ci_high": 0.152174,
+          "n_queries": 46
+        },
+        "recall@5": {
+          "mean": 0.108696,
+          "ci_low": 0.021739,
+          "ci_high": 0.217391,
+          "n_queries": 46
+        },
+        "recall@10": {
+          "mean": 0.152174,
+          "ci_low": 0.065217,
+          "ci_high": 0.26087,
+          "n_queries": 46
+        },
+        "mrr@10": {
+          "mean": 0.092089,
+          "ci_low": 0.024457,
+          "ci_high": 0.176329,
+          "n_queries": 46
+        },
+        "ndcg@10": {
+          "mean": 0.092335,
+          "ci_low": 0.028597,
+          "ci_high": 0.171028,
+          "n_queries": 46
+        }
+      },
+      "code_mixed_subset": {
+        "recall@1": {
+          "mean": 0.084375,
+          "ci_low": 0.04375,
+          "ci_high": 0.128125,
+          "n_queries": 160
+        },
+        "recall@5": {
+          "mean": 0.246875,
+          "ci_low": 0.18125,
+          "ci_high": 0.3125,
+          "n_queries": 160
+        },
+        "recall@10": {
+          "mean": 0.31875,
+          "ci_low": 0.246875,
+          "ci_high": 0.390625,
+          "n_queries": 160
+        },
+        "mrr@10": {
+          "mean": 0.163504,
+          "ci_low": 0.118218,
+          "ci_high": 0.212523,
+          "n_queries": 160
+        },
+        "ndcg@10": {
+          "mean": 0.191761,
+          "ci_low": 0.144839,
+          "ci_high": 0.241158,
+          "n_queries": 160
+        }
+      }
+    },
+    "dual_phonetic_pure_rrf": {
+      "label": "Zero-LLM Dual RRF (Phonetic BM25 + Raw BGE-M3)",
+      "translit_or_norm_latency_ms": 0.3343,
+      "all_answerable": {
+        "recall@1": {
+          "mean": 0.131068,
+          "ci_low": 0.087379,
+          "ci_high": 0.177184,
+          "n_queries": 206
+        },
+        "recall@5": {
+          "mean": 0.315534,
+          "ci_low": 0.254854,
+          "ci_high": 0.378641,
+          "n_queries": 206
+        },
+        "recall@10": {
+          "mean": 0.485437,
+          "ci_low": 0.417476,
+          "ci_high": 0.553398,
+          "n_queries": 206
+        },
+        "mrr@10": {
+          "mean": 0.231783,
+          "ci_low": 0.186137,
+          "ci_high": 0.280343,
+          "n_queries": 206
+        },
+        "ndcg@10": {
+          "mean": 0.2722,
+          "ci_low": 0.227557,
+          "ci_high": 0.318133,
+          "n_queries": 206
+        }
+      },
+      "non_code_mixed_subset": {
+        "recall@1": {
+          "mean": 0.152174,
+          "ci_low": 0.065217,
+          "ci_high": 0.26087,
+          "n_queries": 46
+        },
+        "recall@5": {
+          "mean": 0.304348,
+          "ci_low": 0.173913,
+          "ci_high": 0.434783,
+          "n_queries": 46
+        },
+        "recall@10": {
+          "mean": 0.456522,
+          "ci_low": 0.304348,
+          "ci_high": 0.608696,
+          "n_queries": 46
+        },
+        "mrr@10": {
+          "mean": 0.217564,
+          "ci_low": 0.122479,
+          "ci_high": 0.322396,
+          "n_queries": 46
+        },
+        "ndcg@10": {
+          "mean": 0.255864,
+          "ci_low": 0.163799,
+          "ci_high": 0.355007,
+          "n_queries": 46
+        }
+      },
+      "code_mixed_subset": {
+        "recall@1": {
+          "mean": 0.125,
+          "ci_low": 0.078125,
+          "ci_high": 0.175,
+          "n_queries": 160
+        },
+        "recall@5": {
+          "mean": 0.31875,
+          "ci_low": 0.25,
+          "ci_high": 0.390625,
+          "n_queries": 160
+        },
+        "recall@10": {
+          "mean": 0.49375,
+          "ci_low": 0.421875,
+          "ci_high": 0.56875,
+          "n_queries": 160
+        },
+        "mrr@10": {
+          "mean": 0.235871,
+          "ci_low": 0.184712,
+          "ci_high": 0.290127,
+          "n_queries": 160
+        },
+        "ndcg@10": {
+          "mean": 0.276897,
+          "ci_low": 0.227788,
+          "ci_high": 0.329532,
+          "n_queries": 160
+        }
+      }
+    },
+    "dual_phonetic_glossary_rrf": {
+      "label": "Zero-LLM Dual RRF (Phonetic+Gloss BM25 + Raw BGE-M3)",
+      "translit_or_norm_latency_ms": 0.3527,
+      "all_answerable": {
+        "recall@1": {
+          "mean": 0.128641,
+          "ci_low": 0.084951,
+          "ci_high": 0.174757,
+          "n_queries": 206
+        },
+        "recall@5": {
+          "mean": 0.281553,
+          "ci_low": 0.223301,
+          "ci_high": 0.34466,
+          "n_queries": 206
+        },
+        "recall@10": {
+          "mean": 0.441748,
+          "ci_low": 0.376214,
+          "ci_high": 0.509709,
+          "n_queries": 206
+        },
+        "mrr@10": {
+          "mean": 0.214873,
+          "ci_low": 0.169708,
+          "ci_high": 0.262496,
+          "n_queries": 206
+        },
+        "ndcg@10": {
+          "mean": 0.250174,
+          "ci_low": 0.205811,
+          "ci_high": 0.296737,
+          "n_queries": 206
+        }
+      },
+      "non_code_mixed_subset": {
+        "recall@1": {
+          "mean": 0.173913,
+          "ci_low": 0.065217,
+          "ci_high": 0.282609,
+          "n_queries": 46
+        },
+        "recall@5": {
+          "mean": 0.304348,
+          "ci_low": 0.173913,
+          "ci_high": 0.434783,
+          "n_queries": 46
+        },
+        "recall@10": {
+          "mean": 0.456522,
+          "ci_low": 0.304348,
+          "ci_high": 0.608696,
+          "n_queries": 46
+        },
+        "mrr@10": {
+          "mean": 0.229365,
+          "ci_low": 0.130018,
+          "ci_high": 0.338238,
+          "n_queries": 46
+        },
+        "ndcg@10": {
+          "mean": 0.26485,
+          "ci_low": 0.169503,
+          "ci_high": 0.368532,
+          "n_queries": 46
+        }
+      },
+      "code_mixed_subset": {
+        "recall@1": {
+          "mean": 0.115625,
+          "ci_low": 0.06875,
+          "ci_high": 0.165625,
+          "n_queries": 160
+        },
+        "recall@5": {
+          "mean": 0.275,
+          "ci_low": 0.209375,
+          "ci_high": 0.34375,
+          "n_queries": 160
+        },
+        "recall@10": {
+          "mean": 0.4375,
+          "ci_low": 0.3625,
+          "ci_high": 0.5125,
+          "n_queries": 160
+        },
+        "mrr@10": {
+          "mean": 0.210707,
+          "ci_low": 0.160724,
+          "ci_high": 0.263674,
+          "n_queries": 160
+        },
+        "ndcg@10": {
+          "mean": 0.245954,
+          "ci_low": 0.196529,
+          "ci_high": 0.298392,
+          "n_queries": 160
+        }
+      }
+    },
+    "llm_norm_hybrid_rrf": {
+      "label": "LLM Norm (qwen3.8-27b) + Hybrid RRF",
+      "translit_or_norm_latency_ms": 464.02,
+      "all_answerable": {
+        "recall@1": {
+          "mean": 0.492718,
+          "ci_low": 0.424757,
+          "ci_high": 0.558252,
+          "n_queries": 206
+        },
+        "recall@5": {
+          "mean": 0.735437,
+          "ci_low": 0.674757,
+          "ci_high": 0.791262,
+          "n_queries": 206
+        },
+        "recall@10": {
+          "mean": 0.815534,
+          "ci_low": 0.762136,
+          "ci_high": 0.864078,
+          "n_queries": 206
+        },
+        "mrr@10": {
+          "mean": 0.618156,
+          "ci_low": 0.560601,
+          "ci_high": 0.674284,
+          "n_queries": 206
+        },
+        "ndcg@10": {
+          "mean": 0.652643,
+          "ci_low": 0.599788,
+          "ci_high": 0.704044,
+          "n_queries": 206
+        }
+      },
+      "non_code_mixed_subset": {
+        "recall@1": {
+          "mean": 0.521739,
+          "ci_low": 0.369565,
+          "ci_high": 0.673913,
+          "n_queries": 46
+        },
+        "recall@5": {
+          "mean": 0.782609,
+          "ci_low": 0.652174,
+          "ci_high": 0.891304,
+          "n_queries": 46
+        },
+        "recall@10": {
+          "mean": 0.826087,
+          "ci_low": 0.717391,
+          "ci_high": 0.934783,
+          "n_queries": 46
+        },
+        "mrr@10": {
+          "mean": 0.640399,
+          "ci_low": 0.520833,
+          "ci_high": 0.753623,
+          "n_queries": 46
+        },
+        "ndcg@10": {
+          "mean": 0.670454,
+          "ci_low": 0.561082,
+          "ci_high": 0.77416,
+          "n_queries": 46
+        }
+      },
+      "code_mixed_subset": {
+        "recall@1": {
+          "mean": 0.484375,
+          "ci_low": 0.409375,
+          "ci_high": 0.559375,
+          "n_queries": 160
+        },
+        "recall@5": {
+          "mean": 0.721875,
+          "ci_low": 0.653125,
+          "ci_high": 0.7875,
+          "n_queries": 160
+        },
+        "recall@10": {
+          "mean": 0.8125,
+          "ci_low": 0.753125,
+          "ci_high": 0.86875,
+          "n_queries": 160
+        },
+        "mrr@10": {
+          "mean": 0.611761,
+          "ci_low": 0.546916,
+          "ci_high": 0.675,
+          "n_queries": 160
+        },
+        "ndcg@10": {
+          "mean": 0.647523,
+          "ci_low": 0.586795,
+          "ci_high": 0.705645,
+          "n_queries": 160
+        }
+      }
+    },
+    "llm_norm_hybrid_rerank": {
+      "label": "LLM Norm (qwen3.8-27b) + Hybrid + Reranker",
+      "translit_or_norm_latency_ms": 464.02,
+      "all_answerable": {
+        "recall@1": {
+          "mean": 0.674757,
+          "ci_low": 0.61165,
+          "ci_high": 0.737864,
+          "n_queries": 206
+        },
+        "recall@5": {
+          "mean": 0.868932,
+          "ci_low": 0.822816,
+          "ci_high": 0.912621,
+          "n_queries": 206
+        },
+        "recall@10": {
+          "mean": 0.883495,
+          "ci_low": 0.839806,
+          "ci_high": 0.924757,
+          "n_queries": 206
+        },
+        "mrr@10": {
+          "mean": 0.777204,
+          "ci_low": 0.727446,
+          "ci_high": 0.825489,
+          "n_queries": 206
+        },
+        "ndcg@10": {
+          "mean": 0.790835,
+          "ci_low": 0.743854,
+          "ci_high": 0.83575,
+          "n_queries": 206
+        }
+      },
+      "non_code_mixed_subset": {
+        "recall@1": {
+          "mean": 0.804348,
+          "ci_low": 0.695652,
+          "ci_high": 0.913043,
+          "n_queries": 46
+        },
+        "recall@5": {
+          "mean": 0.913043,
+          "ci_low": 0.826087,
+          "ci_high": 0.978261,
+          "n_queries": 46
+        },
+        "recall@10": {
+          "mean": 0.913043,
+          "ci_low": 0.826087,
+          "ci_high": 0.978261,
+          "n_queries": 46
+        },
+        "mrr@10": {
+          "mean": 0.853261,
+          "ci_low": 0.76087,
+          "ci_high": 0.934783,
+          "n_queries": 46
+        },
+        "ndcg@10": {
+          "mean": 0.860164,
+          "ci_low": 0.770877,
+          "ci_high": 0.940475,
+          "n_queries": 46
+        }
+      },
+      "code_mixed_subset": {
+        "recall@1": {
+          "mean": 0.6375,
+          "ci_low": 0.565625,
+          "ci_high": 0.709375,
+          "n_queries": 160
+        },
+        "recall@5": {
+          "mean": 0.85625,
+          "ci_low": 0.803125,
+          "ci_high": 0.90625,
+          "n_queries": 160
+        },
+        "recall@10": {
+          "mean": 0.875,
+          "ci_low": 0.821875,
+          "ci_high": 0.921875,
+          "n_queries": 160
+        },
+        "mrr@10": {
+          "mean": 0.755337,
+          "ci_low": 0.697707,
+          "ci_high": 0.810963,
+          "n_queries": 160
+        },
+        "ndcg@10": {
+          "mean": 0.770903,
+          "ci_low": 0.716812,
+          "ci_high": 0.82198,
+          "n_queries": 160
+        }
+      }
+    },
+    "ref_native_dev_bm25": {
+      "label": "[Ref] Native Devanagari BM25",
+      "translit_or_norm_latency_ms": 0.0,
+      "all_answerable": {
+        "recall@1": {
+          "mean": 0.640777,
+          "ci_low": 0.57767,
+          "ci_high": 0.703883,
+          "n_queries": 206
+        },
+        "recall@5": {
+          "mean": 0.871359,
+          "ci_low": 0.825243,
+          "ci_high": 0.915049,
+          "n_queries": 206
+        },
+        "recall@10": {
+          "mean": 0.898058,
+          "ci_low": 0.856796,
+          "ci_high": 0.936893,
+          "n_queries": 206
+        },
+        "mrr@10": {
+          "mean": 0.763598,
+          "ci_low": 0.713885,
+          "ci_high": 0.812224,
+          "n_queries": 206
+        },
+        "ndcg@10": {
+          "mean": 0.785502,
+          "ci_low": 0.740471,
+          "ci_high": 0.828953,
+          "n_queries": 206
+        }
+      },
+      "non_code_mixed_subset": {
+        "recall@1": {
+          "mean": 0.673913,
+          "ci_low": 0.543478,
+          "ci_high": 0.804348,
+          "n_queries": 46
+        },
+        "recall@5": {
+          "mean": 0.847826,
+          "ci_low": 0.73913,
+          "ci_high": 0.956522,
+          "n_queries": 46
+        },
+        "recall@10": {
+          "mean": 0.869565,
+          "ci_low": 0.76087,
+          "ci_high": 0.956522,
+          "n_queries": 46
+        },
+        "mrr@10": {
+          "mean": 0.738043,
+          "ci_low": 0.622101,
+          "ci_high": 0.846024,
+          "n_queries": 46
+        },
+        "ndcg@10": {
+          "mean": 0.768594,
+          "ci_low": 0.660696,
+          "ci_high": 0.867493,
+          "n_queries": 46
+        }
+      },
+      "code_mixed_subset": {
+        "recall@1": {
+          "mean": 0.63125,
+          "ci_low": 0.559375,
+          "ci_high": 0.703125,
+          "n_queries": 160
+        },
+        "recall@5": {
+          "mean": 0.878125,
+          "ci_low": 0.828125,
+          "ci_high": 0.925,
+          "n_queries": 160
+        },
+        "recall@10": {
+          "mean": 0.90625,
+          "ci_low": 0.862422,
+          "ci_high": 0.946875,
+          "n_queries": 160
+        },
+        "mrr@10": {
+          "mean": 0.770945,
+          "ci_low": 0.716308,
+          "ci_high": 0.823335,
+          "n_queries": 160
+        },
+        "ndcg@10": {
+          "mean": 0.790362,
+          "ci_low": 0.741526,
+          "ci_high": 0.83708,
+          "n_queries": 160
+        }
+      }
+    },
+    "ref_native_dev_rerank": {
+      "label": "[Ref] Native Devanagari Hybrid + Reranker",
+      "translit_or_norm_latency_ms": 0.0,
+      "all_answerable": {
+        "recall@1": {
+          "mean": 0.803398,
+          "ci_low": 0.75,
+          "ci_high": 0.851942,
+          "n_queries": 206
+        },
+        "recall@5": {
+          "mean": 0.956311,
+          "ci_low": 0.927184,
+          "ci_high": 0.980583,
+          "n_queries": 206
+        },
+        "recall@10": {
+          "mean": 0.968447,
+          "ci_low": 0.944175,
+          "ci_high": 0.990291,
+          "n_queries": 206
+        },
+        "mrr@10": {
+          "mean": 0.893163,
+          "ci_low": 0.856875,
+          "ci_high": 0.925732,
+          "n_queries": 206
+        },
+        "ndcg@10": {
+          "mean": 0.907281,
+          "ci_low": 0.875997,
+          "ci_high": 0.935593,
+          "n_queries": 206
+        }
+      },
+      "non_code_mixed_subset": {
+        "recall@1": {
+          "mean": 0.913043,
+          "ci_low": 0.826087,
+          "ci_high": 0.978261,
+          "n_queries": 46
+        },
+        "recall@5": {
+          "mean": 0.978261,
+          "ci_low": 0.934783,
+          "ci_high": 1.0,
+          "n_queries": 46
+        },
+        "recall@10": {
+          "mean": 0.978261,
+          "ci_low": 0.934783,
+          "ci_high": 1.0,
+          "n_queries": 46
+        },
+        "mrr@10": {
+          "mean": 0.945652,
+          "ci_low": 0.891304,
+          "ci_high": 0.98913,
+          "n_queries": 46
+        },
+        "ndcg@10": {
+          "mean": 0.945781,
+          "ci_low": 0.888974,
+          "ci_high": 0.99159,
+          "n_queries": 46
+        }
+      },
+      "code_mixed_subset": {
+        "recall@1": {
+          "mean": 0.771875,
+          "ci_low": 0.709375,
+          "ci_high": 0.83125,
+          "n_queries": 160
+        },
+        "recall@5": {
+          "mean": 0.95,
+          "ci_low": 0.915625,
+          "ci_high": 0.98125,
+          "n_queries": 160
+        },
+        "recall@10": {
+          "mean": 0.965625,
+          "ci_low": 0.9375,
+          "ci_high": 0.990625,
+          "n_queries": 160
+        },
+        "mrr@10": {
+          "mean": 0.878073,
+          "ci_low": 0.835,
+          "ci_high": 0.918125,
+          "n_queries": 160
+        },
+        "ndcg@10": {
+          "mean": 0.896212,
+          "ci_low": 0.859136,
+          "ci_high": 0.93034,
+          "n_queries": 160
+        }
+      }
+    }
+  },
+  "paired_tests": {
+    "phonetic_pure_bm25_vs_raw_bm25": {
+      "label_a": "Raw Romanized BM25",
+      "label_b": "Phonetic Translit (Pure, <0.1ms) + BM25",
+      "n_queries": 206,
+      "metrics": {
+        "recall@5": {
+          "mean_a": 0.148058,
+          "mean_b": 0.339806,
+          "delta": 0.191748,
+          "ci_low": 0.114078,
+          "ci_high": 0.26699,
+          "p_value": 0.0001,
+          "significance": "***"
+        },
+        "mrr@10": {
+          "mean_a": 0.105076,
+          "mean_b": 0.240861,
+          "delta": 0.135786,
+          "ci_low": 0.076622,
+          "ci_high": 0.193512,
+          "p_value": 0.0001,
+          "significance": "***"
+        },
+        "ndcg@10": {
+          "mean_a": 0.113162,
+          "mean_b": 0.272772,
+          "delta": 0.15961,
+          "ci_low": 0.099782,
+          "ci_high": 0.217687,
+          "p_value": 0.0001,
+          "significance": "***"
+        }
+      }
+    },
+    "phonetic_glossary_bm25_vs_phonetic_pure_bm25": {
+      "label_a": "Phonetic Translit (Pure, <0.1ms) + BM25",
+      "label_b": "Phonetic + 11-Term Glossary + BM25",
+      "n_queries": 206,
+      "metrics": {
+        "recall@5": {
+          "mean_a": 0.339806,
+          "mean_b": 0.296117,
+          "delta": -0.043689,
+          "ci_low": -0.080097,
+          "ci_high": -0.009709,
+          "p_value": 0.016798,
+          "significance": "*"
+        },
+        "mrr@10": {
+          "mean_a": 0.240861,
+          "mean_b": 0.20978,
+          "delta": -0.031081,
+          "ci_low": -0.05481,
+          "ci_high": -0.008638,
+          "p_value": 0.008799,
+          "significance": "**"
+        },
+        "ndcg@10": {
+          "mean_a": 0.272772,
+          "mean_b": 0.241191,
+          "delta": -0.031581,
+          "ci_low": -0.050748,
+          "ci_high": -0.014197,
+          "p_value": 0.0007,
+          "significance": "***"
+        }
+      }
+    },
+    "llm_norm_bm25_vs_phonetic_pure_bm25": {
+      "label_a": "Phonetic Translit (Pure, <0.1ms) + BM25",
+      "label_b": "LLM Norm (qwen3.8-27b) + BM25",
+      "n_queries": 206,
+      "metrics": {
+        "recall@5": {
+          "mean_a": 0.339806,
+          "mean_b": 0.720874,
+          "delta": 0.381068,
+          "ci_low": 0.315534,
+          "ci_high": 0.449029,
+          "p_value": 0.0001,
+          "significance": "***"
+        },
+        "mrr@10": {
+          "mean_a": 0.240861,
+          "mean_b": 0.591006,
+          "delta": 0.350144,
+          "ci_low": 0.291518,
+          "ci_high": 0.408443,
+          "p_value": 0.0001,
+          "significance": "***"
+        },
+        "ndcg@10": {
+          "mean_a": 0.272772,
+          "mean_b": 0.626438,
+          "delta": 0.353665,
+          "ci_low": 0.29751,
+          "ci_high": 0.410283,
+          "p_value": 0.0001,
+          "significance": "***"
+        }
+      }
+    },
+    "dual_phonetic_pure_rrf_vs_raw_bge_m3": {
+      "label_a": "Raw Romanized Dense BGE-M3",
+      "label_b": "Zero-LLM Dual RRF (Phonetic BM25 + Raw BGE-M3)",
+      "n_queries": 206,
+      "metrics": {
+        "recall@5": {
+          "mean_a": 0.216019,
+          "mean_b": 0.315534,
+          "delta": 0.099515,
+          "ci_low": 0.029126,
+          "ci_high": 0.174757,
+          "p_value": 0.007799,
+          "significance": "**"
+        },
+        "mrr@10": {
+          "mean_a": 0.147557,
+          "mean_b": 0.231783,
+          "delta": 0.084225,
+          "ci_low": 0.031815,
+          "ci_high": 0.136634,
+          "p_value": 0.0016,
+          "significance": "**"
+        },
+        "ndcg@10": {
+          "mean_a": 0.169559,
+          "mean_b": 0.2722,
+          "delta": 0.102641,
+          "ci_low": 0.052933,
+          "ci_high": 0.15275,
+          "p_value": 0.0003,
+          "significance": "***"
+        }
+      }
+    },
+    "llm_norm_hybrid_rrf_vs_dual_phonetic_pure_rrf": {
+      "label_a": "Zero-LLM Dual RRF (Phonetic BM25 + Raw BGE-M3)",
+      "label_b": "LLM Norm (qwen3.8-27b) + Hybrid RRF",
+      "n_queries": 206,
+      "metrics": {
+        "recall@5": {
+          "mean_a": 0.315534,
+          "mean_b": 0.735437,
+          "delta": 0.419903,
+          "ci_low": 0.349515,
+          "ci_high": 0.490291,
+          "p_value": 0.0001,
+          "significance": "***"
+        },
+        "mrr@10": {
+          "mean_a": 0.231783,
+          "mean_b": 0.618156,
+          "delta": 0.386373,
+          "ci_low": 0.324138,
+          "ci_high": 0.449519,
+          "p_value": 0.0001,
+          "significance": "***"
+        },
+        "ndcg@10": {
+          "mean_a": 0.2722,
+          "mean_b": 0.652643,
+          "delta": 0.380443,
+          "ci_low": 0.323143,
+          "ci_high": 0.439244,
+          "p_value": 0.0001,
+          "significance": "***"
+        }
+      }
+    }
+  },
+  "sample_transliterations": [
+    {
+      "qid": "q_0001",
+      "code_mixed": false,
+      "query_romanized": "Dhitopatra sambandhi ain 2063 anusar Nepal Dhitopatra Board ma ko ko sadasya rahanchhan ra manonit bigya sadasya ko padawadhi kati barsa hunchha?",
+      "phonetic_pure": "धितोपत्र सम्बन्धी ऐन २०६३ अनुसार नेपल धितोपत्र बोअर्द मा को को सदस्य रहन्छन र मनोनित बिज्ञ सदस्य को पदवधि कति बर्सा हुन्छ?",
+      "phonetic_plus_glossary": "धितोपत्र सम्बन्धी ऐन २०६३ अनुसार नेपल धितोपत्र बोअर्द मा को को सदस्य रहन्छन र मनोनित बिज्ञ सदस्य को पदवधि कति बर्सा हुन्छ?",
+      "gold_devanagari": "धितोपत्र सम्बन्धी ऐन, २०६३ अनुसार नेपाल धितोपत्र बोर्डको सञ्चालक समितिमा को-को सदस्य रहन्छन् र मनोनीत विज्ञ सदस्यको पदावधि कति वर्ष हुन्छ?"
+    },
+    {
+      "qid": "q_0002",
+      "code_mixed": true,
+      "query_romanized": "NEPSE trading bylaws 2075 anusar broker le client bata aayeko buy ra sell order kun order ma trading system ma entry garnu parcha?",
+      "phonetic_pure": "नेप्से त्रदिङ ब्य्लव्स २०७५ अनुसार ब्रोकेर ले क्लिएन्त बाट आयेको बुय र सेल्ल ओर्देर कुन ओर्देर मा त्रदिङ स्य्स्तेम मा एन्त्र्य गर्नु पर्छ?",
+      "phonetic_plus_glossary": "नेप्से त्रदिङ ब्य्लव्स २०७५ अनुसार ब्रोकेर ले क्लिएन्त बाट आयेको बुय र सेल्ल ओर्देर कुन ओर्देर मा त्रदिङ स्य्स्तेम मा एन्त्र्य गर्नु पर्छ?",
+      "gold_devanagari": "नेप्से धितोपत्र कारोबार सञ्चालन विनियमावली, २०७५ अनुसार ग्राहकको तर्फबाट प्राप्त खरिद वा बिक्री आदेश कारोबार सदस्यले कुन क्रममा प्रणालीमा प्रविष्ट गर्नुपर्छ?"
+    },
+    {
+      "qid": "q_0005",
+      "code_mixed": true,
+      "query_romanized": "NEPSE ma share kineko ra becheko paisa ra share kati working days bhitra settle garna pool account ra clearing account ma jamma garnu parcha?",
+      "phonetic_pure": "नेप्से मा शरे किनेको र बेचेको पैसा र शरे कति वोर्किङ दय्स भित्र सेत्त्ले गर्न पूल अक्कौन्त र क्लेअरिङ अक्कौन्त मा जम्मा गर्नु पर्छ?",
+      "phonetic_plus_glossary": "नेप्से मा शरे किनेको र बेचेको पैसा र शरे कति वोर्किङ दय्स भित्र सेत्त्ले गर्न पूल अक्कौन्त र क्लेअरिङ अक्कौन्त मा जम्मा गर्नु पर्छ?",
+      "gold_devanagari": "धितोपत्र कारोबार राफसाफ तथा फर्छ्यौट विनियमावली, २०६९ अनुसार बिक्रीकर्ता र खरिदकर्ता राफसाफ सदस्यले धितोपत्र र रकम कति कार्य दिनभित्र जम्मा गरिसक्नुपर्छ?"
+    },
+    {
+      "qid": "q_0006",
+      "code_mixed": true,
+      "query_romanized": "IPO bharda laganikarta ko bank account ma bhayeko paisa kahile samma block garera rakhincha?",
+      "phonetic_pure": "इपो भर्दा लगनिकर्ता को बन्क अक्कौन्त मा भएको पैसा कहिले सम्म ब्लोक्क गरेरा रखिन्चा?",
+      "phonetic_plus_glossary": "प्राथमिक सार्वजनिक निष्कासन आईपीओ भर्दा लगनिकर्ता को बन्क अक्कौन्त मा भएको पैसा कहिले सम्म ब्लोक्क गरेरा रखिन्चा?",
+      "gold_devanagari": "धितोपत्र खरिद (सार्वजनिक निष्कासन) निर्देशिका, २०७३ अनुसार सार्वजनिक निष्कासनमा आवेदन दिँदा लगानीकर्ताको बैंक खाताको रकम कहिलेसम्म रोक्का राखिन्छ?"
+    },
+    {
+      "qid": "q_0007",
+      "code_mixed": true,
+      "query_romanized": "NRB Unified Directive 2082 anusar kasto kasto company ko share dhito rakhera bank harule loan dina mildaina?",
+      "phonetic_pure": "न्र्ब उनिफिएद दिरेक्तिवे २०८२ अनुसार कस्तो कस्तो कोम्पञ को शरे धितो रखेरा बन्क हरूले लोअन दिना मिल्दैन?",
+      "phonetic_plus_glossary": "नेपाल राष्ट्र बैंक एकीकृत निर्देशन २०८२ अनुसार कस्तो कस्तो कोम्पञ को शरे धितो रखेरा बन्क हरूले लोअन दिना मिल्दैन?",
+      "gold_devanagari": "नेपाल राष्ट्र बैंकको एकीकृत निर्देशन, २०८२ अनुसार कुन-कुन अवस्थाका संस्थाहरूको शेयर धितोमा राखेर बैंक तथा वित्तीय संस्थाले कर्जा दिन पाउँदैनन्?"
+    },
+    {
+      "qid": "q_0008",
+      "code_mixed": true,
+      "query_romanized": "Margin Trading Directive 2082 anusar investor le rakhnu parne minimum initial margin ra maintenance margin kati percent ho, ani broker le aafno net worth ko maximum kati guna samma margin facility dina sakcha?",
+      "phonetic_pure": "मर्गिन त्रदिङ दिरेक्तिवे २०८२ अनुसार इन्वेस्तोर ले रख्नु पर्ने मिनिमुम इनितिअल मर्गिन र मैन्तेनन्के मर्गिन कति पेर्केन्त हो, अनि ब्रोकेर ले आफ्नो नेत वोर्थ को मछिमुम कति गुना सम्म मर्गिन फकिलित्य दिना सक्छ?",
+      "phonetic_plus_glossary": "मर्गिन त्रदिङ दिरेक्तिवे २०८२ अनुसार इन्वेस्तोर ले रख्नु पर्ने मिनिमुम इनितिअल मर्गिन र मैन्तेनन्के मर्गिन कति पेर्केन्त हो, अनि ब्रोकेर ले आफ्नो नेत वोर्थ को मछिमुम कति गुना सम्म मर्गिन फकिलित्य दिना सक्छ?",
+      "gold_devanagari": "मार्जिन कारोबार सुविधा सम्बन्धी निर्देशिका, २०८२ अनुसार लगानीकर्ताले राख्नु पर्ने न्यूनतम प्रारम्भिक मार्जिन र सम्भार मार्जिन कति प्रतिशत हो, र धितोपत्र दलाल व्यवसायीले आफ्नो प्रमाणित नेटवर्थको अधिकतम कति गुणासम्म मार्जिन सुविधा दिन सक्छ?"
+    },
+    {
+      "qid": "q_0011",
+      "code_mixed": true,
+      "query_romanized": "NRB ko FY 2082/83 ko Monetary Policy Mid-Term Review ma IMF ko January 2026 World Economic Outlook anusar san 2025 ma vishwa arthatantra kati percent le vriddhi bhaeko ra san 2026 ma kati dar le vistar hune prakshepan chha?",
+      "phonetic_pure": "न्र्ब को फ्य २०८२/८३ को मोनेतर्य पोलिक्य मिद-तेर्म रेविएव मा इम्फ को जनुअर्य २०२६ वोर्ल्द एकोनोमिक औत्लूक अनुसार सन २०२५ मा विश्वा अर्थतन्त्र कति पेर्केन्त ले व्रिद्धि भएको र सन २०२६ मा कति दर ले विस्तर हुने प्रक्षेपन छ?",
+      "phonetic_plus_glossary": "नेपाल राष्ट्र बैंक को फ्य २०८२/८३ को मौद्रिक नीति मिद-तेर्म रेविएव मा इम्फ को जनुअर्य २०२६ वोर्ल्द एकोनोमिक औत्लूक अनुसार सन २०२५ मा विश्वा अर्थतन्त्र कति पेर्केन्त ले व्रिद्धि भएको र सन २०२६ मा कति दर ले विस्तर हुने प्रक्षेपन छ?",
+      "gold_devanagari": "नेपाल राष्ट्र बैंकको आर्थिक वर्ष २०८२/८३ को मौद्रिक नीतिको अर्धवार्षिक समीक्षामा अन्तर्राष्ट्रिय मुद्रा कोषको जनवरी २०२६ को वर्ल्ड इकोनोमिक आउटलुक अनुसार सन् २०२५ मा विश्व अर्थतन्त्र कति प्रतिशतले वृद्धि भएको र सन् २०२६ मा कति दरले विस्तार हुने प्रक्षेपण छ?"
+    },
+    {
+      "qid": "q_0012",
+      "code_mixed": true,
+      "query_romanized": "NRB ko FY 2082/83 ko Monetary Policy Mid-Term Review ma IMF ko January 2026 World Economic Outlook anusar san 2025, 2026 ra 2027 ma vishwa mudrasphiti dar kati percent hune prakshepan chha?",
+      "phonetic_pure": "न्र्ब को फ्य २०८२/८३ को मोनेतर्य पोलिक्य मिद-तेर्म रेविएव मा इम्फ को जनुअर्य २०२६ वोर्ल्द एकोनोमिक औत्लूक अनुसार सन २०२५, २०२६ र २०२७ मा विश्वा मुद्रस्फिति दर कति पेर्केन्त हुने प्रक्षेपन छ?",
+      "phonetic_plus_glossary": "नेपाल राष्ट्र बैंक को फ्य २०८२/८३ को मौद्रिक नीति मिद-तेर्म रेविएव मा इम्फ को जनुअर्य २०२६ वोर्ल्द एकोनोमिक औत्लूक अनुसार सन २०२५, २०२६ र २०२७ मा विश्वा मुद्रस्फिति दर कति पेर्केन्त हुने प्रक्षेपन छ?",
+      "gold_devanagari": "नेपाल राष्ट्र बैंकको आर्थिक वर्ष २०८२/८३ को मौद्रिक नीतिको अर्धवार्षिक समीक्षामा अन्तर्राष्ट्रिय मुद्रा कोषको जनवरी २०२६ को वर्ल्ड इकोनोमिक आउटलुक अनुसार सन् २०२५, २०२६ र २०२७ मा विश्व मुद्रास्फीति कति प्रतिशत हुने प्रक्षेपण छ?"
+    },
+    {
+      "qid": "q_0013",
+      "code_mixed": true,
+      "query_romanized": "SEBON ko Stock Exchange Operation Regulation 2064 anusar, dhitopatra bazar ko biniyamawali ma suchikrit sangathit sanstha ko governance sambandhi kun byawastha samabesh garnu parcha?",
+      "phonetic_pure": "सेबोन को स्तोक्क एछ्चङे ओपेरतिओन रेगुलतिओन २०६४ अनुसार, धितोपत्र बजर को बिनियमवलि मा सुचिक्रित सङथित संस्था को गोवेर्नन्के सम्बन्धी कुन ब्यवस्था समबेश गर्नु पर्छ?",
+      "phonetic_plus_glossary": "नेपाल धितोपत्र बोर्ड को स्तोक्क एछ्चङे ओपेरतिओन रेगुलतिओन २०६४ अनुसार, धितोपत्र बजर को बिनियमवलि मा सुचिक्रित सङथित संस्था को गोवेर्नन्के सम्बन्धी कुन ब्यवस्था समबेश गर्नु पर्छ?",
+      "gold_devanagari": "सेबोनको धितोपत्र बजार संचालन नियमावली, २०६४ अनुसार धितोपत्र बजारको विनियमावलीमा सूचिकृत संगठित संस्थाको सुशासन सम्बन्धमा कुन व्यवस्था समावेश गर्नुपर्छ?"
+    },
+    {
+      "qid": "q_0014",
+      "code_mixed": false,
+      "query_romanized": "Nepal Dhitopatra Board ko Dhitopatra Bazar Sanchalan Niyamawali, 2064 anusar Dhitopatra Bazar ko sadasyata sambandhi viniyamawali ma sadasyale aniyamit karya garema wa ain tatha so antargat ko niyam ra viniyam ko palana nagarema ke-kasto byabastha samabesh garnu parnecha?",
+      "phonetic_pure": "नेपल धितोपत्र बोअर्द को धितोपत्र बजर सन्चलन नियमवलि, २०६४ अनुसार धितोपत्र बजर को सदस्यता सम्बन्धी विनियमवलि मा सदस्यले अनियमित कर्या गरेमा वा ऐन तथा सो अन्तर्गत को नियम र विनियम को पलना नगरेमा के-कस्तो ब्यबस्था समबेश गर्नु पर्नेचा?",
+      "phonetic_plus_glossary": "नेपल धितोपत्र बोअर्द को धितोपत्र बजर सन्चलन नियमवलि, २०६४ अनुसार धितोपत्र बजर को सदस्यता सम्बन्धी विनियमवलि मा सदस्यले अनियमित कर्या गरेमा वा ऐन तथा सो अन्तर्गत को नियम र विनियम को पलना नगरेमा के-कस्तो ब्यबस्था समबेश गर्नु पर्नेचा?",
+      "gold_devanagari": "नेपाल धितोपत्र बोर्डको धितोपत्र बजार संचालन नियमावली, २०६४ अनुसार धितोपत्र बजारको सदस्यता सम्बन्धी विनियमावलीमा सदस्यले अनियमित कार्य गरेमा वा ऐन तथा सो अन्तर्गतको नियम र विनियमको पालना नगरेमा के‑कस्तो व्यवस्था समावेश गर्नुपर्नेछ?"
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "created_at": "2026-12-25T08:50:42.978038+00:00",
+  "csv_path": "results/generation/best_script_aware__gemini__gemini-3.5-flash-lite_test_manual_50.csv",
+  "rated": 50,
+  "total": 50,
+  "faithfulness": {
+    "n": 50.0,
+    "exact_agreement": 0.76,
+    "within_1_agreement": 0.94,
+    "mae": 0.3,
+    "pearson_r": 0.4246,
+    "binary_cohens_kappa": 0.3802
+  },
+  "answer_correctness_raw_judge": {
+    "n": 50.0,
+    "exact_agreement": 0.76,
+    "within_1_agreement": 0.88,
+    "mae": 0.46,
+    "pearson_r": 0.7239,
+    "binary_cohens_kappa": 0.5524
+  },
+  "answer_correctness_e2e_judge": {
+    "n": 50.0,
+    "exact_agreement": 0.8,
+    "within_1_agreement": 0.92,
+    "mae": 0.3,
+    "pearson_r": 0.8792,
+    "binary_cohens_kappa": 0.7002
+  },
+  "human_avg_faithfulness": 4.7,
+  "human_avg_correctness": 4.12,
+  "judge_avg_faithfulness": 4.92,
+  "judge_avg_correctness_raw": 4.46,
+  "judge_avg_correctness_e2e": 4.3,
+  "large_disagreements_ge2": [
+    {
+      "qid": "q_0127",
+      "script": "devanagari",
+      "question_type": "numerical",
+      "judge_f": 5,
+      "human_f": 3,
+      "judge_c_raw": 5,
+      "judge_c_e2e": 5,
+      "human_c": 3,
+      "human_notes": ""
+    },
+    {
+      "qid": "q_0096",
+      "script": "romanized",
+      "question_type": "factual",
+      "judge_f": 5,
+      "human_f": 3,
+      "judge_c_raw": 5,
+      "judge_c_e2e": 5,
+      "human_c": 3,
+      "human_notes": ""
+    },
+    {
+      "qid": "q_0122",
+      "script": "devanagari",
+      "question_type": "numerical",
+      "judge_f": 5,
+      "human_f": 4,
+      "judge_c_raw": 5,
+      "judge_c_e2e": 5,
+      "human_c": 2,
+      "human_notes": ""
+    },
+    {
+      "qid": "q_0318",
+      "script": "romanized",
+      "question_type": "multi_clause",
+      "judge_f": 4,
+      "human_f": 5,
+      "judge_c_raw": 3,
+      "judge_c_e2e": 3,
+      "human_c": 5,
+      "human_notes": ""
+    },
+    {
+      "qid": "q_0178",
+      "script": "romanized",
+      "question_type": "policy_rule",
+      "judge_f": 5,
+      "human_f": 3,
+      "judge_c_raw": 4,
+      "judge_c_e2e": 4,
+      "human_c": 3,
+      "human_notes": ""
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+\begin{table*}[t]
+\centering
+\caption{Frozen Test Retrieval Benchmark Across All Three Query Scripts ($n = 206$ answerable test queries per script; $1,336$ Nepali chunks, English parallel PDF excluded). Bracketed intervals report 95\% paired bootstrap CIs ($B=10,000$). Superscripts denote two-sided paired bootstrap significance on \texttt{nDCG@10} ($^*p<0.05$, $^{**}p<0.01$, $^{***}p \le 0.0001$) against within-script baselines: $^\dagger$vs.\ BM25, $^\ddagger$vs.\ Dense \texttt{BGE-M3}, $^\S$vs.\ Naive RRF, $^\P$vs.\ Script-Aware RRF, and $^\parallel$vs.\ LLM Query Norm + BM25. Note: on raw Latin scripts, Script-Aware RRF sets $w_{\text{BM25}}=0$ (= Dense \texttt{BGE-M3}); on Devanagari, Stage-1 RRF trails BM25 ($-0.032$, $p=0.100$) before reranking. All $^{***}$ comparisons remain $p_{\text{Holm}}=0.0012$ under gold-chunk cluster bootstrap ($G=123$).}
+\label{tab:main_retrieval}
+\footnotesize
+\begin{tabular}{llccccc}
+\toprule
+\textbf{Query Script} & \textbf{Retrieval Pipeline} & \textbf{Recall@1} & \textbf{Recall@5} & \textbf{Recall@10} & \textbf{MRR@10} & \textbf{nDCG@10 [95\% CI]} \\
+\midrule
+\textbf{Devanagari} & BM25 (Okapi, $k_1=1.5, b=0.75$) & 0.641 & 0.871 & 0.898 & 0.764 & 0.786 [0.740, 0.829]$^{\ddagger**}$ \\
+ & Dense: \texttt{multilingual-e5-large} & 0.466 & 0.803 & 0.896 & 0.629 & 0.683 [0.636, 0.728] \\
+ & Dense: \texttt{BAAI/bge-m3} & 0.556 & 0.823 & 0.881 & 0.687 & 0.716 [0.668, 0.762] \\
+ & Hybrid RRF (Naive, $k=60$) & 0.566 & 0.850 & 0.913 & 0.713 & 0.754 [0.709, 0.797] \\
+ & Hybrid RRF (Script-Aware) & 0.566 & 0.850 & 0.913 & 0.713 & 0.754 [0.709, 0.797]$^{\ddagger**}$ \\
+ & Script-Aware RRF + \texttt{bge-reranker-v2-m3} & \textbf{0.803} & \textbf{0.956} & \textbf{0.968} & \textbf{0.893} & \textbf{0.907} [0.876, 0.936]$^{\P***}$ \\
+\midrule
+\textbf{Romanized Nepali} & BM25 (Okapi) & 0.070 & 0.148 & 0.165 & 0.105 & 0.113 [0.077, 0.153] \\
+ & Dense: \texttt{multilingual-e5-large} & 0.058 & 0.223 & 0.333 & 0.137 & 0.175 [0.138, 0.215] \\
+ & Dense: \texttt{BAAI/bge-m3} & 0.080 & 0.216 & 0.282 & 0.148 & 0.170 [0.130, 0.211]$^{\dagger*}$ \\
+ & Hybrid RRF (Naive, $k=60$) & 0.080 & 0.165 & 0.240 & 0.123 & 0.141 [0.104, 0.182] \\
+ & Hybrid RRF (Script-Aware) & 0.080 & 0.216 & 0.282 & 0.148 & 0.170 [0.130, 0.211]$^{\dagger*}$ \\
+ & Script-Aware RRF + \texttt{bge-reranker-v2-m3} & 0.155 & 0.303 & 0.369 & 0.231 & 0.255 [0.206, 0.306]$^{\P***}$ \\
+ & LLM Query Norm (\texttt{Qwen3.8-27B}) + BM25 & 0.459 & 0.721 & 0.779 & 0.591 & 0.626 [0.571, 0.679]$^{\dagger***}$ \\
+ & LLM Query Norm + Dense \texttt{BGE-M3} & 0.449 & 0.704 & 0.786 & 0.580 & 0.610 [0.557, 0.662] \\
+ & LLM Query Norm + Script-Aware Hybrid RRF & 0.493 & 0.735 & 0.816 & 0.618 & 0.653 [0.600, 0.704] \\
+ & LLM Query Norm + Hybrid + \texttt{bge-reranker-v2-m3} & \textbf{0.675} & \textbf{0.869} & \textbf{0.883} & \textbf{0.777} & \textbf{0.791} [0.744, 0.836]$^{\parallel***}$ \\
+\midrule
+\textbf{English (Cross-Lingual)} & BM25 (Okapi) & 0.034 & 0.046 & 0.051 & 0.039 & 0.040 [0.017, 0.068] \\
+ & Dense: \texttt{multilingual-e5-large} & 0.252 & 0.495 & 0.648 & 0.372 & 0.425 [0.373, 0.478] \\
+ & Dense: \texttt{BAAI/bge-m3} & 0.371 & 0.663 & 0.782 & 0.517 & 0.563 [0.511, 0.614]$^{\dagger***}$ \\
+ & Hybrid RRF (Naive, $k=60$) \textit{[Collapse]} & 0.073 & 0.274 & 0.437 & 0.164 & 0.219 [0.180, 0.260] \\
+ & Hybrid RRF (Script-Aware) & 0.371 & 0.663 & 0.782 & 0.517 & 0.563 [0.511, 0.614]$^{\S***}$ \\
+ & Script-Aware RRF + \texttt{bge-reranker-v2-m3} & \textbf{0.580} & \textbf{0.840} & \textbf{0.857} & \textbf{0.709} & \textbf{0.726} [0.678, 0.773]$^{\P***}$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
