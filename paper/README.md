@@ -1,6 +1,6 @@
 # Manuscript & Reproducible Artifact Bundle (`paper/`)
 
-**Title:** *When Scripts Collide: Benchmarking Cross-Script Hybrid Retrieval-Augmented Generation for Nepali Financial Regulations Across Devanagari, Romanized Nepali, and English*  
+**Title:** *Benchmarking Cross-Script Hybrid Retrieval-Augmented Generation for Nepali Financial Regulations*  
 **Author:** Ujjwal Nepal (`ujjwalnepal715@gmail.com`)
 
 ## Directory Layout

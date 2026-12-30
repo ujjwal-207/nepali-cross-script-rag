@@ -1,11 +1,11 @@
-# When Scripts Collide: Cross-Script Hybrid RAG for Nepali Financial Regulations
+# Benchmarking Cross-Script Hybrid Retrieval-Augmented Generation for Nepali Financial Regulations
 
 [![License: MIT](https://img.shields.io/badge/Code-MIT-blue.svg)](LICENSE)
 [![Dataset: CC BY 4.0](https://img.shields.io/badge/Benchmark-CC%20BY%204.0-green.svg)](LICENSE)
 
 Official code, **NEPSE-CrossScript-289** triscriptal benchmark, PDF encoding forensics toolkit, reproducible evaluation suite, and FastAPI/Next.js Glass-Box inspector for:
 
-> **When Scripts Collide: Benchmarking Cross-Script Hybrid Retrieval-Augmented Generation for Nepali Financial Regulations Across Devanagari, Romanized Nepali, and English**  
+> **Benchmarking Cross-Script Hybrid Retrieval-Augmented Generation for Nepali Financial Regulations**  
 > Ujjwal Nepal (2026) — [Compiled Manuscript (`paper/main.pdf`)](paper/main.pdf)
 
 ---
@@ -117,8 +117,8 @@ python scripts/audit_pdfs.py path/to/pdfs/
 ## Citation
 
 ```bibtex
-@misc{nepal2026whenscriptscollide,
-  title={When Scripts Collide: Benchmarking Cross-Script Hybrid Retrieval-Augmented Generation for Nepali Financial Regulations Across Devanagari, Romanized Nepali, and English},
+@misc{nepal2026crossscriptrag,
+  title={Benchmarking Cross-Script Hybrid Retrieval-Augmented Generation for Nepali Financial Regulations},
   author={Nepal, Ujjwal},
   year={2026},
   url={https://github.com/ujjwal-207/nepali-cross-script-rag}
