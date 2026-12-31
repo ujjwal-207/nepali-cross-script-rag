@@ -1,4 +1,4 @@
-"""Unit tests for Day 21A Research Ablation metrics (src/evaluation/ablation_metrics.py)."""
+"""Unit tests for research ablation metrics (src/evaluation/ablation_metrics.py)."""
 
 from __future__ import annotations
 

@@ -2,7 +2,7 @@
 
 Supports two complementary workflows:
   1. Precomputed artifact mode (zero PyTorch required locally): load L2-normalized
-     embeddings / ``index.faiss`` computed on a Kaggle or Colab T4 GPU and run
+     embeddings / ``index.faiss`` precomputed on GPU and run
      exact cosine-similarity search via ``faiss.IndexFlatIP`` in < 1 ms/query.
   2. Live encoder mode (when ``sentence-transformers`` is installed): encode
      chunks and queries directly with the model's exact required prefixes.

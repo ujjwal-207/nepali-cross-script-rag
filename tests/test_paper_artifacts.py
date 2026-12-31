@@ -1,4 +1,4 @@
-"""Automated unit & integration tests for Phase 5 paper figures, tables, and number verification."""
+"""Automated unit & integration tests for paper figures, tables, and number verification."""
 
 from __future__ import annotations
 

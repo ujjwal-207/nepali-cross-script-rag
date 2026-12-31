@@ -19,7 +19,7 @@ Users querying Nepali financial and capital-market regulations (NRB Monetary Pol
 
 This repository provides:
 1. **PDF Encoding Forensics & Span-Level Ingestion (`src/ingestion/`):** Mixed-span legacy TrueType conversion (`Preeti`, `FontasyHimali`, `Kantipur`, `PCS NEPALI`), a Devanagari `ToUnicode` CMap structural-invariant detector (`cmap_detector.py`), and structure-aware legal chunking across 23 official PDFs (1,068 pages; 1,394 chunks; 1,336 Nepali primary index).
-2. **NEPSE-CrossScript-289 Benchmark (`data/eval/`):** 289 parallel triscriptal QA items (867 queries + 82 controlled Romanized orthographic perturbations), Union-Find gold-chunk-disjoint `dev` (59) / frozen `test` (230) splits, and a 50-item blind external native-speaker audit ($\kappa = 1.00$ answerability, 98.0% item validity).
+2. **NEPSE-CrossScript-289 Benchmark (`data/eval/`):** 289 parallel triscriptal QA items (867 queries + 82 controlled Romanized orthographic perturbations across 41 answerable test items, forming $41 \times 3 = 123$ spelling realizations), Union-Find gold-chunk-disjoint `dev` (59) / frozen `test` (230) splits, and a 50-item blind external native-speaker audit ($\kappa = 1.00$ answerability, 98.0% item validity).
 3. **Cross-Script Retrieval, Script-Aware RRF & Ablations (`src/retrieval/`, `scripts/`):** BM25, `mE5-large`, `BGE-M3`, Naive vs. Script-Aware RRF, dev-tuned Weighted/Convex fusion, `bge-reranker-v2-m3`, rule-based phonetic transliteration, contextual LLM query normalization, and 10,000-resample paired & cluster-bootstrap significance tests.
 4. **Citation-Grounded RAG & Glass-Box Web Inspector (`src/generation/`, `api/`, `web/`):** Clause-level citation verification, adversarial unanswerable abstention, FastAPI streaming backend, and Next.js inspection UI.
 
@@ -44,9 +44,9 @@ This repository provides:
 
 | System | Overall Citation F1 | Unanswerable Refusal Acc. | Hallucinated Citation Rate |
 | :--- | :---: | :---: | :---: |
-| BM25 + `Gemini 3.5 Flash-Lite` (lexical lower bound) | 32.5% | 100.0% | 1.16% |
-| Best Script-Aware + `Gemini 3.5 Flash-Lite` | 81.4% | **100.0%** (24/24) | 1.30% |
-| Best Script-Aware + `Qwen3.8-27B` | **81.9%** | **100.0%** (24/24) | **0.29%** |
+| BM25 + `Gemini 3.5 Flash-Lite` (lexical lower bound) | 32.5% | 98.6% (71/72 runs) | 1.16% |
+| Best Script-Aware + `Gemini 3.5 Flash-Lite` | 81.4% | **100.0%** (24/24 items; 95% CI [85.8%, 100.0%]) | 1.30% |
+| Best Script-Aware + `Qwen3.8-27B` | **81.9%** | **100.0%** (24/24 items; 95% CI [85.8%, 100.0%]) | **0.29%** |
 
 ---
 

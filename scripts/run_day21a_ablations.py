@@ -8,7 +8,7 @@ bootstrap 95% CIs and two-sided p-values:
 
 Workflow:
   - Runs local BM25 immediately (no GPU required).
-  - Automatically incorporates Kaggle/Colab GPU outputs when present in
+  - Automatically incorporates precomputed GPU outputs when present in
     ``results/retrieval/``:
       * ``day21a_en_chunk_embeddings.npz`` (58 EN chunk embeddings for BGE-M3 & mE5)
       * ``day21a_variant_gpu_results.json`` (82 variant rankings for raw BGE-M3,
@@ -472,8 +472,8 @@ def main() -> int:
     if not leakage_payload["gpu_dense_included"] or not ortho_payload["gpu_systems_included"]:
         print(
             "\nNOTE: GPU artifacts not yet found in results/retrieval/. "
-            "Run notebooks/05_day21a_ablations.ipynb on Kaggle/Colab T4 GPU, "
-            "extract day21a_en_chunk_embeddings.npz and day21a_variant_gpu_results.json "
+            "Run notebooks/05_day21a_ablations.ipynb, "
+            "place day21a_en_chunk_embeddings.npz and day21a_variant_gpu_results.json "
             "into results/retrieval/, and re-run this script for full dense + reranker results."
         )
     return 0

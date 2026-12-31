@@ -1,6 +1,6 @@
 \begin{table*}[t]
 \centering
-\caption{Diagnostic Retrieval Ablations on the Frozen Test Split: (A) Rule-Based Phonetic Transliteration vs.\ LLM Normalization Across Non-Code-Mixed vs.\ Code-Mixed Romanized Queries, (B) English Fusion/Lexical Baselines \& Symmetric Query Translation, (C) Author-Crafted Orthographic Perturbation Robustness ($41 \times 3$ Romanized variants), and (D) Parallel English Document Leakage Audit.}
+\caption{Diagnostic Retrieval Ablations on the Frozen Test Split: (A) Rule-Based Phonetic Transliteration vs.\ LLM Normalization Across Non-Code-Mixed vs.\ Code-Mixed Romanized Queries, (B) English Fusion/Lexical Baselines \& Symmetric Query Translation, (C) Author-Crafted Orthographic Perturbation Robustness ($41$ items $\times$ $3$ spellings: $1$ base $+$ $2$ perturbations $= 123$ realizations; $82$ perturbed), and (D) Parallel English Document Leakage Audit.}
 \label{tab:diagnostic_ablations}
 \footnotesize
 \resizebox{\textwidth}{!}{%
@@ -28,8 +28,8 @@ Translated-EN (\texttt{Qwen3.8-27B}) + BM25 & 0.774 & 0.580 & 0.476 [0.420, 0.53
 Stage-1 Dual Cross-Lingual RRF (Trans-EN BM25 + Raw BGE-M3) & 0.959 & 0.718 & 0.633 [0.583, 0.682] & 0.588 & 0.840 \\
 Stage-2 Zero-LLM Script-Aware RRF + \texttt{bge-reranker-v2-m3} & 0.876 & 0.840 & 0.726 [0.678, 0.773] & 0.709 & 0.857 \\
 \midrule
-\multicolumn{6}{l}{\textbf{Panel C: Romanized Orthographic Perturbation Robustness} ($41$ answerable items $\times$ $3$ author-crafted casual spellings $= 123$ queries)} \\
-\textbf{Pipeline} & \textbf{Pairs} & \textbf{Mean nDCG} & \textbf{Worst-of-3} & \textbf{Best-of-3} & \textbf{Mean Range} \\
+\multicolumn{6}{l}{\textbf{Panel C: Romanized Orthographic Perturbation Robustness} ($41$ answerable items $\times$ $3$ spellings: $1$ base $+$ $2$ perturbations $= 82$ variants, $123$ queries)} \\
+\textbf{Pipeline} & \textbf{Triplets} & \textbf{Mean nDCG} & \textbf{Worst-of-3} & \textbf{Best-of-3} & \textbf{Mean Range} \\
 \midrule
 Raw Romanized + BM25 & 41$\times$3 & 0.090 & 0.090 & 0.090 & 0.000 \\
 Raw Romanized + Dense BGE-M3 & 41$\times$3 & 0.181 & 0.165 & 0.194 & 0.029 \\

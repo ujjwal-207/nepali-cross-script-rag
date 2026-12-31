@@ -114,7 +114,25 @@ Beyond retrieval misses (`61`) and partial-evidence multi-clause refusals (`12`)
 
 ---
 
-## 6. Actionable Engineering Takeaways (Directly Informing Phase 4 & Future Work)
+## 6. Structural Breakdown: Statutory Schedules/Tables & Policy Amendments/Revisions
+
+Stratifying the `206` answerable test items (`618` runs per generator) by statutory structure reveals three concrete domain bottlenecks beyond global script averages:
+
+| Structural Stratum | Items (`Runs`) | Dev / Norm-Rom / EN `nDCG@10` | `GoldHit@5` | Citation F1 (Gem / Qwen) | False Refusal (Gem / Qwen) | Spliced ID Rate (Gem / Qwen) |
+|---|---:|---:|---:|---:|---:|---:|
+| **Statutory Schedules (`अनुसूची`)** | `38` (`114`) | `0.837` / `0.803` / `0.708` | `86.0%` | `76.1%` / `75.4%` | `14.9%` / `14.9%` | `0.88%` / `0.00%` |
+| **Main-Body Clauses (Non-Schedule)** | `168` (`504`) | `0.923` / `0.788` / `0.731` | `91.1%` | `82.6%` / `83.4%` | `7.7%` / `8.1%` | `1.59%` / `0.40%` |
+| **Inline-Amended Clauses (`संशोधित`)** | `65` (`195`) | `0.889` / `0.738` / `0.721` | `90.8%` | `76.2%` / `77.2%` | `7.7%` / `7.7%` | `3.08%` / `0.00%` |
+| **Unamended Clauses** | `141` (`423`) | `0.916` / `0.815` / `0.729` | `89.8%` | `83.9%` / `84.1%` | `9.7%` / `10.2%` | `0.71%` / `0.47%` |
+| **Multi-Version Monetary Policy Series** | `56` (`168`) | `0.869` / `0.806` / `0.764` | `94.6%` | `81.9%` / `80.6%` | `3.6%` / `3.0%` | `2.38%` / `1.19%` |
+| **Multi-Clause Synthesis (`multi_clause`)** | `17` (`51`) | `0.858` / `0.623` / `0.638` | `96.1%` (`52.9%` `AllGold@5`) | `62.3%` / `72.6%` | `27.5%` / `27.5%` | `1.96%` / `0.00%` |
+
+1. **Body-to-Schedule Decoupling & Tabular Fragmentation:** Although statutory Schedule (`अनुसूची`) items represent `18.4%` (`38/206`) of answerable items, they account for **`26.2%` (`16/61`) of Top-5 retrieval misses**, trailing main-body clauses by `-0.086` Devanagari `nDCG@10` (`0.837` vs. `0.923`) and `-6.5` to `-8.0` points in Citation F1 (`76.1%`/`75.4%` vs. `82.6%`/`83.4%`), with nearly double the false-refusal rate (`14.9%` vs. `7.7%–8.1%`). Operative rules frequently delegate fee slabs or document checklists to back-of-document Schedules (e.g., `q_0324` retrieves Broker/Dealer Rule 7(2) `c005` while missing `अनुसूची—११` income-slab table `c032`; `q_0091` and `q_0325` split attribution across neighboring schedule checklists).
+2. **Inline Statutory Amendments & Temporal Policy Revisions:** Clauses containing inline amendment markers (`द्वारा संशोधित`, `n=65`) achieve `90.8%` `GoldHit@5` yet drop `-7.7` (Gemini) and `-6.9` (Qwen) points in Citation F1 relative to unamended clauses (`83.9%`/`84.1%` → `76.2%`/`77.2%`) due to adjacent restating sub-clauses. Across the multi-version NRB Monetary Policy series (`nrb_mp_2082_83_ne` baseline alongside `_midterm_`, `_annual_`, and `2083_84_q1` reviews, `n=56`), co-occurrence of sibling temporal revisions in Top-5 drives **`4/9` of Gemini's and `2/2` (`100%`) of Qwen's spliced chunk IDs** (`q_0027`, `q_0030`, `q_0188`, `q_0240`, `q_0256`), cross-version citation substitution (`q_0083`, `q_0087`, `q_0327`), and pre- vs. post-revision rate confusion (`25%` vs. `20%` on `q_0027`).
+
+---
+
+## 7. Actionable Engineering Takeaways (Directly Informing Phase 4 & Future Work)
 1. **Multi-clause retrieval:** Increase generator context from Top-5 to Top-8 (or add query decomposition) for multi-clause questions to close the `AllGold@5` (`52.9%`) bottleneck.
 2. **Query normalization:** Remove over-broad glossary mappings (like `margin lending → शेयर धितो कर्जा`) that collide with distinct SEBON terms (`margin trading`), and add a Nepali-only statutory terminology constraint to eliminate Hindi interference (`कब`, `निवेश`).
 3. **Citation post-validation:** Enforce a deterministic regex/set guard (or structured enum constrained to the 5 retrieved `chunk_id`s) to eliminate 100% of chunk-ID splice hallucinations (`7` Gemini, `2` Qwen → `0`).

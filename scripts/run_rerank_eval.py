@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Evaluate Cross-Encoder Reranking (BAAI/bge-reranker-v2-m3) and print full ablation table.
 
-Loads precomputed Kaggle/Colab GPU reranker predictions from
+Loads precomputed GPU reranker predictions from
 results/retrieval/rerank_bge-reranker-v2-m3_dev.json, computes exact canonical
 metrics via src.evaluation.retrieval_metrics, saves the enriched JSON artifact,
 and prints the full retrieval ablation table:
@@ -105,7 +105,7 @@ def main() -> None:
     if not args.rerank_file.exists():
         raise FileNotFoundError(
             f"Reranker file not found: {args.rerank_file}\n"
-            "Run notebooks/02_cross_encoder_rerank.ipynb on Kaggle/Colab T4 GPU "
+            "Run notebooks/02_cross_encoder_rerank.ipynb "
             "and place rerank_bge-reranker-v2-m3_dev.json into results/retrieval/."
         )
 

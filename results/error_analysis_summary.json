@@ -2820,6 +2820,241 @@
       }
     ]
   },
+  "structural_schedules_and_amendments": {
+    "strata": {
+      "schedule_section": {
+        "n_items": 38,
+        "item_share": 0.1845,
+        "retrieval_ndcg10": {
+          "devanagari_rerank": 0.8372,
+          "norm_romanized_rerank": 0.8033,
+          "english_rerank": 0.7077
+        },
+        "rag": {
+          "gemini": {
+            "n_runs": 114,
+            "gold_hit_at_5": 0.8596,
+            "citation_f1": 0.7611,
+            "false_refusal_rate": 0.1491,
+            "hallucinated_citation_rate": 0.0088,
+            "e2e_correct_rate_ge4": 0.8421
+          },
+          "qwen": {
+            "n_runs": 114,
+            "gold_hit_at_5": 0.8596,
+            "citation_f1": 0.7544,
+            "false_refusal_rate": 0.1491,
+            "hallucinated_citation_rate": 0.0,
+            "e2e_correct_rate_ge4": 0.807
+          }
+        }
+      },
+      "body_clause_non_schedule": {
+        "n_items": 168,
+        "item_share": 0.8155,
+        "retrieval_ndcg10": {
+          "devanagari_rerank": 0.9231,
+          "norm_romanized_rerank": 0.788,
+          "english_rerank": 0.7306
+        },
+        "rag": {
+          "gemini": {
+            "n_runs": 504,
+            "gold_hit_at_5": 0.9107,
+            "citation_f1": 0.8264,
+            "false_refusal_rate": 0.0774,
+            "hallucinated_citation_rate": 0.0159,
+            "e2e_correct_rate_ge4": 0.8988
+          },
+          "qwen": {
+            "n_runs": 504,
+            "gold_hit_at_5": 0.9107,
+            "citation_f1": 0.8341,
+            "false_refusal_rate": 0.0813,
+            "hallucinated_citation_rate": 0.004,
+            "e2e_correct_rate_ge4": 0.881
+          }
+        }
+      },
+      "inline_amended_clauses": {
+        "n_items": 65,
+        "item_share": 0.3155,
+        "retrieval_ndcg10": {
+          "devanagari_rerank": 0.8892,
+          "norm_romanized_rerank": 0.7385,
+          "english_rerank": 0.721
+        },
+        "rag": {
+          "gemini": {
+            "n_runs": 195,
+            "gold_hit_at_5": 0.9077,
+            "citation_f1": 0.7617,
+            "false_refusal_rate": 0.0769,
+            "hallucinated_citation_rate": 0.0308,
+            "e2e_correct_rate_ge4": 0.8974
+          },
+          "qwen": {
+            "n_runs": 195,
+            "gold_hit_at_5": 0.9077,
+            "citation_f1": 0.7718,
+            "false_refusal_rate": 0.0769,
+            "hallucinated_citation_rate": 0.0,
+            "e2e_correct_rate_ge4": 0.8667
+          }
+        }
+      },
+      "unamended_clauses": {
+        "n_items": 141,
+        "item_share": 0.6845,
+        "retrieval_ndcg10": {
+          "devanagari_rerank": 0.9156,
+          "norm_romanized_rerank": 0.815,
+          "english_rerank": 0.7288
+        },
+        "rag": {
+          "gemini": {
+            "n_runs": 423,
+            "gold_hit_at_5": 0.8983,
+            "citation_f1": 0.8386,
+            "false_refusal_rate": 0.0969,
+            "hallucinated_citation_rate": 0.0071,
+            "e2e_correct_rate_ge4": 0.8842
+          },
+          "qwen": {
+            "n_runs": 423,
+            "gold_hit_at_5": 0.8983,
+            "citation_f1": 0.8413,
+            "false_refusal_rate": 0.1017,
+            "hallucinated_citation_rate": 0.0047,
+            "e2e_correct_rate_ge4": 0.8676
+          }
+        }
+      },
+      "mp_series_baseline_and_reviews": {
+        "n_items": 56,
+        "item_share": 0.2718,
+        "retrieval_ndcg10": {
+          "devanagari_rerank": 0.8393,
+          "norm_romanized_rerank": 0.7836,
+          "english_rerank": 0.7536
+        },
+        "rag": {
+          "gemini": {
+            "n_runs": 168,
+            "gold_hit_at_5": 0.9464,
+            "citation_f1": 0.8187,
+            "false_refusal_rate": 0.0357,
+            "hallucinated_citation_rate": 0.0238,
+            "e2e_correct_rate_ge4": 0.9583
+          },
+          "qwen": {
+            "n_runs": 168,
+            "gold_hit_at_5": 0.9464,
+            "citation_f1": 0.8058,
+            "false_refusal_rate": 0.0298,
+            "hallucinated_citation_rate": 0.0119,
+            "e2e_correct_rate_ge4": 0.9286
+          }
+        }
+      },
+      "mp_temporal_reviews_only": {
+        "n_items": 43,
+        "item_share": 0.2087,
+        "retrieval_ndcg10": {
+          "devanagari_rerank": 0.8386,
+          "norm_romanized_rerank": 0.8062,
+          "english_rerank": 0.7695
+        },
+        "rag": {
+          "gemini": {
+            "n_runs": 129,
+            "gold_hit_at_5": 0.9457,
+            "citation_f1": 0.8142,
+            "false_refusal_rate": 0.0388,
+            "hallucinated_citation_rate": 0.0233,
+            "e2e_correct_rate_ge4": 0.9612
+          },
+          "qwen": {
+            "n_runs": 129,
+            "gold_hit_at_5": 0.9457,
+            "citation_f1": 0.8039,
+            "false_refusal_rate": 0.031,
+            "hallucinated_citation_rate": 0.0,
+            "e2e_correct_rate_ge4": 0.9535
+          }
+        }
+      },
+      "non_mp_statutes": {
+        "n_items": 150,
+        "item_share": 0.7282,
+        "retrieval_ndcg10": {
+          "devanagari_rerank": 0.9327,
+          "norm_romanized_rerank": 0.7935,
+          "english_rerank": 0.7162
+        },
+        "rag": {
+          "gemini": {
+            "n_runs": 450,
+            "gold_hit_at_5": 0.8844,
+            "citation_f1": 0.8127,
+            "false_refusal_rate": 0.1111,
+            "hallucinated_citation_rate": 0.0111,
+            "e2e_correct_rate_ge4": 0.8622
+          },
+          "qwen": {
+            "n_runs": 450,
+            "gold_hit_at_5": 0.8844,
+            "citation_f1": 0.8245,
+            "false_refusal_rate": 0.1178,
+            "hallucinated_citation_rate": 0.0,
+            "e2e_correct_rate_ge4": 0.8444
+          }
+        }
+      },
+      "multi_clause_synthesis": {
+        "n_items": 17,
+        "item_share": 0.0825,
+        "retrieval_ndcg10": {
+          "devanagari_rerank": 0.8581,
+          "norm_romanized_rerank": 0.623,
+          "english_rerank": 0.6378
+        },
+        "rag": {
+          "gemini": {
+            "n_runs": 51,
+            "gold_hit_at_5": 0.9608,
+            "citation_f1": 0.6228,
+            "false_refusal_rate": 0.2745,
+            "hallucinated_citation_rate": 0.0196,
+            "e2e_correct_rate_ge4": 0.6471
+          },
+          "qwen": {
+            "n_runs": 51,
+            "gold_hit_at_5": 0.9608,
+            "citation_f1": 0.7256,
+            "false_refusal_rate": 0.2745,
+            "hallucinated_citation_rate": 0.0,
+            "e2e_correct_rate_ge4": 0.6078
+          }
+        }
+      }
+    },
+    "schedule_share_of_top5_misses": {
+      "schedule_misses": 16,
+      "total_top5_misses": 61,
+      "share": 0.2623
+    },
+    "mp_version_splicing_in_hallucinated_citations": {
+      "gemini": {
+        "total_hallucinated_runs": 9,
+        "mp_series_hallucinated_runs": 4
+      },
+      "qwen": {
+        "total_hallucinated_runs": 2,
+        "mp_series_hallucinated_runs": 2
+      }
+    }
+  },
   "generation_failure_taxonomy": {
     "gemini": {
       "n_answerable": 618,

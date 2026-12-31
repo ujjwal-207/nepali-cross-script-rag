@@ -224,7 +224,7 @@ def score_gpu_norm_results(
     *,
     include_acceptable: bool = True,
 ) -> dict[str, Any]:
-    """Compute canonical retrieval metrics on Kaggle/Colab GPU predictions."""
+    """Compute canonical retrieval metrics on precomputed GPU predictions."""
     payload = json.loads(gpu_path.read_text(encoding="utf-8"))
     for stage_key, stage_data in payload["stages"].items():
         preds = stage_data["predictions"]
@@ -397,7 +397,7 @@ def main() -> None:
     else:
         print(
             f"\nNote: GPU retrieval file not found yet ({gpu_out}).\n"
-            "Run notebooks/03_query_norm_retrieval.ipynb on Kaggle/Colab T4 GPU "
+            "Run notebooks/03_query_norm_retrieval.ipynb "
             "and re-run this script to complete the full Dense + Hybrid + Reranker table."
         )
 

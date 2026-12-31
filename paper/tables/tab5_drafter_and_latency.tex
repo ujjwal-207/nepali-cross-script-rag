@@ -1,6 +1,6 @@
 \begin{table*}[t]
 \centering
-\caption{Drafter-Provenance Circularity Audit (Panel A: Difference-in-Differences Testing Whether \texttt{Qwen3.8-27B} Normalization or Generation Exhibits Self-Preference on \texttt{Qwen}-Drafted QA Items) and Per-Stage Inference Latency \& Token Audit (Panel B).}
+\caption{Drafter-Provenance Circularity Audit (Panel A: Difference-in-Differences Testing Whether \texttt{Qwen3.8-27B} Normalization or Generation Exhibits Self-Preference on \texttt{Qwen}-Drafted QA Items) and Per-Stage Inference Latency, Token \& Commercial Cost Trade-Off Audit (Panel B).}
 \label{tab:drafter_and_latency}
 \footnotesize
 \resizebox{\textwidth}{!}{%
@@ -17,21 +17,23 @@ Human-Verified \texttt{Qwen3.8-27B} Drafts & 43 & 0.919 & 0.728 & -0.191 & 0.824
 \multicolumn{7}{l}{\textit{Diff-in-Diffs (Qwen vs.\ Non-Qwen):} Retrieval Gap $\Delta = -0.094$ ($p=0.049$, no positive Qwen advantage); Cit.\ F1 $\Delta = +0.006$ ($p=0.75$); E2E Corr $\Delta = +0.050$ ($p=0.43$).} \\
 \multicolumn{7}{l}{\textit{Devanagari Query--Quote Token Overlap:} Scratch Human $= 47.4\%$, \texttt{gpt-oss-120b} $= 42.5\%$, \texttt{Qwen3.8-27B} $= 42.9\%$ (scratch gap reflects $17/22$ multi-clause difficulty).} \\
 \midrule
-\multicolumn{7}{l}{\textbf{Panel B: Modular Pipeline Stage Latency \& API Token Expenditure Audit}} \\
-\textbf{Pipeline Stage} & \textbf{Hardware / API} & \textbf{Mean (ms)} & \textbf{p50 (ms)} & \textbf{p95 (ms)} & \textbf{Prompt Tok} & \textbf{Compl.\ Tok} \\
+\multicolumn{7}{l}{\textbf{Panel B: Modular Pipeline Stage Latency, Token Expenditure \& Cost per $1,000$ Queries}} \\
+\textbf{Pipeline Stage} & \textbf{Hardware / Model Size} & \textbf{Mean (ms)} & \textbf{p50 (ms)} & \textbf{p95 (ms)} & \textbf{Tok (In / Out)} & \textbf{List \$/1k$^\S$} \\
 \midrule
-Rule Phonetic Transliterator & Local CPU (1 thread) & 0.33 & 0.33 & 0.45 & 0 & 0 \\
-BM25 Lexical Search ($1,336$ chunks) & Local CPU (\texttt{rank-bm25}) & 10.63 & 10.11 & 18.24 & 0 & 0 \\
-Dense Query Encode + FAISS IP & Tesla T4 FP16 + CPU FAISS & 3.31 & 3.29 & 3.49 & 0 & 0 \\
-Cross-Encoder Rerank (Top-25) & Tesla T4 FP16 (\texttt{bge-v2-m3}) & 709.65 & 673.14 & 870.96 & 0 & 0 \\
-English$\to$Nepali Query Translation & Groq \texttt{Qwen3.8-27B} ($n=230$) & 1726.8 & 472.5 & 6616.2 & 353.0 & 80.1 \\
-Romanized Query Normalization & Groq \texttt{Qwen3.8-27B} ($n=59$ unthrottled)$^\dagger$ & 482.1 & 464.0 & 672.3 & 385.2 & 78.9 \\
-Grounded RAG Generation (Gemini) & \texttt{gemini-3.5-flash-lite} ($N=690$) & 2958.7 & 1442.3 & 7267.7 & 3754.8 & 160.8 \\
-Grounded RAG Generation (Qwen) & Groq \texttt{Qwen3.8-27B} ($N=690$)$^\ddagger$ & 12261.3 & 1414.0 & 66987.0 & 5147.9 & 158.6 \\
+Rule Phonetic Transliterator & Local CPU (deterministic, 1 thr) & 0.33 & 0.33 & 0.45 & 0 / 0 & \$0.00 \\
+BM25 Lexical Search ($1,336$ chunks) & Local CPU (\texttt{rank-bm25}) & 10.63 & 10.11 & 18.24 & 0 / 0 & \$0.00 \\
+Dense Query Encode + FAISS IP & Tesla T4 FP16 (\texttt{BGE-M3}, 568M) & 3.31 & 3.29 & 3.49 & 0 / 0 & $<$\$0.01 \\
+Cross-Encoder Rerank (Top-25) & Tesla T4 FP16 (\texttt{bge-v2-m3}, 568M) & 709.65 & 673.14 & 870.96 & 0 / 0 & \$0.11 \\
+English$\to$Nepali Query Translation & Groq \texttt{Qwen3.8-27B} ($n=230$) & 1726.8 & 472.5 & 6616.2 & 353.0 / 80.1 & \$0.15 \\
+Romanized Query Normalization & Groq \texttt{Qwen3.8-27B} ($n=59$ unthrottled)$^\dagger$ & 482.1 & 464.0 & 672.3 & 385.2 / 78.9 & \$0.16 \\
+Grounded RAG (Compact Commercial) & \texttt{gemini-3.5-flash-lite} ($N=690$) & 2958.7 & 1442.3 & 7267.7 & 3754.8 / 160.8 & \$1.53 (\$0.76\,B) \\
+Grounded RAG (Open-Weight 27B) & Groq \texttt{Qwen3.8-27B} ($N=690$)$^\ddagger$ & 12261.3 & 1414.0 & 66987.0 & 5147.9 / 158.6 & \$1.59 \\
 \bottomrule
-\multicolumn{7}{l}{\scriptsize $^\dagger$Unthrottled single-attempt API latency ($n=59/230$ test calls without HTTP 429 retry sleeps; corroborated by p50 $= 436.4$~ms across $n=82$ variant calls).} \\
+\multicolumn{7}{l}{\scriptsize $^\dagger$Unthrottled single-attempt API latency ($n=59/230$ test calls without HTTP 429 retry sleeps; corroborated by p50 $= 436.4$~ms across $n=82$ perturbed variant calls).} \\
 \multicolumn{7}{l}{\scriptsize \phantom{$^\dagger$}Full $n=230$ sequential free-tier batch wall-clock including 30-RPM HTTP 429 \texttt{Retry-After} sleeps: mean $= 16191.5$~ms, p50 $= 6504.3$~ms, p95 $= 6908.6$~ms.} \\
 \multicolumn{7}{l}{\scriptsize $^\ddagger$Mean/p95 RAG API wall-clock includes occasional free-tier HTTP 429 backoff sleeps; \textbf{p50} reflects unthrottled interactive single-query latency.} \\
+\multicolumn{7}{l}{\scriptsize $^\S$All benchmark runs executed at \$0 out-of-pocket on rate-limited free tiers; commercial pay-as-you-go projection per $1,000$ queries uses \$0.54/hr on-demand T4 GPU time, \$0.29/\$0.59 per 1M} \\
+\multicolumn{7}{l}{\scriptsize \phantom{$^\S$}in/out tokens (Groq 27B--32B tier), and \$0.30/\$2.50 per 1M in/out tokens (\texttt{gemini-3.5-flash-lite}; \texttt{B} = 50\%-off asynchronous Batch API).} \\
 \end{tabular}%
 }
 \end{table*}

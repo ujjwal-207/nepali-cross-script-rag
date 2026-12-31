@@ -161,7 +161,7 @@ def test_chunk_document_respects_section_boundaries_and_preserves_metadata() -> 
     not Path("data/processed/chunks.jsonl").exists(),
     reason="Processed chunks.jsonl not generated yet",
 )
-def test_generated_chunks_jsonl_meets_day6_done_check() -> None:
+def test_generated_chunks_jsonl_meets_corpus_invariants() -> None:
     chunks = [
         json.loads(line)
         for line in Path("data/processed/chunks.jsonl").read_text(encoding="utf-8").splitlines()

@@ -29,6 +29,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from src.evaluation.generation_metrics import _summarize_subset
 from src.evaluation.retrieval_metrics import all_gold_at_k, hit_at_k, ndcg_at_k, recall_at_k
 from src.retrieval.bm25 import tokenize
 
@@ -424,6 +425,124 @@ def audit_generation_failures(
     return out
 
 
+def audit_structural_schedules_and_amendments(
+    eval_items: list[dict[str, Any]],
+    chunks_by_id: dict[str, dict[str, Any]],
+    rerank_test: dict[str, Any],
+    norm_rerank_test: dict[str, Any],
+    judged_runs: dict[str, list[dict[str, Any]]],
+    gen_tax: dict[str, dict[str, Any]],
+) -> dict[str, Any]:
+    """Audit retrieval and RAG errors across statutory schedules/tables and amendments/reviews."""
+    ans_items = [
+        it
+        for it in eval_items
+        if it.get("question_type") != "unanswerable" and it.get("evidence_mode") != "none"
+    ]
+
+    sched_qids = {
+        it["qid"]
+        for it in ans_items
+        if any("अनुसूची" in (chunks_by_id[cid].get("section") or "") for cid in it["gold_chunk_ids"])
+    }
+    non_sched_qids = {it["qid"] for it in ans_items if it["qid"] not in sched_qids}
+    inline_amend_qids = {
+        it["qid"]
+        for it in ans_items
+        if any("संशोध" in chunks_by_id[cid]["text"] for cid in it["gold_chunk_ids"])
+    }
+    unamend_qids = {it["qid"] for it in ans_items if it["qid"] not in inline_amend_qids}
+    mp_series_qids = {
+        it["qid"]
+        for it in ans_items
+        if any(cid.startswith("nrb_mp_") for cid in it["gold_chunk_ids"])
+    }
+    mp_review_qids = {
+        it["qid"]
+        for it in ans_items
+        if any(any(tag in cid for tag in ("_midterm_", "_q1_", "_annual_")) for cid in it["gold_chunk_ids"])
+    }
+    non_mp_qids = {it["qid"] for it in ans_items if it["qid"] not in mp_series_qids}
+    multi_clause_qids = {
+        it["qid"] for it in ans_items if it.get("question_type") == "multi_clause"
+    }
+
+    dev_pq = rerank_test["scripts"]["devanagari"]["metrics"]["per_query"]
+    rom_pq = norm_rerank_test["stages"]["hybrid_rrf_rerank"]["metrics"]["per_query"]
+    en_pq = rerank_test["scripts"]["english"]["metrics"]["per_query"]
+
+    strata_defs = [
+        ("schedule_section", sched_qids),
+        ("body_clause_non_schedule", non_sched_qids),
+        ("inline_amended_clauses", inline_amend_qids),
+        ("unamended_clauses", unamend_qids),
+        ("mp_series_baseline_and_reviews", mp_series_qids),
+        ("mp_temporal_reviews_only", mp_review_qids),
+        ("non_mp_statutes", non_mp_qids),
+        ("multi_clause_synthesis", multi_clause_qids),
+    ]
+
+    strata_out: dict[str, Any] = {}
+    for key, qset in strata_defs:
+        qlist = sorted(qset)
+        n_q = len(qlist)
+        dev_ndcg = sum(dev_pq[q]["metrics"]["ndcg@10"] for q in qlist) / n_q
+        rom_ndcg = sum(rom_pq[q]["metrics"]["ndcg@10"] for q in qlist) / n_q
+        en_ndcg = sum(en_pq[q]["metrics"]["ndcg@10"] for q in qlist) / n_q
+
+        rag_by_model: dict[str, Any] = {}
+        for m_key, rows in judged_runs.items():
+            sub_rows = [r for r in rows if r["qid"] in qset and not r.get("expected_unanswerable")]
+            s = _summarize_subset(sub_rows)
+            rag_by_model[m_key] = {
+                "n_runs": len(sub_rows),
+                "gold_hit_at_5": round(float(s["context_gold_hit_rate"]), 4),
+                "citation_f1": round(float(s["citation_f1"]), 4),
+                "false_refusal_rate": round(float(s["false_refusal_rate"]), 4),
+                "hallucinated_citation_rate": round(float(s["hallucinated_citation_rate"]), 4),
+                "e2e_correct_rate_ge4": round(float(s["e2e_correct_rate_ge4"]), 4),
+            }
+
+        strata_out[key] = {
+            "n_items": n_q,
+            "item_share": round(n_q / len(ans_items), 4),
+            "retrieval_ndcg10": {
+                "devanagari_rerank": round(dev_ndcg, 4),
+                "norm_romanized_rerank": round(rom_ndcg, 4),
+                "english_rerank": round(en_ndcg, 4),
+            },
+            "rag": rag_by_model,
+        }
+
+    gem_misses = [
+        c
+        for c in gen_tax["gemini"]["failure_cases"]
+        if c["category"] == "retrieval_miss_no_gold_in_top5"
+    ]
+    sched_misses = sum(1 for c in gem_misses if c["qid"] in sched_qids)
+
+    halluc_mp_counts: dict[str, Any] = {}
+    for m_key, rows in judged_runs.items():
+        halluc_rows = [
+            r for r in rows if (r.get("generation") or {}).get("hallucinated_citations")
+        ]
+        mp_halluc = sum(1 for r in halluc_rows if r["qid"] in mp_series_qids)
+        halluc_mp_counts[m_key] = {
+            "total_hallucinated_runs": len(halluc_rows),
+            "mp_series_hallucinated_runs": mp_halluc,
+        }
+
+    return {
+        "strata": strata_out,
+        "schedule_share_of_top5_misses": {
+            "schedule_misses": sched_misses,
+            "total_top5_misses": len(gem_misses),
+            "share": round(sched_misses / max(1, len(gem_misses)), 4),
+        },
+        "mp_version_splicing_in_hallucinated_citations": halluc_mp_counts,
+    }
+
+
 def main() -> int:
     eval_items = load_jsonl(ROOT / "data/eval/test.jsonl")
     eval_by_qid = {it["qid"]: it for it in eval_items}
@@ -466,11 +585,15 @@ def main() -> int:
         eval_items, chunks_by_id, naive_rrf_test, sa_rrf_test, bm25_test, dense_test
     )
     gen_tax = audit_generation_failures(eval_by_qid, gen_runs)
+    struct_audit = audit_structural_schedules_and_amendments(
+        eval_items, chunks_by_id, rerank_test, norm_rerank_test, gen_runs, gen_tax
+    )
 
     summary = {
         "mystery_1_multi_clause": m1,
         "mystery_2_romanized_gap": m2,
         "mystery_3_naive_rrf_collapse": m3,
+        "structural_schedules_and_amendments": struct_audit,
         "generation_failure_taxonomy": {
             k: {kk: vv for kk, vv in v.items() if kk != "failure_cases"}
             for k, v in gen_tax.items()

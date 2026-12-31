@@ -1,4 +1,4 @@
-"""Unit tests for src.retrieval.bm25 (Devanagari tokenization, Guardrail #1, ranking)."""
+"""Unit tests for src.retrieval.bm25 (Devanagari tokenization, Nepali-only filtering, ranking)."""
 
 from __future__ import annotations
 

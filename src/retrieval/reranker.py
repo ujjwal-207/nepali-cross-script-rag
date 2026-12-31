@@ -7,7 +7,7 @@ Supports two modes:
   1. Live inference via ``CrossEncoderReranker.from_model(...)`` (requires
      ``sentence-transformers`` + PyTorch, ideally on GPU).
   2. Precomputed / injectable scorer mode (zero PyTorch required locally) so
-     Kaggle/Colab GPU reranker scores can be evaluated identically through
+     precomputed GPU reranker scores can be evaluated identically through
      ``src/evaluation/retrieval_metrics.py`` and unit-tested deterministically.
 """
 

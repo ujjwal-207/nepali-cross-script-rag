@@ -150,6 +150,10 @@ def verify_paper(repo_root: Path = REPO_ROOT) -> list[str]:
         str(rev["parallel_leakage_non_mp_breakdown"]["n_non_parallel_queries"]),  # 197
         f"{rev['judge_and_iaa_calibration_audit']['exact_binomial_intervals']['peer_iaa_validity_49_of_50']['wilson_95_ci'][0] * 100:.1f}\\%",  # 89.5\%
         f"{rev['judge_and_iaa_calibration_audit']['exact_binomial_intervals']['unanswerable_unique_items_24_of_24']['clopper_pearson_95_ci'][0] * 100:.1f}\\%",  # 85.8\%
+        f"{rev['judge_and_iaa_calibration_audit']['exact_binomial_intervals']['unanswerable_unique_items_24_of_24']['wilson_95_ci'][0] * 100:.1f}\\%",  # 86.2\%
+        f"{err_sum['structural_schedules_and_amendments']['schedule_share_of_top5_misses']['share'] * 100:.1f}\\%",  # 26.2\%
+        f"{err_sum['structural_schedules_and_amendments']['strata']['schedule_section']['retrieval_ndcg10']['devanagari_rerank']:.3f}",  # 0.837
+        f"{err_sum['structural_schedules_and_amendments']['strata']['inline_amended_clauses']['rag']['gemini']['citation_f1'] * 100:.1f}\\%",  # 76.2\%
     ]
 
     for tok in required_exact_tokens:

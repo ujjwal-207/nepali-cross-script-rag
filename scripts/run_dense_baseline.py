@@ -59,7 +59,7 @@ def evaluate_dense_model(
     if not query_npz.exists():
         raise FileNotFoundError(
             f"Missing precomputed query embeddings: {query_npz}. "
-            "Run notebooks/01_dense_embeddings.ipynb and unzip into data/processed/embeddings/."
+            "Run notebooks/01_dense_embeddings.ipynb and extract the embeddings into data/processed/embeddings/."
         )
     query_vecs_by_script = load_query_embeddings(query_npz)
 
@@ -258,8 +258,7 @@ def main() -> None:
         if not art_dir.exists():
             raise FileNotFoundError(
                 f"Dense artifact directory not found: {art_dir}\n"
-                "Run notebooks/01_dense_embeddings.ipynb on Kaggle/Colab T4 GPU, "
-                "download nepse_day14_embeddings.zip, and unzip it into data/processed/embeddings/."
+                "Run notebooks/01_dense_embeddings.ipynb and extract the embeddings into data/processed/embeddings/."
             )
 
         payload = evaluate_dense_model(

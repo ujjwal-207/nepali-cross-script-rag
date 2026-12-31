@@ -909,7 +909,7 @@ def build_tab3_diagnostic_ablations(data: dict[str, Any], tab_dir: Path) -> str:
     tex = rf"""
 \begin{{table*}}[t]
 \centering
-\caption{{Diagnostic Retrieval Ablations on the Frozen Test Split: (A) Rule-Based Phonetic Transliteration vs.\ LLM Normalization Across Non-Code-Mixed vs.\ Code-Mixed Romanized Queries, (B) English Fusion/Lexical Baselines \& Symmetric Query Translation, (C) Author-Crafted Orthographic Perturbation Robustness ($41 \times 3$ Romanized variants), and (D) Parallel English Document Leakage Audit.}}
+\caption{{Diagnostic Retrieval Ablations on the Frozen Test Split: (A) Rule-Based Phonetic Transliteration vs.\ LLM Normalization Across Non-Code-Mixed vs.\ Code-Mixed Romanized Queries, (B) English Fusion/Lexical Baselines \& Symmetric Query Translation, (C) Author-Crafted Orthographic Perturbation Robustness ($41$ items $\times$ $3$ spellings: $1$ base $+$ $2$ perturbations $= 123$ realizations; $82$ perturbed), and (D) Parallel English Document Leakage Audit.}}
 \label{{tab:diagnostic_ablations}}
 \footnotesize
 \resizebox{{\textwidth}}{{!}}{{%
@@ -937,8 +937,8 @@ def build_tab3_diagnostic_ablations(data: dict[str, Any], tab_dir: Path) -> str:
 {_en_row("dual_trans_en_bm25_raw_bge_rrf", "Stage-1 Dual Cross-Lingual RRF (Trans-EN BM25 + Raw BGE-M3)")}
 {_en_row("raw_en_hybrid_rerank", "Stage-2 Zero-LLM Script-Aware RRF + \\texttt{bge-reranker-v2-m3}")}
 \midrule
-\multicolumn{{6}}{{l}}{{\textbf{{Panel C: Romanized Orthographic Perturbation Robustness}} ($41$ answerable items $\times$ $3$ author-crafted casual spellings $= 123$ queries)}} \\
-\textbf{{Pipeline}} & \textbf{{Pairs}} & \textbf{{Mean nDCG}} & \textbf{{Worst-of-3}} & \textbf{{Best-of-3}} & \textbf{{Mean Range}} \\
+\multicolumn{{6}}{{l}}{{\textbf{{Panel C: Romanized Orthographic Perturbation Robustness}} ($41$ answerable items $\times$ $3$ spellings: $1$ base $+$ $2$ perturbations $= 82$ variants, $123$ queries)}} \\
+\textbf{{Pipeline}} & \textbf{{Triplets}} & \textbf{{Mean nDCG}} & \textbf{{Worst-of-3}} & \textbf{{Best-of-3}} & \textbf{{Mean Range}} \\
 \midrule
 {_ortho_row("raw_bm25", "Raw Romanized + BM25")}
 {_ortho_row("raw_bge_m3", "Raw Romanized + Dense BGE-M3")}
@@ -965,6 +965,11 @@ def build_tab4_rag_generation(data: dict[str, Any], tab_dir: Path) -> str:
     gem = data["gen_gemini"]["metrics"]
     qwen = data["gen_qwen"]["metrics"]
     hj = data["human_judge"]
+    unans_ci = data["revisions"]["judge_and_iaa_calibration_audit"]["exact_binomial_intervals"][
+        "unanswerable_unique_items_24_of_24"
+    ]
+    cp_lo = unans_ci["clopper_pearson_95_ci"][0] * 100.0
+    w_lo = unans_ci["wilson_95_ci"][0] * 100.0
 
     def _gen_row(label: str, m: dict[str, Any], bold: bool = False) -> str:
         hit = f"{m['context_gold_hit_rate']*100:.1f}\\%" if m["context_gold_hit_rate"] is not None else "--"
@@ -984,7 +989,7 @@ def build_tab4_rag_generation(data: dict[str, Any], tab_dir: Path) -> str:
     tex = rf"""
 \begin{{table*}}[t]
 \centering
-\caption{{End-to-End Grounded RAG Benchmark on the Frozen Test Split ($N = 690$ queries per system: $618$ answerable + $72$ unanswerable across 3 scripts; $206$ answerable + $24$ unanswerable per script). \texttt{{GoldHit@5}} measures \texttt{{HitAny@5}} ($\ge 1$ gold/acceptable chunk in Top-5, unlike fractional multi-clause \texttt{{Recall@5}} in Table~\ref{{tab:main_retrieval}}). Denominators: \texttt{{GoldHit@5}}, \texttt{{Cit.\ P/R/F1}}, and \texttt{{FalseRef}} over answerables ($n_{{\text{{ans}}}}=618$); \texttt{{UnansRef}} over unanswerables ($n_{{\text{{unans}}}}=72$; $24$ unique items); \texttt{{HallucCit}}, \texttt{{Faith}}, and \texttt{{E2E Corr}} over all $N=690$. Secondary \texttt{{gpt-4.1-mini}} judge audited on $50$ author-scored Gemini runs ($17$ refusals; raw judge $r = {hj['answer_correctness_raw_judge']['pearson_r']:.3f}, \kappa = {hj['answer_correctness_raw_judge']['binary_cohens_kappa']:.3f}$; refusal-penalized E2E $r = {hj['answer_correctness_e2e_judge']['pearson_r']:.3f}, \kappa = {hj['answer_correctness_e2e_judge']['binary_cohens_kappa']:.3f}$; Qwen unrated manually).}}
+\caption{{End-to-End Grounded RAG Benchmark on the Frozen Test Split ($N = 690$ queries per system: $618$ answerable + $72$ unanswerable across 3 scripts; $206$ answerable + $24$ unanswerable per script). \texttt{{GoldHit@5}} measures \texttt{{HitAny@5}} ($\ge 1$ gold/acceptable chunk in Top-5, unlike fractional multi-clause \texttt{{Recall@5}} in Table~\ref{{tab:main_retrieval}}). Denominators: \texttt{{GoldHit@5}}, \texttt{{Cit.\ P/R/F1}}, and \texttt{{FalseRef}} over answerables ($n_{{\text{{ans}}}}=618$); \texttt{{UnansRef}} over unanswerables ($n_{{\text{{unans}}}}=72$ runs across $24$ unique items; at $24/24$, exact 95\% Clopper--Pearson CI is $[{cp_lo:.1f}\%, 100.0\%]$, Wilson $[{w_lo:.1f}\%, 100.0\%]$); \texttt{{HallucCit}}, \texttt{{Faith}}, and \texttt{{E2E Corr}} over all $N=690$. Secondary \texttt{{gpt-4.1-mini}} judge audited on $50$ author-scored Gemini runs ($17$ refusals; raw judge $r = {hj['answer_correctness_raw_judge']['pearson_r']:.3f}, \kappa = {hj['answer_correctness_raw_judge']['binary_cohens_kappa']:.3f}$; refusal-penalized E2E $r = {hj['answer_correctness_e2e_judge']['pearson_r']:.3f}, \kappa = {hj['answer_correctness_e2e_judge']['binary_cohens_kappa']:.3f}$; Qwen unrated manually).}}
 \label{{tab:rag_generation}}
 \scriptsize
 \begin{{tabular}}{{lrrrrrrrrr}}
@@ -1039,6 +1044,24 @@ def build_tab5_drafter_and_latency(data: dict[str, Any], tab_dir: Path) -> str:
         "devanagari_query_to_gold_quote_token_overlap"
     ]
 
+    trans_p_tok = trans_d["total_prompt_tokens"] / 230.0
+    trans_c_tok = trans_d["total_completion_tokens"] / 230.0
+    norm_p_tok = norm_d["total_prompt_tokens"] / 230.0
+    norm_c_tok = norm_d["total_completion_tokens"] / 230.0
+    gem_p_tok = float(gem_o["avg_prompt_tokens"])
+    gem_c_tok = float(gem_o["avg_completion_tokens"])
+    qwen_p_tok = float(qwen_o["avg_prompt_tokens"])
+    qwen_c_tok = float(qwen_o["avg_completion_tokens"])
+
+    # Commercial list-price projection per 1,000 queries (USD):
+    # T4 GPU on-demand = $0.54/hr ($0.00015/s); Groq 27B-32B = $0.29/$0.59 per 1M in/out;
+    # Gemini 3.5 Flash-Lite Paid = $0.30/$2.50 per 1M in/out (Batch = 50% off).
+    rer_gpu_cost_1k = (rer_ms / 1000.0) * 1000.0 * (0.54 / 3600.0)
+    trans_cost_1k = (trans_p_tok * 0.29 + trans_c_tok * 0.59) / 1000.0
+    norm_cost_1k = (norm_p_tok * 0.29 + norm_c_tok * 0.59) / 1000.0
+    gem_cost_1k = (gem_p_tok * 0.30 + gem_c_tok * 2.50) / 1000.0
+    qwen_cost_1k = (qwen_p_tok * 0.29 + qwen_c_tok * 0.59) / 1000.0
+
     def _dr_row(key: str, label: str) -> str:
         rs = ret_s[key]
         gs = gen_s[key]
@@ -1052,7 +1075,7 @@ def build_tab5_drafter_and_latency(data: dict[str, Any], tab_dir: Path) -> str:
     tex = rf"""
 \begin{{table*}}[t]
 \centering
-\caption{{Drafter-Provenance Circularity Audit (Panel A: Difference-in-Differences Testing Whether \texttt{{Qwen3.8-27B}} Normalization or Generation Exhibits Self-Preference on \texttt{{Qwen}}-Drafted QA Items) and Per-Stage Inference Latency \& Token Audit (Panel B).}}
+\caption{{Drafter-Provenance Circularity Audit (Panel A: Difference-in-Differences Testing Whether \texttt{{Qwen3.8-27B}} Normalization or Generation Exhibits Self-Preference on \texttt{{Qwen}}-Drafted QA Items) and Per-Stage Inference Latency, Token \& Commercial Cost Trade-Off Audit (Panel B).}}
 \label{{tab:drafter_and_latency}}
 \footnotesize
 \resizebox{{\textwidth}}{{!}}{{%
@@ -1069,21 +1092,23 @@ def build_tab5_drafter_and_latency(data: dict[str, Any], tab_dir: Path) -> str:
 \multicolumn{{7}}{{l}}{{\textit{{Diff-in-Diffs (Qwen vs.\ Non-Qwen):}} Retrieval Gap $\Delta = {did_r['diff_a_minus_b']:+.3f}$ ($p={did_r['p_value_two_sided']:.3f}$, no positive Qwen advantage); Cit.\ F1 $\Delta = {did_g['diff_a_minus_b']:+.3f}$ ($p={did_g['p_value_two_sided']:.2f}$); E2E Corr $\Delta = {did_c['diff_a_minus_b']:+.3f}$ ($p={did_c['p_value_two_sided']:.2f}$).}} \\
 \multicolumn{{7}}{{l}}{{\textit{{Devanagari Query--Quote Token Overlap:}} Scratch Human $= {ov_tok['human_authored']*100:.1f}\%$, \texttt{{gpt-oss-120b}} $= {ov_tok['gpt_oss_120b']*100:.1f}\%$, \texttt{{Qwen3.8-27B}} $= {ov_tok['qwen3_8_27b']*100:.1f}\%$ (scratch gap reflects $17/22$ multi-clause difficulty).}} \\
 \midrule
-\multicolumn{{7}}{{l}}{{\textbf{{Panel B: Modular Pipeline Stage Latency \& API Token Expenditure Audit}}}} \\
-\textbf{{Pipeline Stage}} & \textbf{{Hardware / API}} & \textbf{{Mean (ms)}} & \textbf{{p50 (ms)}} & \textbf{{p95 (ms)}} & \textbf{{Prompt Tok}} & \textbf{{Compl.\ Tok}} \\
+\multicolumn{{7}}{{l}}{{\textbf{{Panel B: Modular Pipeline Stage Latency, Token Expenditure \& Cost per $1,000$ Queries}}}} \\
+\textbf{{Pipeline Stage}} & \textbf{{Hardware / Model Size}} & \textbf{{Mean (ms)}} & \textbf{{p50 (ms)}} & \textbf{{p95 (ms)}} & \textbf{{Tok (In / Out)}} & \textbf{{List \$/1k$^\S$}} \\
 \midrule
-Rule Phonetic Transliterator & Local CPU (1 thread) & {phon_ms:.2f} & {phon_ms:.2f} & 0.45 & 0 & 0 \\
-BM25 Lexical Search ($1,336$ chunks) & Local CPU (\texttt{{rank-bm25}}) & {bm25_ms:.2f} & 10.11 & 18.24 & 0 & 0 \\
-Dense Query Encode + FAISS IP & Tesla T4 FP16 + CPU FAISS & {bge_enc_ms + bge_faiss_ms:.2f} & 3.29 & 3.49 & 0 & 0 \\
-Cross-Encoder Rerank (Top-25) & Tesla T4 FP16 (\texttt{{bge-v2-m3}}) & {rer_ms:.2f} & 673.14 & 870.96 & 0 & 0 \\
-English$\to$Nepali Query Translation & Groq \texttt{{Qwen3.8-27B}} ($n=230$) & {trans_d['avg_trans_ms']:.1f} & {trans_d['p50_trans_ms']:.1f} & {trans_d['p95_trans_ms']:.1f} & {trans_d['total_prompt_tokens']/230:.1f} & {trans_d['total_completion_tokens']/230:.1f} \\
-Romanized Query Normalization & Groq \texttt{{Qwen3.8-27B}} ($n={norm_unthr['unthrottled_n']}$ unthrottled)$^\dagger$ & {norm_unthr['unthrottled_mean_ms']:.1f} & {norm_unthr['unthrottled_p50_ms']:.1f} & {norm_unthr['unthrottled_p95_ms']:.1f} & {norm_d['total_prompt_tokens']/230:.1f} & {norm_d['total_completion_tokens']/230:.1f} \\
-Grounded RAG Generation (Gemini) & \texttt{{gemini-3.5-flash-lite}} ($N=690$) & {gem_o['avg_latency_ms']:.1f} & {gem_o['p50_latency_ms']:.1f} & {gem_o['p95_latency_ms']:.1f} & {gem_o['avg_prompt_tokens']:.1f} & {gem_o['avg_completion_tokens']:.1f} \\
-Grounded RAG Generation (Qwen) & Groq \texttt{{Qwen3.8-27B}} ($N=690$)$^\ddagger$ & {qwen_o['avg_latency_ms']:.1f} & {qwen_o['p50_latency_ms']:.1f} & {qwen_o['p95_latency_ms']:.1f} & {qwen_o['avg_prompt_tokens']:.1f} & {qwen_o['avg_completion_tokens']:.1f} \\
+Rule Phonetic Transliterator & Local CPU (deterministic, 1 thr) & {phon_ms:.2f} & {phon_ms:.2f} & 0.45 & 0 / 0 & \$0.00 \\
+BM25 Lexical Search ($1,336$ chunks) & Local CPU (\texttt{{rank-bm25}}) & {bm25_ms:.2f} & 10.11 & 18.24 & 0 / 0 & \$0.00 \\
+Dense Query Encode + FAISS IP & Tesla T4 FP16 (\texttt{{BGE-M3}}, 568M) & {bge_enc_ms + bge_faiss_ms:.2f} & 3.29 & 3.49 & 0 / 0 & $<$\$0.01 \\
+Cross-Encoder Rerank (Top-25) & Tesla T4 FP16 (\texttt{{bge-v2-m3}}, 568M) & {rer_ms:.2f} & 673.14 & 870.96 & 0 / 0 & \${rer_gpu_cost_1k:.2f} \\
+English$\to$Nepali Query Translation & Groq \texttt{{Qwen3.8-27B}} ($n=230$) & {trans_d['avg_trans_ms']:.1f} & {trans_d['p50_trans_ms']:.1f} & {trans_d['p95_trans_ms']:.1f} & {trans_p_tok:.1f} / {trans_c_tok:.1f} & \${trans_cost_1k:.2f} \\
+Romanized Query Normalization & Groq \texttt{{Qwen3.8-27B}} ($n={norm_unthr['unthrottled_n']}$ unthrottled)$^\dagger$ & {norm_unthr['unthrottled_mean_ms']:.1f} & {norm_unthr['unthrottled_p50_ms']:.1f} & {norm_unthr['unthrottled_p95_ms']:.1f} & {norm_p_tok:.1f} / {norm_c_tok:.1f} & \${norm_cost_1k:.2f} \\
+Grounded RAG (Compact Commercial) & \texttt{{gemini-3.5-flash-lite}} ($N=690$) & {gem_o['avg_latency_ms']:.1f} & {gem_o['p50_latency_ms']:.1f} & {gem_o['p95_latency_ms']:.1f} & {gem_p_tok:.1f} / {gem_c_tok:.1f} & \${gem_cost_1k:.2f} (\${gem_cost_1k*0.5:.2f}\,B) \\
+Grounded RAG (Open-Weight 27B) & Groq \texttt{{Qwen3.8-27B}} ($N=690$)$^\ddagger$ & {qwen_o['avg_latency_ms']:.1f} & {qwen_o['p50_latency_ms']:.1f} & {qwen_o['p95_latency_ms']:.1f} & {qwen_p_tok:.1f} / {qwen_c_tok:.1f} & \${qwen_cost_1k:.2f} \\
 \bottomrule
-\multicolumn{{7}}{{l}}{{\scriptsize $^\dagger$Unthrottled single-attempt API latency ($n={norm_unthr['unthrottled_n']}/230$ test calls without HTTP 429 retry sleeps; corroborated by p50 $= {norm_unthr['variants_unthrottled_p50_ms']:.1f}$~ms across $n={norm_unthr['variants_unthrottled_n']}$ variant calls).}} \\
+\multicolumn{{7}}{{l}}{{\scriptsize $^\dagger$Unthrottled single-attempt API latency ($n={norm_unthr['unthrottled_n']}/230$ test calls without HTTP 429 retry sleeps; corroborated by p50 $= {norm_unthr['variants_unthrottled_p50_ms']:.1f}$~ms across $n={norm_unthr['variants_unthrottled_n']}$ perturbed variant calls).}} \\
 \multicolumn{{7}}{{l}}{{\scriptsize \phantom{{$^\dagger$}}Full $n=230$ sequential free-tier batch wall-clock including 30-RPM HTTP 429 \texttt{{Retry-After}} sleeps: mean $= {norm_unthr['batch_with_429_backoff_mean_ms']:.1f}$~ms, p50 $= {norm_unthr['batch_with_429_backoff_p50_ms']:.1f}$~ms, p95 $= {norm_unthr['batch_with_429_backoff_p95_ms']:.1f}$~ms.}} \\
 \multicolumn{{7}}{{l}}{{\scriptsize $^\ddagger$Mean/p95 RAG API wall-clock includes occasional free-tier HTTP 429 backoff sleeps; \textbf{{p50}} reflects unthrottled interactive single-query latency.}} \\
+\multicolumn{{7}}{{l}}{{\scriptsize $^\S$All benchmark runs executed at \$0 out-of-pocket on rate-limited free tiers; commercial pay-as-you-go projection per $1,000$ queries uses \$0.54/hr on-demand T4 GPU time, \$0.29/\$0.59 per 1M}} \\
+\multicolumn{{7}}{{l}}{{\scriptsize \phantom{{$^\S$}}in/out tokens (Groq 27B--32B tier), and \$0.30/\$2.50 per 1M in/out tokens (\texttt{{gemini-3.5-flash-lite}}; \texttt{{B}} = 50\%-off asynchronous Batch API).}} \\
 \end{{tabular}}%
 }}
 \end{{table*}}
