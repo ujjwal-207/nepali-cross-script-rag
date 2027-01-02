@@ -1,17 +1,18 @@
 \begin{table*}[t]
 \centering
-\caption{Drafter-Provenance Circularity Audit (Panel A: Difference-in-Differences Testing Whether \texttt{Qwen3.8-27B} Normalization or Generation Exhibits Self-Preference on \texttt{Qwen}-Drafted QA Items) and Per-Stage Inference Latency, Token \& Commercial Cost Trade-Off Audit (Panel B).}
+\caption{Drafter-provenance circularity audit (Panel~A) and per-stage latency, token usage, and commercial cost per $1,000$ queries (Panel~B).}
 \label{tab:drafter_and_latency}
 \footnotesize
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lrrrrrr}
 \toprule
 \multicolumn{7}{l}{\textbf{Panel A: Drafter-Provenance Circularity Audit Across Frozen Test Answerable Strata} ($n = 206$ items; $618$ RAG runs)} \\
-\textbf{Provenance Stratum} & \textbf{Items} & \textbf{Dev.\ nDCG} & \textbf{Norm-Rom nDCG} & \textbf{Gap (Norm$-$Dev)} & \textbf{Cit.\ F1 (Gem / Qwen)} & \textbf{E2E Corr (Gem / Qwen)} \\
+\textbf{Provenance Stratum} & \textbf{Items} & \textbf{Deva.\ nDCG} & \textbf{Norm-Rom nDCG} & \textbf{Gap (Norm$-$Deva)} & \textbf{Cit.\ F1 (Gem / Qwen)} & \textbf{E2E Corr (Gem / Qwen)} \\
 \midrule
 100\% Scratch Human-Authored ($17/22$ multi-clause) & 22 & 0.890 & 0.633 & -0.258 & 0.678 / 0.753 & 3.85 / 3.82 \\
 Human-Verified \texttt{gpt-oss-120b} Drafts & 141 & 0.906 & 0.835 & -0.072 & 0.833 / 0.825 & 4.64 / 4.57 \\
-All Non-Qwen Items Combined & 163 & 0.904 & 0.807 & -0.097 & 0.812 / 0.816 & 4.53 / 4.46 \\
+\cmidrule(lr){1-7}
+\textit{All Non-Qwen Items Combined} & 163 & 0.904 & 0.807 & -0.097 & 0.812 / 0.816 & 4.53 / 4.46 \\
 Human-Verified \texttt{Qwen3.8-27B} Drafts & 43 & 0.919 & 0.728 & -0.191 & 0.824 / 0.834 & 4.65 / 4.64 \\
 \addlinespace[2pt]
 \multicolumn{7}{l}{\textit{Diff-in-Diffs (Qwen vs.\ Non-Qwen):} Retrieval Gap $\Delta = -0.094$ ($p=0.049$, no positive Qwen advantage); Cit.\ F1 $\Delta = +0.006$ ($p=0.75$); E2E Corr $\Delta = +0.050$ ($p=0.43$).} \\
@@ -30,7 +31,7 @@ Grounded RAG (Compact Commercial) & \texttt{gemini-3.5-flash-lite} ($N=690$) & 2
 Grounded RAG (Open-Weight 27B) & Groq \texttt{Qwen3.8-27B} ($N=690$)$^\ddagger$ & 12261.3 & 1414.0 & 66987.0 & 5147.9 / 158.6 & \$1.59 \\
 \bottomrule
 \multicolumn{7}{l}{\scriptsize $^\dagger$Unthrottled single-attempt API latency ($n=59/230$ test calls without HTTP 429 retry sleeps; corroborated by p50 $= 436.4$~ms across $n=82$ perturbed variant calls).} \\
-\multicolumn{7}{l}{\scriptsize \phantom{$^\dagger$}Full $n=230$ sequential free-tier batch wall-clock including 30-RPM HTTP 429 \texttt{Retry-After} sleeps: mean $= 16191.5$~ms, p50 $= 6504.3$~ms, p95 $= 6908.6$~ms.} \\
+\multicolumn{7}{l}{\scriptsize \phantom{$^\dagger$}Full $n=230$ sequential free-tier batch wall-clock including 30-RPM HTTP 429 \texttt{Retry-After} sleeps: mean $= 16191.5$~ms (skewed by $3$ $\sim$14-min quota backoffs), p50 $= 6504.3$~ms, p95 $= 6908.6$~ms.} \\
 \multicolumn{7}{l}{\scriptsize $^\ddagger$Mean/p95 RAG API wall-clock includes occasional free-tier HTTP 429 backoff sleeps; \textbf{p50} reflects unthrottled interactive single-query latency.} \\
 \multicolumn{7}{l}{\scriptsize $^\S$All benchmark runs executed at \$0 out-of-pocket on rate-limited free tiers; commercial pay-as-you-go projection per $1,000$ queries uses \$0.54/hr on-demand T4 GPU time, \$0.29/\$0.59 per 1M} \\
 \multicolumn{7}{l}{\scriptsize \phantom{$^\S$}in/out tokens (Groq 27B--32B tier), and \$0.30/\$2.50 per 1M in/out tokens (\texttt{gemini-3.5-flash-lite}; \texttt{B} = 50\%-off asynchronous Batch API).} \\

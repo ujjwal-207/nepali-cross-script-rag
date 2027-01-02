@@ -2,7 +2,8 @@
 \section{Exact Prompts, Model IDs \& Sample Items}
 \label{sec:appendix_prompts}
 
-{\small
+{\footnotesize
+\titlespacing*{\paragraph}{0pt}{0.45ex plus 0.1ex}{0.45em}
 All generative components used greedy decoding ($T = 0.0$) executed between December 18 and December 25, 2026 with fixed provider identifiers: \texttt{gemini-2.5-flash} (200-DPI Vision OCR on \texttt{nrb\_mp\_2083\_84\_ne.pdf}), \texttt{qwen/qwen3.8-27b} via Groq (Romanized normalization, English$\to$Nepali translation, and System~3 RAG), \texttt{gemini-3.5-flash-lite} via Google AI Studio (Systems~1--2 RAG), and \texttt{openai/gpt-4.1-mini} (cross-family LLM judge).
 
 \paragraph{A.1 Vision OCR.} (\nolinkurl{src/ingestion/vision_ocr.py})
@@ -18,7 +19,7 @@ Top-5 chunks are formatted as \texttt{--- CHUNK k (chunk\_id=..., source=..., do
 Scores \texttt{faithfulness} (1--5: 5 = every claim/number strictly supported by context or valid refusal; 1 = hallucination/contradiction) and \texttt{answer\_correctness} (1--5 vs.\ \texttt{gold\_answer} and \texttt{key\_facts} across scripts: 5 = complete and accurate, or clean refusal on unanswerables; 1 = wrong, fabricated answer, or false refusal) in strict JSON.
 
 \paragraph{A.5 Representative Triscriptal Items.} (\nolinkurl{data/eval/test.jsonl})
-\begin{itemize}[leftmargin=1.1em,itemsep=2pt,topsep=2pt]
+\begin{itemize}[leftmargin=1.0em,itemsep=1pt,topsep=1pt]
   \item \textbf{Answerable + Author-Crafted Orthographic Perturbations (\texttt{q\_0076}, NEPSE/CDSC):} $q_{\text{dev}}$: ``\dev{सिडिएससिले सदस्यलाई धितोपत्र निक्षेप व्यवसायको बीमा गर्न कस्तो निर्देश दिएको छ?}'' $|$ $q_{\text{rom}}$: ``\texttt{CDS le sadasya lai dhitopatra nikshap byabasaya ko beema garna kasto nirdesh diyeko cha?}'' (perturbations: \texttt{...xa?}, \texttt{...chha?}) $|$ $q_{\text{en}}$: ``\texttt{What instruction does the CDS give to members regarding insurance of the securities deposit business?}'' $|$ Gold: \nolinkurl{nepse_cds_bylaws_2068_ne_c058}.
   \item \textbf{Adversarial Unanswerable (\texttt{q\_0010}, False Premise):} $q_{\text{dev}}$: ``\dev{नेपाल धितोपत्र बोर्डले क्रिप्टोकरेन्सी कारोबारमा कति प्रतिशत पुँजीगत लाभकर तोकेको छ?}'' $|$ $q_{\text{rom}}$: ``\texttt{SEBON le cryptocurrency trading ma kati percent capital gains tax tokeko chha?}'' $|$ $q_{\text{en}}$: ``\texttt{What capital gains tax rate has SEBON set for cryptocurrency trading in Nepal?}'' $|$ Gold: \texttt{unanswerable} (\texttt{[]}).
 \end{itemize}

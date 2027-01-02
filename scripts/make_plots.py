@@ -55,20 +55,20 @@ def configure_matplotlib_style() -> None:
             "ps.fonttype": 42,
             "font.family": "serif",
             "font.serif": ["DejaVu Serif", "Liberation Serif", "FreeSerif", "Times New Roman"],
-            "axes.titlesize": 10.5,
+            "axes.titlesize": 9.2,
             "axes.titleweight": "bold",
-            "axes.labelsize": 9.5,
-            "xtick.labelsize": 8.5,
-            "ytick.labelsize": 8.5,
-            "legend.fontsize": 8.3,
-            "figure.titlesize": 11.5,
+            "axes.labelsize": 8.4,
+            "xtick.labelsize": 7.6,
+            "ytick.labelsize": 7.6,
+            "legend.fontsize": 7.2,
+            "figure.titlesize": 9.8,
             "axes.spines.top": False,
             "axes.spines.right": False,
             "axes.grid": True,
             "grid.alpha": 0.25,
             "grid.linestyle": "--",
             "savefig.bbox": "tight",
-            "savefig.pad_inches": 0.06,
+            "savefig.pad_inches": 0.04,
         }
     )
 
@@ -143,21 +143,20 @@ def load_all_artifacts(repo_root: Path = REPO_ROOT) -> dict[str, Any]:
     }
 
 
-# FIGURE 1: 3-Script Retrieval Ablation with 95% Bootstrap CIs
+# FIGURE 1: 3-Script Retrieval Ablation with 95% Bootstrap CIs (Single-Column 2x1 Stacked)
 def plot_fig1_three_script_retrieval(data: dict[str, Any], fig_dir: Path) -> dict[str, str]:
     sig_sys = data["sig"]["systems"]
     en_trans_sys = data["en_trans"]["systems"]
     rom_sys = data["rom_translit"]["systems"]
 
-    # 7 unified architectural rows per script (showing raw -> hybrid -> rerank -> script-bridged)
     arch_keys = [
-        ("BM25\n(Okapi)", "bm25"),
-        ("Dense\n(mE5-Large)", "me5"),
+        ("BM25", "bm25"),
+        ("Dense\n(mE5)", "me5"),
         ("Dense\n(BGE-M3)", "bge_m3"),
-        ("Hybrid RRF\n(Naive)", "hybrid_naive"),
-        ("Hybrid RRF\n(Aware)", "hybrid_aware"),
-        ("Aware RRF\n+ Reranker", "hybrid_rerank"),
-        ("LLM Query\nBridge*", "bridged"),
+        ("Naive\nRRF", "hybrid_naive"),
+        ("Aware\nRRF", "hybrid_aware"),
+        ("Aware\n+Rerank", "hybrid_rerank"),
+        ("LLM\nBridge*", "bridged"),
     ]
 
     scripts = [
@@ -176,13 +175,12 @@ def plot_fig1_three_script_retrieval(data: dict[str, Any], fig_dir: Path) -> dic
         if script_key == "romanized":
             m = sig_sys["romanized"]["norm_hybrid_rerank"]["metrics"][metric]
             return m["mean"], m["ci_low"], m["ci_high"]
-        # For English bridged: Dual Cross-Lingual RRF (Trans-EN BM25 + Raw-EN BGE-M3)
         m = en_trans_sys["dual_trans_en_bm25_raw_bge_rrf"]["metrics"][metric]
         return m["mean"], m["ci_low"], m["ci_high"]
 
-    fig, axes = plt.subplots(1, 2, figsize=(12.8, 5.0), sharey=True)
+    fig, axes = plt.subplots(2, 1, figsize=(4.7, 4.45), sharex=True)
     x = np.arange(len(arch_keys))
-    width = 0.255
+    width = 0.26
 
     panel_specs = [
         ("recall@5", "(a) Top-5 Evidence Recall (Recall@5)", axes[0]),
@@ -207,92 +205,83 @@ def plot_fig1_three_script_retrieval(data: dict[str, Any], fig_dir: Path) -> dic
                 color=color,
                 alpha=0.90,
                 edgecolor="#1F2937",
-                linewidth=0.55,
+                linewidth=0.5,
                 label=s_label,
                 yerr=[err_low, err_high],
-                error_kw={"elinewidth": 0.9, "capsize": 2.2, "ecolor": "#111827", "alpha": 0.8},
+                error_kw={"elinewidth": 0.8, "capsize": 1.8, "ecolor": "#111827", "alpha": 0.8},
             )
             for bar, val, hi_err in zip(bars, means, err_high):
                 ax.text(
                     bar.get_x() + bar.get_width() / 2.0,
-                    min(1.05, val + hi_err + 0.018),
+                    min(1.09, val + hi_err + 0.028),
                     f"{val:.2f}",
                     ha="center",
                     va="bottom",
-                    fontsize=7.0,
+                    fontsize=6.1,
                     rotation=90,
                     color="#111827",
                 )
 
-        # Reference marker for Rule-Based Phonetic Transliteration + BM25 on Romanized
         phon_val = rom_sys["phonetic_pure_bm25"]["all_answerable"][metric_key]["mean"]
         ax.axhline(
             phon_val,
             color=PALETTE["romanized"],
             linestyle=":",
-            linewidth=1.1,
-            alpha=0.8,
-            label="Rule Phonetic Translit + BM25 (Romanized)",
+            linewidth=1.05,
+            alpha=0.85,
+            label="Rule Phonetic + BM25 (Rom.)",
         )
 
-        ax.set_title(panel_title, pad=8)
-        ax.set_xticks(x)
-        ax.set_xticklabels([lbl for lbl, _ in arch_keys], fontsize=8.2)
-        ax.set_ylim(0.0, 1.17)
+        ax.set_title(panel_title, pad=5)
+        ax.set_ylabel("Test Score")
+        ax.set_ylim(0.0, 1.26)
+        ax.set_yticks([0.0, 0.25, 0.5, 0.75, 1.0])
         ax.grid(axis="x", visible=False)
 
-    axes[0].set_ylabel("Score on Frozen Test Split (n = 206 answerable / script)")
+    axes[1].set_xticks(x)
+    axes[1].set_xticklabels([lbl for lbl, _ in arch_keys], fontsize=7.3)
+
     handles, labels = axes[0].get_legend_handles_labels()
     fig.legend(
         handles,
         labels,
         loc="upper center",
-        ncol=4,
+        ncol=2,
+        fontsize=7.0,
         frameon=True,
         facecolor="white",
         edgecolor="#D1D5DB",
-        bbox_to_anchor=(0.5, 1.04),
+        bbox_to_anchor=(0.5, 1.02),
     )
-    fig.text(
-        0.5,
-        -0.03,
-        "*Stage-1/2 Query-Bridged Comparison: Devanagari = native Script-Aware + Reranker (no rewrite); "
-        "Romanized = Qwen3.8-27B Normalization + Hybrid RRF + Reranker; "
-        "English = Qwen3.8-27B Translated-EN BM25 + Raw-EN BGE-M3 Dual RRF (Stage-1 only, un-reranked; compare vs. Stage-1 Aware RRF 0.56). Error bars: 95% bootstrap CIs.",
-        ha="center",
-        fontsize=7.4,
-        color="#374151",
-    )
-    fig.tight_layout(rect=[0.0, 0.01, 1.0, 0.95])
+    fig.tight_layout(rect=[0.0, 0.0, 1.0, 0.92])
     return _save_fig(fig, fig_dir, "fig1_three_script_retrieval")
 
 
-# FIGURE 2: Naive RRF Cross-Script Collapse & Stray ASCII Token Anatomy
+# FIGURE 2: Naive RRF Cross-Script Collapse & Stray ASCII Token Anatomy (Single-Column 2x1)
 def plot_fig2_naive_vs_script_aware_rrf(data: dict[str, Any], fig_dir: Path) -> dict[str, str]:
     sig_en = data["sig"]["systems"]["english"]
     sig_rom = data["sig"]["systems"]["romanized"]
     m3 = data["errors"]["mystery_3_naive_rrf_collapse"]
 
     fig, (ax1, ax2) = plt.subplots(
-        1, 2, figsize=(11.2, 4.1), gridspec_kw={"width_ratios": [1.22, 1.0]}
+        2, 1, figsize=(4.7, 4.40), gridspec_kw={"height_ratios": [1.15, 1.0]}
     )
 
-    # Left panel: English & Romanized Naive RRF vs Script-Aware RRF vs Reranked
     categories = [
-        ("English\nRecall@1", sig_en, "recall@1"),
-        ("English\nRecall@5", sig_en, "recall@5"),
-        ("English\nMRR@10", sig_en, "mrr@10"),
-        ("English\nnDCG@10", sig_en, "ndcg@10"),
-        ("Romanized\nRecall@5", sig_rom, "recall@5"),
-        ("Romanized\nnDCG@10", sig_rom, "ndcg@10"),
+        ("EN\nR@1", sig_en, "recall@1"),
+        ("EN\nR@5", sig_en, "recall@5"),
+        ("EN\nMRR@10", sig_en, "mrr@10"),
+        ("EN\nnDCG@10", sig_en, "ndcg@10"),
+        ("Rom.\nR@5", sig_rom, "recall@5"),
+        ("Rom.\nnDCG@10", sig_rom, "ndcg@10"),
     ]
     x = np.arange(len(categories))
-    w = 0.25
+    w = 0.255
 
     series = [
         ("Naive RRF (Unfiltered BM25 + BGE-M3)", "hybrid_naive", PALETTE["danger"]),
-        ("Script-Aware RRF (= Dense BGE-M3 Gate)", "hybrid_aware", PALETTE["english"]),
-        ("Script-Aware RRF + BGE-Reranker-v2-m3", "hybrid_rerank", PALETTE["devanagari"]),
+        ("Script-Aware RRF (= Dense BGE-M3 Gate)", "hybrid_aware", PALETTE["sky"]),
+        ("Script-Aware RRF + BGE-Reranker-v2-m3", "hybrid_rerank", PALETTE["navy"]),
     ]
 
     ax1.set_axisbelow(True)
@@ -312,10 +301,10 @@ def plot_fig2_naive_vs_script_aware_rrf(data: dict[str, Any], fig_dir: Path) -> 
             color=color,
             alpha=0.90,
             edgecolor="#1F2937",
-            linewidth=0.55,
+            linewidth=0.5,
             label=label,
             yerr=[lo_errs, hi_errs],
-            error_kw={"elinewidth": 0.9, "capsize": 2.2, "ecolor": "#111827"},
+            error_kw={"elinewidth": 0.8, "capsize": 1.8, "ecolor": "#111827"},
         )
         for bar, v, hi_e in zip(bars, vals, hi_errs):
             ax1.text(
@@ -324,35 +313,32 @@ def plot_fig2_naive_vs_script_aware_rrf(data: dict[str, Any], fig_dir: Path) -> 
                 f"{v:.2f}",
                 ha="center",
                 va="bottom",
-                fontsize=7.0,
+                fontsize=6.4,
                 color="#111827",
             )
 
-    # Annotate the -38.8% Recall@5 collapse on English
     naive_r5 = sig_en["hybrid_naive"]["metrics"]["recall@5"]["mean"]
-    aware_r5 = sig_en["hybrid_aware"]["metrics"]["recall@5"]["mean"]
     ax1.annotate(
-        "-38.8 pts drop\n(p = 0.0001, 86 queries)",
+        "-38.8 pts\n(p=0.0001)",
         xy=(1 - w, naive_r5 + 0.11),
-        xytext=(-0.47, 0.98),
-        fontsize=7.4,
+        xytext=(-0.42, 0.93),
+        fontsize=6.8,
         fontweight="bold",
         color=PALETTE["danger"],
-        bbox={"boxstyle": "round,pad=0.25", "facecolor": "#FDEDEC", "edgecolor": PALETTE["danger"]},
-        arrowprops={"arrowstyle": "->", "color": PALETTE["danger"], "lw": 1.2, "connectionstyle": "arc3,rad=0.15"},
+        bbox={"boxstyle": "round,pad=0.22", "facecolor": "#FDEDEC", "edgecolor": PALETTE["danger"]},
+        arrowprops={"arrowstyle": "->", "color": PALETTE["danger"], "lw": 1.1, "connectionstyle": "arc3,rad=0.15"},
     )
-    _ = aware_r5
 
-    ax1.axvline(3.5, color="#9CA3AF", linestyle="--", linewidth=0.9)
+    ax1.axvline(3.5, color="#9CA3AF", linestyle="--", linewidth=0.85)
     ax1.set_xticks(x)
-    ax1.set_xticklabels([c[0] for c in categories], fontsize=8.0)
-    ax1.set_ylim(0.0, 1.19)
-    ax1.set_ylabel("Retrieval Score (95% Bootstrap CI)")
-    ax1.set_title("(a) Naive RRF Collapse vs. Script-Aware Recovery", pad=8)
+    ax1.set_xticklabels([c[0] for c in categories], fontsize=7.4)
+    ax1.set_ylim(0.0, 1.24)
+    ax1.set_yticks([0.0, 0.25, 0.5, 0.75, 1.0])
+    ax1.set_ylabel("Score (95% CI)")
+    ax1.set_title("(a) Naive RRF Collapse vs. Script-Aware Recovery", pad=5)
     ax1.grid(axis="x", visible=False)
-    ax1.legend(loc="upper right", fontsize=7.2, frameon=True, facecolor="white")
+    ax1.legend(loc="upper right", fontsize=6.4, frameon=True, facecolor="white")
 
-    # Right panel: Top 10 culprit stray ASCII tokens inside Nepali chunks
     top_tokens = m3["top_culprit_ascii_tokens"][:10]
     tok_labels = [f'"{tok}"' for tok, _ in reversed(top_tokens)]
     tok_counts = [cnt for _, cnt in reversed(top_tokens)]
@@ -368,8 +354,8 @@ def plot_fig2_naive_vs_script_aware_rrf(data: dict[str, Any], fig_dir: Path) -> 
         tok_counts,
         color=bar_colors,
         edgecolor="#1F2937",
-        linewidth=0.55,
-        height=0.68,
+        linewidth=0.5,
+        height=0.70,
     )
     for bar, cnt in zip(bars2, tok_counts):
         ax2.text(
@@ -378,35 +364,32 @@ def plot_fig2_naive_vs_script_aware_rrf(data: dict[str, Any], fig_dir: Path) -> 
             str(cnt),
             va="center",
             ha="left",
-            fontsize=7.8,
+            fontsize=7.0,
             color="#111827",
         )
 
     ax2.set_yticks(y_pos)
-    ax2.set_yticklabels(tok_labels, fontsize=8.4)
+    ax2.set_yticklabels(tok_labels, fontsize=7.4)
     ax2.set_xlim(0, max(tok_counts) * 1.16)
-    ax2.set_xlabel("Spurious BM25 Match Frequency Across 86 Collapsed English Queries")
-    ax2.set_title("(b) Stray ASCII Tokens Hijacking Nepali Chunks", pad=8)
+    ax2.set_xlabel("Spurious BM25 Matches Across 86 Degraded English Queries")
+    ax2.set_title("(b) Stray ASCII Tokens Hijacking Nepali Chunks", pad=5)
     ax2.grid(axis="y", visible=False)
 
     fig.tight_layout()
     return _save_fig(fig, fig_dir, "fig2_naive_vs_script_aware_rrf")
 
 
-# FIGURE 3: Latency vs. nDCG@10 Log-Scale Pareto Curve
+# FIGURE 3: Latency vs. nDCG@10 Log-Scale Pareto Curve (Single-Column)
 def plot_fig3_latency_pareto(data: dict[str, Any], fig_dir: Path) -> dict[str, str]:
     sig = data["sig"]["systems"]
     bm25_diag = data["bm25_test"]["scripts"]
     bge_diag = data["bge_test"]["scripts"]
     hyb_diag = data["hyb_aware_test"]["scripts"]
     rer_diag = data["rerank_test"]["scripts"]
-    norm_diag = data["norm_queries_test"]["diagnostics"]
     norm_stages = data["norm_rerank_test"]["stages"]
     rom_tr = data["rom_translit"]["systems"]
     en_tr = data["en_trans"]
 
-    # Real measured end-to-end query latencies (ms/query):
-    # Dense BGE-M3 = GPU query encode (2.787ms) + FAISS IP search (~0.51ms) = 3.30ms
     dev_bge_ms = bge_diag["devanagari"]["diagnostics"]["gpu_query_encode_ms"] + (
         bge_diag["devanagari"]["diagnostics"]["avg_faiss_search_ms"]
     )
@@ -435,61 +418,55 @@ def plot_fig3_latency_pareto(data: dict[str, Any], fig_dir: Path) -> dict[str, s
     rom_rer_ms = rom_hyb_ms + rer_diag["romanized"]["diagnostics"]["avg_rerank_ms"]
     en_rer_ms = en_hyb_ms + rer_diag["english"]["diagnostics"]["avg_rerank_ms"]
 
-    # Romanized phonetic transliteration (<0.32 ms) + BM25 (~10.1 ms)
     rom_phon_ms = rom_tr["phonetic_pure_bm25"]["translit_or_norm_latency_ms"] + rom_bm25_ms
-
-    # Romanized LLM normalization: use unthrottled single-query p50 (464.02 ms; n=59 zero-retry calls)
     rom_norm_p50 = data["rom_translit"]["norm_latency_diagnostics"]["unthrottled_p50_ms"]
     rom_norm_bm25_ms = rom_norm_p50 + dev_bm25_ms
     rom_norm_rer_ms = rom_norm_p50 + norm_stages["hybrid_rrf_rerank"]["diagnostics"]["avg_stage_ms"]
 
-    # English translation p50 (472.5 ms) + BM25 + BGE-M3 Dual RRF
     en_trans_p50 = en_tr["translation_diagnostics"]["p50_trans_ms"]
     en_dual_rrf_ms = en_trans_p50 + en_tr["avg_bm25_ms"] + en_bge_ms
 
     points_by_script = {
         "devanagari": [
-            ("Dev: BGE-M3", dev_bge_ms, sig["devanagari"]["bge_m3"]["metrics"]["ndcg@10"]["mean"], "o", (12, -10)),
-            ("Dev: BM25", dev_bm25_ms, sig["devanagari"]["bm25"]["metrics"]["ndcg@10"]["mean"], "s", (-16, 12)),
-            ("Dev: Aware RRF", dev_hyb_ms, sig["devanagari"]["hybrid_aware"]["metrics"]["ndcg@10"]["mean"], "^", (16, -7)),
-            ("Dev: Aware+Rerank", dev_rer_ms, sig["devanagari"]["hybrid_rerank"]["metrics"]["ndcg@10"]["mean"], "D", (-132, 7)),
+            ("Deva: BGE-M3", dev_bge_ms, sig["devanagari"]["bge_m3"]["metrics"]["ndcg@10"]["mean"], "o", (8, -14)),
+            ("Deva: BM25", dev_bm25_ms, sig["devanagari"]["bm25"]["metrics"]["ndcg@10"]["mean"], "s", (-10, 10)),
+            ("Deva: Aware RRF", dev_hyb_ms, sig["devanagari"]["hybrid_aware"]["metrics"]["ndcg@10"]["mean"], "^", (10, -2)),
+            ("Deva: Rerank", dev_rer_ms, sig["devanagari"]["hybrid_rerank"]["metrics"]["ndcg@10"]["mean"], "D", (-82, 5)),
         ],
         "english": [
-            ("EN: BGE-M3 / Aware", en_bge_ms, sig["english"]["bge_m3"]["metrics"]["ndcg@10"]["mean"], "o", (12, -10)),
-            ("EN: BM25", en_bm25_ms, sig["english"]["bm25"]["metrics"]["ndcg@10"]["mean"], "s", (16, -2)),
-            ("EN: Dual Trans RRF", en_dual_rrf_ms, en_tr["systems"]["dual_trans_en_bm25_raw_bge_rrf"]["metrics"]["ndcg@10"]["mean"], "P", (-128, 12)),
-            ("EN: Aware+Rerank", en_rer_ms, sig["english"]["hybrid_rerank"]["metrics"]["ndcg@10"]["mean"], "D", (-122, 8)),
+            ("EN: BGE-M3/Aware", en_bge_ms, sig["english"]["bge_m3"]["metrics"]["ndcg@10"]["mean"], "o", (8, -13)),
+            ("EN: BM25", en_bm25_ms, sig["english"]["bm25"]["metrics"]["ndcg@10"]["mean"], "s", (10, -3)),
+            ("EN: Dual RRF", en_dual_rrf_ms, en_tr["systems"]["dual_trans_en_bm25_raw_bge_rrf"]["metrics"]["ndcg@10"]["mean"], "P", (-80, 6)),
+            ("EN: Rerank", en_rer_ms, sig["english"]["hybrid_rerank"]["metrics"]["ndcg@10"]["mean"], "D", (-72, -1)),
         ],
         "romanized": [
-            ("Rom: BGE-M3 / Aware", rom_bge_ms, sig["romanized"]["bge_m3"]["metrics"]["ndcg@10"]["mean"], "o", (-22, 16)),
-            ("Rom: BM25", rom_bm25_ms, sig["romanized"]["bm25"]["metrics"]["ndcg@10"]["mean"], "s", (16, -4)),
-            ("Rom: Phonetic+BM25", rom_phon_ms, rom_tr["phonetic_pure_bm25"]["all_answerable"]["ndcg@10"]["mean"], "v", (-96, 14)),
-            ("Rom: Raw+Rerank", rom_rer_ms, sig["romanized"]["hybrid_rerank"]["metrics"]["ndcg@10"]["mean"], "D", (12, -6)),
-            ("Rom: LLM-Norm+BM25", rom_norm_bm25_ms, sig["romanized"]["norm_bm25"]["metrics"]["ndcg@10"]["mean"], "*", (12, -16)),
-            ("Rom: LLM-Norm+Rerank", rom_norm_rer_ms, sig["romanized"]["norm_hybrid_rerank"]["metrics"]["ndcg@10"]["mean"], "X", (-75, 13)),
+            ("Rom: BGE-M3", rom_bge_ms, sig["romanized"]["bge_m3"]["metrics"]["ndcg@10"]["mean"], "o", (8, 12)),
+            ("Rom: BM25", rom_bm25_ms, sig["romanized"]["bm25"]["metrics"]["ndcg@10"]["mean"], "s", (10, -2)),
+            ("Rom: Phonetic", rom_phon_ms, rom_tr["phonetic_pure_bm25"]["all_answerable"]["ndcg@10"]["mean"], "v", (8, 10)),
+            ("Rom: Raw+Rerank", rom_rer_ms, sig["romanized"]["hybrid_rerank"]["metrics"]["ndcg@10"]["mean"], "D", (-88, 10)),
+            ("Rom: Norm+BM25", rom_norm_bm25_ms, sig["romanized"]["norm_bm25"]["metrics"]["ndcg@10"]["mean"], "*", (-94, -14)),
+            ("Rom: Norm+Rerank", rom_norm_rer_ms, sig["romanized"]["norm_hybrid_rerank"]["metrics"]["ndcg@10"]["mean"], "X", (-96, 8)),
         ],
     }
 
     script_meta = [
-        ("devanagari", "Devanagari Pareto Frontier", PALETTE["devanagari"]),
-        ("english", "English Pareto Frontier", PALETTE["english"]),
-        ("romanized", "Romanized Nepali Pareto Frontier", PALETTE["romanized"]),
+        ("devanagari", "Devanagari Frontier", PALETTE["devanagari"]),
+        ("english", "English Frontier", PALETTE["english"]),
+        ("romanized", "Romanized Frontier", PALETTE["romanized"]),
     ]
 
-    fig, ax = plt.subplots(figsize=(11.4, 4.5))
+    fig, ax = plt.subplots(figsize=(4.7, 3.75))
     ax.set_axisbelow(True)
 
-    # Shaded latency regimes
-    ax.axvspan(1.8, 35, color="#ECFDF5", alpha=0.45, zorder=0)
+    ax.axvspan(1.5, 35, color="#ECFDF5", alpha=0.45, zorder=0)
     ax.axvspan(35, 950, color="#EFF6FF", alpha=0.45, zorder=0)
-    ax.axvspan(950, 2600, color="#FEF2F2", alpha=0.45, zorder=0)
-    ax.text(8.0, 0.965, "Sub-25 ms\n(Local Index Only)", fontsize=8.2, color="#065F46", ha="center", fontweight="bold")
-    ax.text(185, 0.965, "Sub-Second (0.45–0.75 s)\n(Single-Stage LLM Rewrite or GPU Rerank)", fontsize=8.2, color="#1E40AF", ha="center", fontweight="bold")
-    ax.text(1550, 0.965, "~1.2 s Multi-Stage\n(LLM Rewrite + GPU Rerank)", fontsize=8.2, color="#991B1B", ha="center", fontweight="bold")
+    ax.axvspan(950, 3200, color="#FEF2F2", alpha=0.45, zorder=0)
+    ax.text(7.5, 0.99, "<25 ms\nLocal", fontsize=6.7, color="#065F46", ha="center", fontweight="bold")
+    ax.text(180, 0.99, "0.45–0.75 s\n1-Stage GPU/LLM", fontsize=6.7, color="#1E40AF", ha="center", fontweight="bold")
+    ax.text(1750, 0.99, "~1.2 s\n2-Stage", fontsize=6.7, color="#991B1B", ha="center", fontweight="bold")
 
     for s_key, s_label, color in script_meta:
         pts = sorted(points_by_script[s_key], key=lambda item: item[1])
-        # Compute monotonic non-decreasing Pareto frontier
         pareto_x, pareto_y = [], []
         best_so_far = -1.0
         for _, lx, ly, _, _ in pts:
@@ -497,7 +474,7 @@ def plot_fig3_latency_pareto(data: dict[str, Any], fig_dir: Path) -> dict[str, s
                 pareto_x.append(lx)
                 pareto_y.append(ly)
                 best_so_far = ly
-        ax.plot(pareto_x, pareto_y, color=color, linewidth=2.0, linestyle="-", alpha=0.85, label=s_label)
+        ax.plot(pareto_x, pareto_y, color=color, linewidth=1.6, linestyle="-", alpha=0.80, label=s_label)
 
         for name, lx, ly, marker, (dx, dy) in pts:
             ax.scatter(
@@ -505,9 +482,9 @@ def plot_fig3_latency_pareto(data: dict[str, Any], fig_dir: Path) -> dict[str, s
                 [ly],
                 color=color,
                 marker=marker,
-                s=64,
+                s=42,
                 edgecolors="#111827",
-                linewidths=0.7,
+                linewidths=0.6,
                 zorder=4,
             )
             ax.annotate(
@@ -515,52 +492,51 @@ def plot_fig3_latency_pareto(data: dict[str, Any], fig_dir: Path) -> dict[str, s
                 xy=(lx, ly),
                 xytext=(dx, dy),
                 textcoords="offset points",
-                fontsize=7.8,
+                fontsize=6.1,
                 color="#111827",
-                arrowprops={"arrowstyle": "-", "color": "#6B7280", "lw": 0.6, "alpha": 0.75},
+                bbox={"boxstyle": "round,pad=0.12", "facecolor": "white", "edgecolor": "none", "alpha": 0.78},
+                arrowprops={"arrowstyle": "-", "color": "#6B7280", "lw": 0.5, "alpha": 0.75},
+                zorder=5,
             )
 
     ax.set_xscale("log")
-    ax.set_xlim(1.8, 2600)
-    ax.set_ylim(0.0, 1.04)
-    ax.set_xlabel("End-to-End Retrieval Stage Latency per Query (ms, log scale; unthrottled single-query p50 for remote LLM API)")
-    ax.set_ylabel("Frozen Test Ranking Quality (nDCG@10)")
-    ax.set_title("Latency vs. Retrieval Effectiveness (nDCG@10) Across Query Scripts", pad=9)
-    ax.legend(loc="lower right", frameon=True, facecolor="white", edgecolor="#D1D5DB")
+    ax.set_xlim(1.5, 3200)
+    ax.set_ylim(-0.02, 1.10)
+    ax.set_xlabel("Retrieval Stage Latency per Query (ms, log scale)")
+    ax.set_ylabel("Frozen Test nDCG@10")
+    ax.set_title("Latency vs. Retrieval Quality Across Scripts", pad=6)
+    ax.legend(loc="lower right", fontsize=6.4, frameon=True, facecolor="white", edgecolor="#D1D5DB", framealpha=0.95)
 
     fig.tight_layout()
     return _save_fig(fig, fig_dir, "fig3_latency_pareto")
 
 
-# FIGURE 4: End-to-End RAG Performance & Multi-Clause Failure Decomposition
+# FIGURE 4: End-to-End RAG Performance & Multi-Clause Failure Decomposition (Single-Column 2x1)
 def plot_fig4_rag_failure_decomposition(data: dict[str, Any], fig_dir: Path) -> dict[str, str]:
     gem = data["gen_gemini"]["metrics"]
     qwen = data["gen_qwen"]["metrics"]
     bm25 = data["gen_bm25"]["metrics"]
     m1 = data["errors"]["mystery_1_multi_clause"]["gemini"]
-    tax_gem = data["errors"]["generation_failure_taxonomy"]["gemini"]["taxonomy"]
-    tax_qwen = data["errors"]["generation_failure_taxonomy"]["qwen"]["taxonomy"]
 
     fig, (ax1, ax2) = plt.subplots(
-        1, 2, figsize=(12.2, 4.7), gridspec_kw={"width_ratios": [1.32, 1.0], "wspace": 0.25}
+        2, 1, figsize=(4.7, 4.40), gridspec_kw={"height_ratios": [1.15, 1.0]}
     )
 
-    # Panel A: Per-script End-to-End Citation F1 & E2E Correctness>=4 across 3 RAG systems
     groups = [
-        ("Devanagari\nCit. F1", "devanagari", "citation_f1"),
-        ("Devanagari\nCorr>=4", "devanagari", "e2e_correct_rate_ge4"),
-        ("Romanized\nCit. F1", "romanized", "citation_f1"),
-        ("Romanized\nCorr>=4", "romanized", "e2e_correct_rate_ge4"),
-        ("English\nCit. F1", "english", "citation_f1"),
-        ("English\nCorr>=4", "english", "e2e_correct_rate_ge4"),
+        ("Deva.\nCit.F1", "devanagari", "citation_f1"),
+        ("Deva.\nCorr>=4", "devanagari", "e2e_correct_rate_ge4"),
+        ("Rom.\nCit.F1", "romanized", "citation_f1"),
+        ("Rom.\nCorr>=4", "romanized", "e2e_correct_rate_ge4"),
+        ("EN\nCit.F1", "english", "citation_f1"),
+        ("EN\nCorr>=4", "english", "e2e_correct_rate_ge4"),
     ]
     x = np.arange(len(groups))
-    w = 0.25
+    w = 0.255
 
     rag_systems = [
         ("BM25 + Gemini 3.5 Flash-Lite", bm25, PALETTE["neutral"]),
-        ("Script-Aware Best + Gemini 3.5 Flash-Lite", gem, PALETTE["devanagari"]),
-        ("Script-Aware Best + Qwen3.8-27B", qwen, PALETTE["english"]),
+        ("Script-Aware Best + Gemini 3.5 Flash-Lite", gem, PALETTE["navy"]),
+        ("Script-Aware Best + Qwen3.8-27B", qwen, PALETTE["gold"]),
     ]
 
     ax1.set_axisbelow(True)
@@ -573,7 +549,7 @@ def plot_fig4_rag_failure_decomposition(data: dict[str, Any], fig_dir: Path) -> 
             color=color,
             alpha=0.90,
             edgecolor="#1F2937",
-            linewidth=0.55,
+            linewidth=0.5,
             label=s_label,
         )
         for bar, v in zip(bars, vals):
@@ -583,7 +559,7 @@ def plot_fig4_rag_failure_decomposition(data: dict[str, Any], fig_dir: Path) -> 
                 f"{v:.2f}",
                 ha="center",
                 va="bottom",
-                fontsize=6.7,
+                fontsize=6.3,
                 rotation=90,
                 color="#111827",
             )
@@ -591,15 +567,14 @@ def plot_fig4_rag_failure_decomposition(data: dict[str, Any], fig_dir: Path) -> 
     ax1.axvline(1.5, color="#9CA3AF", linestyle="--", linewidth=0.8)
     ax1.axvline(3.5, color="#9CA3AF", linestyle="--", linewidth=0.8)
     ax1.set_xticks(x)
-    ax1.set_xticklabels([g[0] for g in groups], fontsize=8.0)
-    ax1.set_ylim(0.0, 1.29)
-    ax1.set_yticks([0.0, 0.2, 0.4, 0.6, 0.8, 1.0])
-    ax1.set_ylabel("Rate / F1 Score (N = 230 queries / script)")
-    ax1.set_title("(a) End-to-End Grounded RAG Across Scripts & Generators", pad=8)
+    ax1.set_xticklabels([g[0] for g in groups], fontsize=7.4)
+    ax1.set_ylim(0.0, 1.45)
+    ax1.set_yticks([0.0, 0.25, 0.5, 0.75, 1.0])
+    ax1.set_ylabel("Rate / F1 (N = 230/script)")
+    ax1.set_title("(a) Grounded RAG Across Scripts & Generators", pad=5)
     ax1.grid(axis="x", visible=False)
-    ax1.legend(loc="upper right", fontsize=7.2, frameon=True, facecolor="white")
+    ax1.legend(loc="upper right", fontsize=6.4, frameon=True, facecolor="white")
 
-    # Panel B: Multi-Clause Completeness Bottleneck & Non-Success Root-Cause Attribution
     mc_cats = [
         f"All Gold Clauses\nin Top-5 (n={m1['context_all_gold']})",
         f"Partial Clauses\nOnly (n={m1['partial_gold_only_count']})",
@@ -618,26 +593,25 @@ def plot_fig4_rag_failure_decomposition(data: dict[str, Any], fig_dir: Path) -> 
 
     xb = np.arange(len(mc_cats))
     ax2.set_axisbelow(True)
-    b1 = ax2.bar(
+    ax2.bar(
         xb,
         answered_rates,
-        width=0.52,
-        color=PALETTE["english"],
+        width=0.48,
+        color="#2A9D8F",
         edgecolor="#1F2937",
-        linewidth=0.55,
+        linewidth=0.5,
         label="Synthesized Grounded Answer",
     )
-    b2 = ax2.bar(
+    ax2.bar(
         xb,
         refused_rates,
         bottom=answered_rates,
-        width=0.52,
-        color=PALETTE["romanized"],
+        width=0.48,
+        color="#8D5B4C",
         edgecolor="#1F2937",
-        linewidth=0.55,
+        linewidth=0.5,
         label="Abstained / Grounded Refusal",
     )
-    _ = (b1, b2)
 
     for idx_b, (ans_r, ref_r) in enumerate(zip(answered_rates, refused_rates)):
         if ans_r > 0.08:
@@ -647,7 +621,7 @@ def plot_fig4_rag_failure_decomposition(data: dict[str, Any], fig_dir: Path) -> 
                 f"{ans_r * 100:.1f}%",
                 ha="center",
                 va="center",
-                fontsize=8.3,
+                fontsize=7.6,
                 fontweight="bold",
                 color="white",
             )
@@ -658,7 +632,7 @@ def plot_fig4_rag_failure_decomposition(data: dict[str, Any], fig_dir: Path) -> 
                 f"{ref_r * 100:.1f}%",
                 ha="center",
                 va="center",
-                fontsize=8.3,
+                fontsize=7.6,
                 fontweight="bold",
                 color="white",
             )
@@ -666,46 +640,24 @@ def plot_fig4_rag_failure_decomposition(data: dict[str, Any], fig_dir: Path) -> 
             ax2.text(
                 idx_b,
                 1.02,
-                "0.0% Refusal!",
+                "0.0% Refusal",
                 ha="center",
                 va="bottom",
-                fontsize=7.6,
+                fontsize=7.0,
                 fontweight="bold",
                 color="#065F46",
             )
 
-    gem_ret_share = (
-        tax_gem["retrieval_miss_no_gold_in_top5"]
-        + tax_gem["partial_evidence_false_refusal_multi_clause"]
-    ) / (618 - tax_gem["success"])
-    qwen_ret_share = (
-        tax_qwen["retrieval_miss_no_gold_in_top5"]
-        + tax_qwen["partial_evidence_false_refusal_multi_clause"]
-    ) / (618 - tax_qwen["success"])
-
-    ax2.text(
-        0.5,
-        -0.25,
-        f"Global Non-Success Attribution (n=618 answerable): {gem_ret_share * 100:.1f}% (Gemini) & "
-        f"{qwen_ret_share * 100:.1f}% (Qwen) stem from Top-5 retrieval/completeness;\n"
-        f"Unanswerable Refusal Accuracy = 100.0% (72/72) on both models.",
-        transform=ax2.transAxes,
-        ha="center",
-        va="top",
-        fontsize=7.3,
-        color="#374151",
-    )
-
     ax2.set_xticks(xb)
-    ax2.set_xticklabels(mc_cats, fontsize=8.0)
-    ax2.set_ylim(0.0, 1.25)
-    ax2.set_yticks([0.0, 0.2, 0.4, 0.6, 0.8, 1.0])
-    ax2.set_ylabel("Outcome Share (Multi-Clause, n = 51)")
-    ax2.set_title("(b) Why Multi-Clause HitAny@5 (96.1%) Masks Refusals", pad=8)
+    ax2.set_xticklabels(mc_cats, fontsize=7.4)
+    ax2.set_ylim(0.0, 1.28)
+    ax2.set_yticks([0.0, 0.25, 0.5, 0.75, 1.0])
+    ax2.set_ylabel("Outcome Share (n = 51)")
+    ax2.set_title("(b) Why Multi-Clause HitAny@5 (96.1%) Masks Refusals", pad=5)
     ax2.grid(axis="x", visible=False)
-    ax2.legend(loc="upper right", fontsize=7.4, frameon=True, facecolor="white")
+    ax2.legend(loc="upper right", fontsize=6.5, frameon=True, facecolor="white")
 
-    fig.subplots_adjust(bottom=0.20, wspace=0.25)
+    fig.tight_layout()
     return _save_fig(fig, fig_dir, "fig4_rag_failure_decomposition")
 
 
@@ -811,10 +763,12 @@ def build_tab2_main_retrieval(data: dict[str, Any], tab_dir: Path) -> str:
     lines = [
         r"\begin{table*}[t]",
         r"\centering",
-        r"\caption{Frozen Test Retrieval Benchmark Across All Three Query Scripts ($n = 206$ answerable test queries per script; $1,336$ Nepali chunks, English parallel PDF excluded). Bracketed intervals report 95\% paired bootstrap CIs ($B=10,000$). Superscripts denote two-sided paired bootstrap significance on \texttt{nDCG@10} ($^*p<0.05$, $^{**}p<0.01$, $^{***}p \le 0.0001$) against within-script baselines: $^\dagger$vs.\ BM25, $^\ddagger$vs.\ Dense \texttt{BGE-M3}, $^\S$vs.\ Naive RRF, $^\P$vs.\ Script-Aware RRF, and $^\parallel$vs.\ LLM Query Norm + BM25. Note: on raw Latin scripts, Script-Aware RRF sets $w_{\text{BM25}}=0$ (= Dense \texttt{BGE-M3}); on Devanagari, Stage-1 RRF trails BM25 ($-0.032$, $p=0.100$) before reranking. All $^{***}$ comparisons remain $p_{\text{Holm}}=0.0012$ under gold-chunk cluster bootstrap ($G=123$).}",
+        r"\caption{Frozen test retrieval performance across parallel query scripts ($n = 206$ answerable queries per script; $1,336$ Nepali chunks; 95\% query-level bootstrap CIs, $p$-values from paired and cluster bootstraps).}",
         r"\label{tab:main_retrieval}",
         r"\footnotesize",
-        r"\begin{tabular}{llccccc}",
+        r"\setlength{\tabcolsep}{4.5pt}",
+        r"\resizebox{\textwidth}{!}{%",
+        r"\begin{tabular}{llccccl}",
         r"\toprule",
         r"\textbf{Query Script} & \textbf{Retrieval Pipeline} & \textbf{Recall@1} & \textbf{Recall@5} & \textbf{Recall@10} & \textbf{MRR@10} & \textbf{nDCG@10 [95\% CI]} \\",
         r"\midrule",
@@ -823,6 +777,8 @@ def build_tab2_main_retrieval(data: dict[str, Any], tab_dir: Path) -> str:
     for s_idx, (s_key, s_title, r_list) in enumerate(rows_spec):
         best_ndcg = max(sys_d[s_key][rk]["metrics"]["ndcg@10"]["mean"] for _, rk, _ in r_list)
         for r_idx, (r_label, r_key, sig_star) in enumerate(r_list):
+            if s_key == "romanized" and r_key == "norm_bm25":
+                lines.append(r"\cmidrule(lr){2-7}")
             m = sys_d[s_key][r_key]["metrics"]
             is_best = abs(m["ndcg@10"]["mean"] - best_ndcg) < 1e-6
             sc_col = rf"\textbf{{{s_title}}}" if r_idx == 0 else ""
@@ -844,7 +800,14 @@ def build_tab2_main_retrieval(data: dict[str, Any], tab_dir: Path) -> str:
         if s_idx < len(rows_spec) - 1:
             lines.append(r"\midrule")
 
-    lines.extend([r"\bottomrule", r"\end{tabular}", r"\end{table*}"])
+    lines.extend([
+        r"\bottomrule",
+        r"\multicolumn{7}{l}{\scriptsize Two-sided paired bootstrap ($B=10,000$) on \texttt{nDCG@10}: $^*p<0.05$, $^{**}p<0.01$, $^{***}p \le 0.0001$ ($^\dagger$vs.\ BM25, $^\ddagger$vs.\ \texttt{BGE-M3}, $^\S$vs.\ Naive RRF, $^\P$vs.\ Script-Aware RRF, $^\parallel$vs.\ Norm + BM25).} \\",
+        r"\multicolumn{7}{l}{\scriptsize Raw Latin Script-Aware RRF sets $w_{\text{BM25}}=0$ (= \texttt{BGE-M3}); Devanagari Stage-1 RRF trails BM25 ($-0.032, p=0.100$). All $^{***}$ remain $p_{\text{Holm}}=0.0012$ under cluster bootstrap ($G=123$).} \\",
+        r"\end{tabular}%",
+        r"}",
+        r"\end{table*}",
+    ])
     return _write_tex(tab_dir, "tab2_main_retrieval.tex", "\n".join(lines))
 
 
@@ -874,7 +837,7 @@ def build_tab3_diagnostic_ablations(data: dict[str, Any], tab_dir: Path) -> str:
         r25 = f"{m['recall@25']['mean']:.3f}" if "recall@25" in m else "0.876"
         return (
             f"{label} & {r25} & {m['recall@5']['mean']:.3f} & "
-            f"{_fmt_ci(m['ndcg@10'], 3)} & {m['mrr@10']['mean']:.3f} & {m['recall@10']['mean']:.3f} \\\\"
+            f"{m['recall@10']['mean']:.3f} & {m['mrr@10']['mean']:.3f} & {_fmt_ci(m['ndcg@10'], 3)} \\\\"
         )
 
     def _en_fb_row(fb_key: str, label: str) -> str:
@@ -882,7 +845,7 @@ def build_tab3_diagnostic_ablations(data: dict[str, Any], tab_dir: Path) -> str:
         ci_lo, ci_hi = m["ndcg10_ci"]
         return (
             f"{label} & {m['recall@25']:.3f} & {m['recall@5']:.3f} & "
-            f"{m['ndcg@10']:.3f} [{ci_lo:.3f}, {ci_hi:.3f}] & {m['mrr@10']:.3f} & {m['recall@10']:.3f} \\\\"
+            f"{m['recall@10']:.3f} & {m['mrr@10']:.3f} & {m['ndcg@10']:.3f} [{ci_lo:.3f}, {ci_hi:.3f}] \\\\"
         )
 
     def _ortho_row(key: str, label: str) -> str:
@@ -909,7 +872,7 @@ def build_tab3_diagnostic_ablations(data: dict[str, Any], tab_dir: Path) -> str:
     tex = rf"""
 \begin{{table*}}[t]
 \centering
-\caption{{Diagnostic Retrieval Ablations on the Frozen Test Split: (A) Rule-Based Phonetic Transliteration vs.\ LLM Normalization Across Non-Code-Mixed vs.\ Code-Mixed Romanized Queries, (B) English Fusion/Lexical Baselines \& Symmetric Query Translation, (C) Author-Crafted Orthographic Perturbation Robustness ($41$ items $\times$ $3$ spellings: $1$ base $+$ $2$ perturbations $= 123$ realizations; $82$ perturbed), and (D) Parallel English Document Leakage Audit.}}
+\caption{{Diagnostic retrieval ablations on the frozen test split across Romanized transliteration, English fusion, spelling perturbations, and parallel-corpus leakage.}}
 \label{{tab:diagnostic_ablations}}
 \footnotesize
 \resizebox{{\textwidth}}{{!}}{{%
@@ -926,7 +889,7 @@ def build_tab3_diagnostic_ablations(data: dict[str, Any], tab_dir: Path) -> str:
 {_rom_row("llm_norm_hybrid_rerank", "LLM Query Norm + Script-Aware RRF + Reranker")}
 \midrule
 \multicolumn{{6}}{{l}}{{\textbf{{Panel B: English Fusion/Index Baselines \& Symmetric English$\to$Nepali Translation}} ($n=206$; p50 translation $= 472.5$~ms)}} \\
-\textbf{{English Pipeline}} & \textbf{{Stage-1 R@25}} & \textbf{{Recall@5}} & \textbf{{nDCG@10 [95\% CI]}} & \textbf{{MRR@10}} & \textbf{{Recall@10}} \\
+\textbf{{English Pipeline}} & \textbf{{Stage-1 R@25}} & \textbf{{Recall@5}} & \textbf{{Recall@10}} & \textbf{{MRR@10}} & \textbf{{nDCG@10 [95\% CI]}} \\
 \midrule
 {_en_row("raw_en_hybrid_nostop", "Stopword-Filtered Naive RRF (No-Stop BM25 + BGE-M3)")}
 {_en_fb_row("ascii_alpha_stripped_naive_rrf", "Latin-Alpha-Stripped BM25 + Naive RRF (digits kept)")}
@@ -937,7 +900,7 @@ def build_tab3_diagnostic_ablations(data: dict[str, Any], tab_dir: Path) -> str:
 {_en_row("dual_trans_en_bm25_raw_bge_rrf", "Stage-1 Dual Cross-Lingual RRF (Trans-EN BM25 + Raw BGE-M3)")}
 {_en_row("raw_en_hybrid_rerank", "Stage-2 Zero-LLM Script-Aware RRF + \\texttt{bge-reranker-v2-m3}")}
 \midrule
-\multicolumn{{6}}{{l}}{{\textbf{{Panel C: Romanized Orthographic Perturbation Robustness}} ($41$ answerable items $\times$ $3$ spellings: $1$ base $+$ $2$ perturbations $= 82$ variants, $123$ queries)}} \\
+\multicolumn{{6}}{{l}}{{\textbf{{Panel C: Romanized Orthographic Perturbation Robustness}} ($41$ answerable items $\times$ $3$ spellings: $1$ base $+$ $2$ perturbations each $= 82$ variants, $123$ queries)}} \\
 \textbf{{Pipeline}} & \textbf{{Triplets}} & \textbf{{Mean nDCG}} & \textbf{{Worst-of-3}} & \textbf{{Best-of-3}} & \textbf{{Mean Range}} \\
 \midrule
 {_ortho_row("raw_bm25", "Raw Romanized + BM25")}
@@ -946,13 +909,15 @@ def build_tab3_diagnostic_ablations(data: dict[str, Any], tab_dir: Path) -> str:
 {_ortho_row("norm_bge_m3", "LLM Query Norm + Dense BGE-M3")}
 {_ortho_row("norm_hybrid_rrf_rerank", "LLM Query Norm + Hybrid RRF + Reranker")}
 \midrule
-\multicolumn{{6}}{{l}}{{\textbf{{Panel D: Parallel-Corpus Leakage Ablation on English Queries}} (\texttt{{ne\_only}} $1,336$ chunks vs.\ \texttt{{all\_langs}} $1,394$ incl.\ \texttt{{nrb\_mp\_2082\_83\_en}})}} \\
+\multicolumn{{6}}{{l}}{{\textbf{{Panel D: Parallel-Corpus Leakage Ablation on All English Queries}} ($n=206$; \texttt{{ne\_only}} $1,336$ chunks vs.\ \texttt{{all\_langs}} $1,394$ incl.\ \texttt{{nrb\_mp\_2082\_83\_en}})}} \\
 \textbf{{Retriever}} & \textbf{{\texttt{{ne}} nDCG@10}} & \textbf{{\texttt{{all}} nDCG@10}} & \textbf{{Strict $\Delta$}} & \textbf{{EN Hijack@1}} & \textbf{{EN Hijack@5}} \\
 \midrule
 {_leak_row("bm25", "BM25 (Okapi)")}
 {_leak_row("multilingual-e5-large", "Dense: \\texttt{multilingual-e5-large}")}
 {_leak_row("bge-m3", "Dense: \\texttt{BAAI/bge-m3}")}
 \bottomrule
+\multicolumn{{6}}{{l}}{{\scriptsize Panel~D reports all $n=206$ answerable English queries: \textbf{{Strict $\Delta$}} = change in Nepali-gold \texttt{{nDCG@10}} when adding \texttt{{nrb\_mp\_2082\_83\_en}} ($^{{***}}p = 0.0001$);}} \\
+\multicolumn{{6}}{{l}}{{\scriptsize \textbf{{EN Hijack@$k$}} = share of queries returning an English chunk in Top-$k$ (see Section~\ref{{subsec:ablations}} for the $n=197$ non-parallel subset).}} \\
 \end{{tabular}}%
 }}
 \end{{table*}}
@@ -989,12 +954,14 @@ def build_tab4_rag_generation(data: dict[str, Any], tab_dir: Path) -> str:
     tex = rf"""
 \begin{{table*}}[t]
 \centering
-\caption{{End-to-End Grounded RAG Benchmark on the Frozen Test Split ($N = 690$ queries per system: $618$ answerable + $72$ unanswerable across 3 scripts; $206$ answerable + $24$ unanswerable per script). \texttt{{GoldHit@5}} measures \texttt{{HitAny@5}} ($\ge 1$ gold/acceptable chunk in Top-5, unlike fractional multi-clause \texttt{{Recall@5}} in Table~\ref{{tab:main_retrieval}}). Denominators: \texttt{{GoldHit@5}}, \texttt{{Cit.\ P/R/F1}}, and \texttt{{FalseRef}} over answerables ($n_{{\text{{ans}}}}=618$); \texttt{{UnansRef}} over unanswerables ($n_{{\text{{unans}}}}=72$ runs across $24$ unique items; at $24/24$, exact 95\% Clopper--Pearson CI is $[{cp_lo:.1f}\%, 100.0\%]$, Wilson $[{w_lo:.1f}\%, 100.0\%]$); \texttt{{HallucCit}}, \texttt{{Faith}}, and \texttt{{E2E Corr}} over all $N=690$. Secondary \texttt{{gpt-4.1-mini}} judge audited on $50$ author-scored Gemini runs ($17$ refusals; raw judge $r = {hj['answer_correctness_raw_judge']['pearson_r']:.3f}, \kappa = {hj['answer_correctness_raw_judge']['binary_cohens_kappa']:.3f}$; refusal-penalized E2E $r = {hj['answer_correctness_e2e_judge']['pearson_r']:.3f}, \kappa = {hj['answer_correctness_e2e_judge']['binary_cohens_kappa']:.3f}$; Qwen unrated manually).}}
+\caption{{End-to-end grounded RAG performance on the frozen test split ($N = 690$ queries per system: $206$ answerable + $24$ unanswerable per script).}}
 \label{{tab:rag_generation}}
-\scriptsize
+\footnotesize
+\setlength{{\tabcolsep}}{{3.8pt}}
+\resizebox{{\textwidth}}{{!}}{{%
 \begin{{tabular}}{{lrrrrrrrrr}}
 \toprule
-\textbf{{System / Partition}} & \textbf{{GoldHit@5}} & \textbf{{Cit.\ P}} & \textbf{{Cit.\ R}} & \textbf{{Cit.\ F1}} & \textbf{{FalseRef}} & \textbf{{HallucCit}} & \textbf{{UnansRef}} & \textbf{{Faith (1--5)}} & \textbf{{E2E Corr ($\ge$4)}} \\
+\textbf{{System / Partition}} & \textbf{{GoldHit@5}} & \textbf{{Cit.\ P}} & \textbf{{Cit.\ R}} & \textbf{{Cit.\ F1}} & \textbf{{FalseRef}} & \textbf{{NonCtxCit}} & \textbf{{UnansRef}} & \textbf{{Faith (1--5)}} & \textbf{{E2E Corr ($\ge$4)}} \\
 \midrule
 \multicolumn{{10}}{{l}}{{\textit{{System 1: Lexical Baseline — BM25 + Gemini 3.5 Flash-Lite ($N=690$)}}}} \\
 {_gen_row("Overall ($N=690$)", bm25["overall"])}
@@ -1016,7 +983,12 @@ def build_tab4_rag_generation(data: dict[str, Any], tab_dir: Path) -> str:
 {_gen_row("\\quad English ($n=230$)", qwen["by_script"]["english"], bold=True)}
 {_gen_row("\\quad \\textit{Multi-Clause Subset} ($n=51$)", qwen["by_question_type"]["multi_clause"], bold=True)}
 \bottomrule
-\end{{tabular}}
+\multicolumn{{10}}{{l}}{{\scriptsize Denominators: \texttt{{GoldHit@5}} (= \texttt{{HitAny@5}}), \texttt{{Cit.\ P/R/F1}}, \texttt{{FalseRef}} over answerable ($n_{{\text{{ans}}}}=618$, $206$/script);}} \\
+\multicolumn{{10}}{{l}}{{\scriptsize \texttt{{UnansRef}} over unanswerables ($n_{{\text{{unans}}}}=72$, $24$/script; CP 95\% CI $[{cp_lo:.1f}\%, 100.0\%]$, Wilson $[{w_lo:.1f}\%, 100.0\%]$);}} \\
+\multicolumn{{10}}{{l}}{{\scriptsize \texttt{{NonCtxCit}} (spliced IDs), \texttt{{Faith}} (valid refusals $= 5$), \texttt{{E2E Corr}} over $N=690$. \texttt{{gpt-4.1-mini}} audited on $50$ Gemini runs}} \\
+\multicolumn{{10}}{{l}}{{\scriptsize (raw $r = {hj['answer_correctness_raw_judge']['pearson_r']:.3f}, \kappa = {hj['answer_correctness_raw_judge']['binary_cohens_kappa']:.3f}$; E2E $r = {hj['answer_correctness_e2e_judge']['pearson_r']:.3f}, \kappa = {hj['answer_correctness_e2e_judge']['binary_cohens_kappa']:.3f}$; Qwen unrated manually).}} \\
+\end{{tabular}}%
+}}
 \end{{table*}}
 """
     return _write_tex(tab_dir, "tab4_rag_generation.tex", tex)
@@ -1075,18 +1047,19 @@ def build_tab5_drafter_and_latency(data: dict[str, Any], tab_dir: Path) -> str:
     tex = rf"""
 \begin{{table*}}[t]
 \centering
-\caption{{Drafter-Provenance Circularity Audit (Panel A: Difference-in-Differences Testing Whether \texttt{{Qwen3.8-27B}} Normalization or Generation Exhibits Self-Preference on \texttt{{Qwen}}-Drafted QA Items) and Per-Stage Inference Latency, Token \& Commercial Cost Trade-Off Audit (Panel B).}}
+\caption{{Drafter-provenance circularity audit (Panel~A) and per-stage latency, token usage, and commercial cost per $1,000$ queries (Panel~B).}}
 \label{{tab:drafter_and_latency}}
 \footnotesize
 \resizebox{{\textwidth}}{{!}}{{%
 \begin{{tabular}}{{lrrrrrr}}
 \toprule
 \multicolumn{{7}}{{l}}{{\textbf{{Panel A: Drafter-Provenance Circularity Audit Across Frozen Test Answerable Strata}} ($n = 206$ items; $618$ RAG runs)}} \\
-\textbf{{Provenance Stratum}} & \textbf{{Items}} & \textbf{{Dev.\ nDCG}} & \textbf{{Norm-Rom nDCG}} & \textbf{{Gap (Norm$-$Dev)}} & \textbf{{Cit.\ F1 (Gem / Qwen)}} & \textbf{{E2E Corr (Gem / Qwen)}} \\
+\textbf{{Provenance Stratum}} & \textbf{{Items}} & \textbf{{Deva.\ nDCG}} & \textbf{{Norm-Rom nDCG}} & \textbf{{Gap (Norm$-$Deva)}} & \textbf{{Cit.\ F1 (Gem / Qwen)}} & \textbf{{E2E Corr (Gem / Qwen)}} \\
 \midrule
 {_dr_row("human_authored", "100\\% Scratch Human-Authored ($17/22$ multi-clause)")}
 {_dr_row("gpt_oss_120b_drafted", "Human-Verified \\texttt{gpt-oss-120b} Drafts")}
-{_dr_row("non_qwen_drafted", "All Non-Qwen Items Combined")}
+\cmidrule(lr){{1-7}}
+{_dr_row("non_qwen_drafted", "\\textit{All Non-Qwen Items Combined}")}
 {_dr_row("qwen3_8_27b_drafted", "Human-Verified \\texttt{Qwen3.8-27B} Drafts")}
 \addlinespace[2pt]
 \multicolumn{{7}}{{l}}{{\textit{{Diff-in-Diffs (Qwen vs.\ Non-Qwen):}} Retrieval Gap $\Delta = {did_r['diff_a_minus_b']:+.3f}$ ($p={did_r['p_value_two_sided']:.3f}$, no positive Qwen advantage); Cit.\ F1 $\Delta = {did_g['diff_a_minus_b']:+.3f}$ ($p={did_g['p_value_two_sided']:.2f}$); E2E Corr $\Delta = {did_c['diff_a_minus_b']:+.3f}$ ($p={did_c['p_value_two_sided']:.2f}$).}} \\
@@ -1105,7 +1078,7 @@ Grounded RAG (Compact Commercial) & \texttt{{gemini-3.5-flash-lite}} ($N=690$) &
 Grounded RAG (Open-Weight 27B) & Groq \texttt{{Qwen3.8-27B}} ($N=690$)$^\ddagger$ & {qwen_o['avg_latency_ms']:.1f} & {qwen_o['p50_latency_ms']:.1f} & {qwen_o['p95_latency_ms']:.1f} & {qwen_p_tok:.1f} / {qwen_c_tok:.1f} & \${qwen_cost_1k:.2f} \\
 \bottomrule
 \multicolumn{{7}}{{l}}{{\scriptsize $^\dagger$Unthrottled single-attempt API latency ($n={norm_unthr['unthrottled_n']}/230$ test calls without HTTP 429 retry sleeps; corroborated by p50 $= {norm_unthr['variants_unthrottled_p50_ms']:.1f}$~ms across $n={norm_unthr['variants_unthrottled_n']}$ perturbed variant calls).}} \\
-\multicolumn{{7}}{{l}}{{\scriptsize \phantom{{$^\dagger$}}Full $n=230$ sequential free-tier batch wall-clock including 30-RPM HTTP 429 \texttt{{Retry-After}} sleeps: mean $= {norm_unthr['batch_with_429_backoff_mean_ms']:.1f}$~ms, p50 $= {norm_unthr['batch_with_429_backoff_p50_ms']:.1f}$~ms, p95 $= {norm_unthr['batch_with_429_backoff_p95_ms']:.1f}$~ms.}} \\
+\multicolumn{{7}}{{l}}{{\scriptsize \phantom{{$^\dagger$}}Full $n=230$ sequential free-tier batch wall-clock including 30-RPM HTTP 429 \texttt{{Retry-After}} sleeps: mean $= {norm_unthr['batch_with_429_backoff_mean_ms']:.1f}$~ms (skewed by $3$ $\sim$14-min quota backoffs), p50 $= {norm_unthr['batch_with_429_backoff_p50_ms']:.1f}$~ms, p95 $= {norm_unthr['batch_with_429_backoff_p95_ms']:.1f}$~ms.}} \\
 \multicolumn{{7}}{{l}}{{\scriptsize $^\ddagger$Mean/p95 RAG API wall-clock includes occasional free-tier HTTP 429 backoff sleeps; \textbf{{p50}} reflects unthrottled interactive single-query latency.}} \\
 \multicolumn{{7}}{{l}}{{\scriptsize $^\S$All benchmark runs executed at \$0 out-of-pocket on rate-limited free tiers; commercial pay-as-you-go projection per $1,000$ queries uses \$0.54/hr on-demand T4 GPU time, \$0.29/\$0.59 per 1M}} \\
 \multicolumn{{7}}{{l}}{{\scriptsize \phantom{{$^\S$}}in/out tokens (Groq 27B--32B tier), and \$0.30/\$2.50 per 1M in/out tokens (\texttt{{gemini-3.5-flash-lite}}; \texttt{{B}} = 50\%-off asynchronous Batch API).}} \\

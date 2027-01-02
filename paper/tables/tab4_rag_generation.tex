@@ -1,11 +1,13 @@
 \begin{table*}[t]
 \centering
-\caption{End-to-End Grounded RAG Benchmark on the Frozen Test Split ($N = 690$ queries per system: $618$ answerable + $72$ unanswerable across 3 scripts; $206$ answerable + $24$ unanswerable per script). \texttt{GoldHit@5} measures \texttt{HitAny@5} ($\ge 1$ gold/acceptable chunk in Top-5, unlike fractional multi-clause \texttt{Recall@5} in Table~\ref{tab:main_retrieval}). Denominators: \texttt{GoldHit@5}, \texttt{Cit.\ P/R/F1}, and \texttt{FalseRef} over answerables ($n_{\text{ans}}=618$); \texttt{UnansRef} over unanswerables ($n_{\text{unans}}=72$ runs across $24$ unique items; at $24/24$, exact 95\% Clopper--Pearson CI is $[85.8\%, 100.0\%]$, Wilson $[86.2\%, 100.0\%]$); \texttt{HallucCit}, \texttt{Faith}, and \texttt{E2E Corr} over all $N=690$. Secondary \texttt{gpt-4.1-mini} judge audited on $50$ author-scored Gemini runs ($17$ refusals; raw judge $r = 0.724, \kappa = 0.552$; refusal-penalized E2E $r = 0.879, \kappa = 0.700$; Qwen unrated manually).}
+\caption{End-to-end grounded RAG performance on the frozen test split ($N = 690$ queries per system: $206$ answerable + $24$ unanswerable per script).}
 \label{tab:rag_generation}
-\scriptsize
+\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{lrrrrrrrrr}
 \toprule
-\textbf{System / Partition} & \textbf{GoldHit@5} & \textbf{Cit.\ P} & \textbf{Cit.\ R} & \textbf{Cit.\ F1} & \textbf{FalseRef} & \textbf{HallucCit} & \textbf{UnansRef} & \textbf{Faith (1--5)} & \textbf{E2E Corr ($\ge$4)} \\
+\textbf{System / Partition} & \textbf{GoldHit@5} & \textbf{Cit.\ P} & \textbf{Cit.\ R} & \textbf{Cit.\ F1} & \textbf{FalseRef} & \textbf{NonCtxCit} & \textbf{UnansRef} & \textbf{Faith (1--5)} & \textbf{E2E Corr ($\ge$4)} \\
 \midrule
 \multicolumn{10}{l}{\textit{System 1: Lexical Baseline — BM25 + Gemini 3.5 Flash-Lite ($N=690$)}} \\
 Overall ($N=690$) & 36.1\% & 32.0\% & 33.6\% & 32.5\% & 63.1\% & 1.16\% & 98.6\% & 4.97 & 2.70 (42.5\%) \\
@@ -27,5 +29,10 @@ Overall ($N=690$) & 90.1\% & 80.8\% & 85.4\% & \textbf{81.9\%} & 9.4\% & 0.29\% 
 \quad English ($n=230$) & 85.4\% & 78.0\% & 81.3\% & \textbf{78.4\%} & 14.6\% & 0.43\% & 100.0\% & 4.91 & \textbf{4.36 (83.5\%)} \\
 \quad \textit{Multi-Clause Subset} ($n=51$) & 96.1\% & 79.9\% & 69.6\% & \textbf{72.6\%} & 27.5\% & 0.00\% & -- & 4.78 & \textbf{3.61 (60.8\%)} \\
 \bottomrule
-\end{tabular}
+\multicolumn{10}{l}{\scriptsize Denominators: \texttt{GoldHit@5} (= \texttt{HitAny@5}), \texttt{Cit.\ P/R/F1}, \texttt{FalseRef} over answerable ($n_{\text{ans}}=618$, $206$/script);} \\
+\multicolumn{10}{l}{\scriptsize \texttt{UnansRef} over unanswerables ($n_{\text{unans}}=72$, $24$/script; CP 95\% CI $[85.8\%, 100.0\%]$, Wilson $[86.2\%, 100.0\%]$);} \\
+\multicolumn{10}{l}{\scriptsize \texttt{NonCtxCit} (spliced IDs), \texttt{Faith} (valid refusals $= 5$), \texttt{E2E Corr} over $N=690$. \texttt{gpt-4.1-mini} audited on $50$ Gemini runs} \\
+\multicolumn{10}{l}{\scriptsize (raw $r = 0.724, \kappa = 0.552$; E2E $r = 0.879, \kappa = 0.700$; Qwen unrated manually).} \\
+\end{tabular}%
+}
 \end{table*}
